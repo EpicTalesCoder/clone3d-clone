@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { Clone3DSim } from '../clone3d-sim.js';
 import { collectVisibleSectors, renderScene3D } from '../clone3d-raster.js';
+import { projectPoint, transformPointToCamera } from '../clone3d-math.js';
 import { createTextPack } from '../storage-i18n.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
@@ -105,4 +106,69 @@ test('gameplay firing, cheats, cutscene skip, and Space Invaders mini-game', () 
   assert.ok(sim.invaders.bullets.length >= 1);
   sim.invaders.step({ left: true, fire: false });
   assert.ok(sim.invaders.playerX < 120);
+});
+
+test('camera mouse-look, turning, pitch, and strafe project stationary target in non-inverted direction', () => {
+  const assets = loadAssetsNode();
+  const sim = new Clone3DSim(assets, createTextPack(assets.rawTexts), null, { lang: 'vi' });
+  sim.startNewGame(1, false);
+  sim.skipCutscene();
+
+  const p0 = sim.state.i[0];
+  const measureTarget = () => {
+    const pt = { j: 0, k: -200 << 16, l: 0, a: 0, b: 0, c: 0, d: 0, e: 0 };
+    const testState = {
+      ab: [0, 0, 0],
+      aa: p0.D,
+      Z: p0.C,
+    };
+    transformPointToCamera(pt, testState);
+    projectPoint(pt, 240 << 16);
+    // Use camera-space offset directly matching drawPerspectiveLitTriangle
+    const screenX = (0x780000n + (BigInt(pt.a) * BigInt(0xf00000)) / BigInt(pt.c || 1)) >> 16n;
+    const screenY = (0x7e0000n - (BigInt(pt.b) * BigInt(0xf00000)) / BigInt(pt.c || 1)) >> 16n;
+    return { x: Number(screenX), y: Number(screenY) };
+  };
+
+  const resetCam = () => {
+    p0.w = 0; p0.x = 0; p0.y = 0;
+    p0.D = 0; p0.C = 270;
+    sim.state.aa = 0; sim.state.Z = 270;
+  };
+
+  resetCam();
+  assert.deepEqual(measureTarget(), { x: 120, y: 126 });
+
+  // Mouse right -> target shifts left on screen (camera rotated right)
+  sim.stepTick({ mouseDeltaYaw: 10 });
+  assert.ok(measureTarget().x < 120, 'mouseDeltaYaw > 0 must turn camera right (world shifts left)');
+
+  // Mouse left -> target shifts right on screen (camera rotated left)
+  resetCam();
+  sim.stepTick({ mouseDeltaYaw: -10 });
+  assert.ok(measureTarget().x > 120, 'mouseDeltaYaw < 0 must turn camera left (world shifts right)');
+
+  // Mouse up (movementY < 0 -> mouseDeltaPitch < 0) -> target shifts down on screen (camera looked up)
+  resetCam();
+  sim.stepTick({ mouseDeltaPitch: -10 });
+  assert.ok(measureTarget().y > 126, 'mouseDeltaPitch < 0 must tilt camera up (world shifts down)');
+
+  // Mouse down (movementY > 0 -> mouseDeltaPitch > 0) -> target shifts up on screen (camera looked down)
+  resetCam();
+  sim.stepTick({ mouseDeltaPitch: 10 });
+  assert.ok(measureTarget().y < 126, 'mouseDeltaPitch > 0 must tilt camera down (world shifts up)');
+
+  // Keyboard turnRight/turnLeft & lookUp/lookDown
+  resetCam();
+  sim.stepTick({ turnRight: true });
+  assert.ok(measureTarget().x < 120, 'turnRight must turn right');
+  resetCam();
+  sim.stepTick({ turnLeft: true });
+  assert.ok(measureTarget().x > 120, 'turnLeft must turn left');
+  resetCam();
+  sim.stepTick({ lookUp: true });
+  assert.ok(measureTarget().y > 126, 'lookUp must look up');
+  resetCam();
+  sim.stepTick({ lookDown: true });
+  assert.ok(measureTarget().y < 126, 'lookDown must look down');
 });

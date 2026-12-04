@@ -440,12 +440,17 @@ async function bootstrap() {
 
   window.addEventListener('mousemove', (ev) => {
     if (document.pointerLockElement === canvas && sim.screenMode === 'game') {
-      pendingMouseYaw -= ev.movementX * 0.35;
-      pendingMousePitch -= ev.movementY * 0.25;
+      pendingMouseYaw += ev.movementX * 0.35;
+      pendingMousePitch += ev.movementY * 0.25;
     }
   });
 
   function readLocalInput() {
+    const dyaw = Math.trunc(pendingMouseYaw);
+    const dpitch = Math.trunc(pendingMousePitch);
+    pendingMouseYaw -= dyaw;
+    pendingMousePitch -= dpitch;
+
     const input = {
       forward: keys.has('KeyW') || keys.has('ArrowUp') || keys.has('Digit2') || keys.has('Numpad8'),
       backward: keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Digit8') || keys.has('Numpad2'),
@@ -463,12 +468,10 @@ async function bootstrap() {
       digit1: pendingDiscrete.digit1,
       digit2: pendingDiscrete.digit2,
       hash: pendingDiscrete.hash,
-      mouseDeltaYaw: pendingMouseYaw,
-      mouseDeltaPitch: pendingMousePitch,
+      mouseDeltaYaw: dyaw,
+      mouseDeltaPitch: dpitch,
     };
     pendingDiscrete = { fire: false, interact: false, weaponCycle: false, crouchToggle: false, squadPopup: false, digit1: false, digit2: false, hash: false };
-    pendingMouseYaw = 0;
-    pendingMousePitch = 0;
     return input;
   }
 
@@ -512,8 +515,8 @@ async function bootstrap() {
             if (gInp) {
               const u = sim.state.i.find((e) => e && e.mpSlot === pl.slot);
               if (u) {
-                if (gInp.turnLeft) u.D = (u.D + 10) % 360;
-                if (gInp.turnRight) u.D = (u.D + 350) % 360;
+                if (gInp.turnLeft) u.D = (u.D + 350) % 360;
+                if (gInp.turnRight) u.D = (u.D + 10) % 360;
                 if (gInp.forward) {
                   u.w -= Math.round(Math.sin((u.D * Math.PI) / 180) * 65536 * 14);
                   u.x -= Math.round(Math.cos((u.D * Math.PI) / 180) * 65536 * 14);

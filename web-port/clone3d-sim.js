@@ -1031,15 +1031,16 @@ export class Clone3DSim {
     const camTarget = st.z >= 0 ? st.i[st.z] : p0;
 
     if (input.mouseDeltaYaw) {
-      camTarget.D = (camTarget.D + Math.round(input.mouseDeltaYaw) + 360) % 360;
+      camTarget.D = (((camTarget.D + Math.round(input.mouseDeltaYaw)) % 360) + 360) % 360;
     }
     if (input.mouseDeltaPitch) {
       camTarget.C = Math.max(210, Math.min(330, camTarget.C + Math.round(input.mouseDeltaPitch)));
     }
-    if (input.turnLeft) camTarget.D = (camTarget.D + turnSpeed) % 360;
-    if (input.turnRight) camTarget.D = (camTarget.D - turnSpeed + 360) % 360;
-    if (input.lookUp) camTarget.C = Math.min(325, camTarget.C + 4);
-    if (input.lookDown) camTarget.C = Math.max(215, camTarget.C - 4);
+    // Port of f.java:5442-5489 — +yaw (f.g) turns right, -yaw (f.f) turns left; -pitch (f.G) looks up, +pitch (f.H) looks down
+    if (input.turnLeft) camTarget.D = (camTarget.D - turnSpeed + 360) % 360;
+    if (input.turnRight) camTarget.D = (camTarget.D + turnSpeed) % 360;
+    if (input.lookUp) camTarget.C = Math.max(215, camTarget.C - 4);
+    if (input.lookDown) camTarget.C = Math.min(325, camTarget.C + 4);
 
     if (st.z === -1) {
       const speed = p0.m >= 0 ? 18 : 14;
@@ -1049,8 +1050,9 @@ export class Clone3DSim {
       const cosD = COS_TABLE[p0.D];
       if (input.forward) { vx += (-sinD * speed) >> 0; vy += (-cosD * speed) >> 0; }
       if (input.backward) { vx += (sinD * (speed - 2)) >> 0; vy += (cosD * (speed - 2)) >> 0; }
-      if (input.strafeLeft) { vx += (-cosD * (speed - 2)) >> 0; vy += (sinD * (speed - 2)) >> 0; }
-      if (input.strafeRight) { vx += (cosD * (speed - 2)) >> 0; vy += (-sinD * (speed - 2)) >> 0; }
+      // Port of f.java:4501-4523 — strafeLeft (f.p) / strafeRight (f.q)
+      if (input.strafeLeft) { vx += (cosD * (speed - 2)) >> 0; vy += (-sinD * (speed - 2)) >> 0; }
+      if (input.strafeRight) { vx += (-cosD * (speed - 2)) >> 0; vy += (sinD * (speed - 2)) >> 0; }
 
       if (vx !== 0 || vy !== 0) {
         p0.w += vx;

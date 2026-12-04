@@ -172,3 +172,43 @@ test('camera mouse-look, turning, pitch, and strafe project stationary target in
   sim.stepTick({ lookDown: true });
   assert.ok(measureTarget().y < 126, 'lookDown must look down');
 });
+
+test('walking out of spawn across sectors keeps valid AABB, grounded Z, and >75% 3D pixel coverage', () => {
+  const assets = loadAssetsNode();
+  const sim = new Clone3DSim(assets, createTextPack(assets.rawTexts), null, { lang: 'vi' });
+
+  for (const lvl of [1, 2, 4, 6]) {
+    sim.startNewGame(lvl, false);
+    sim.skipCutscene();
+    const visited = new Set([sim.state.X]);
+    for (let step = 0; step < 120; step += 1) {
+      const inp =
+        step < 35
+          ? { forward: true }
+          : step < 50
+            ? { forward: true, turnLeft: true }
+            : step < 90
+              ? { forward: true }
+              : { forward: true, turnRight: true };
+      sim.stepTick(inp);
+
+      const p0 = sim.state.i[0];
+      const sec = sim.state.g[p0.B];
+      assert.ok(sec, `lvl${lvl} tick ${step}: sector ${p0.B} missing`);
+      assert.ok(p0.w >= sec.g && p0.w <= sec.d, `lvl${lvl} tick ${step}: X out of sector bounds`);
+      assert.ok(p0.x >= sec.h && p0.x <= sec.e, `lvl${lvl} tick ${step}: Y out of sector bounds`);
+      assert.ok(Math.abs(p0.y >> 16) < 3000, `lvl${lvl} tick ${step}: Z escaped ceiling/floor (${p0.y >> 16})`);
+      visited.add(sim.state.X);
+
+      collectVisibleSectors([126, 127, 120, 121], sim.state.X, sim.state);
+      renderScene3D(sim.state);
+      let nonBlack = 0;
+      for (let i = 0; i < 60000; i += 1) {
+        if ((sim.state.s[i] & 0xffffff) !== 0) nonBlack += 1;
+      }
+      const cov = nonBlack / 60000;
+      assert.ok(cov > 0.75, `lvl${lvl} tick ${step} dark frame in sector ${sim.state.X}: ${(cov * 100).toFixed(1)}%`);
+    }
+    assert.ok(visited.size >= 2, `lvl${lvl} must cross into neighboring sector(s), only saw ${[...visited]}`);
+  }
+});

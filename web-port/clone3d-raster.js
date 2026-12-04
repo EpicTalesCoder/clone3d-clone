@@ -582,6 +582,9 @@ export function collectVisibleSectors(frustum, sectorId, state) {
   if (!sec) return;
   const u = state.u;
   const portals = state.f;
+  if (state.aF === 0) {
+    for (let i = portals.length - 1; i >= 0; i -= 1) portals[i].e = false;
+  }
   const nextFrustum = [0, 0, 0, 0];
 
   for (let idx = sec.n - 1; idx >= 0; idx -= 1) {
@@ -687,8 +690,10 @@ export function collectVisibleSectors(frustum, sectorId, state) {
     }
     if (nextSec >= 0) {
       if (state.Q[nextSec] === 1 || state.Q[nextSec] < 0) {
-        portals[state.g[nextSec].m[0]].e = true;
-        portals[state.g[nextSec].m[1]].e = true;
+        const m0 = state.g[nextSec].m[0];
+        const m1 = state.g[nextSec].m[1];
+        if (m0 >= 0 && portals[m0]) portals[m0].e = true;
+        if (m1 >= 0 && portals[m1]) portals[m1].e = true;
       }
       const n7 = state.aF - 5;
       nextFrustum[0] = u[n7];

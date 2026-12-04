@@ -11,6 +11,7 @@ import {
   raycastUnitHit,
   separateUnits,
   stepUnitPhysics,
+  updateCameraSector,
   updateParticleSector,
   updatePropSector,
   updateUnitSector,
@@ -380,6 +381,8 @@ export class Clone3DSim {
       ag: new Array(96).fill(null),
       q: [], // cu.png crop table
       Q: new Int8Array(0), // door state per sector
+      bb: new Int16Array(0), // door base height cache
+      I: new Int16Array(0), // elevator table
       bG: new Int16Array(0), // level UVs
       bN: 0,
       bO: 0,
@@ -502,6 +505,7 @@ export class Clone3DSim {
     st.bG = parsed.uvs;
     st.K = new Int32Array(Math.max(8192, (parsed.bn || 1024) * 3 + 512));
     st.Q = parsed.doorState;
+    st.bb = parsed.doorHeightBase;
     st.N = parsed.N;
     st.Z = parsed.Z;
     st.aa = parsed.aa;
@@ -534,21 +538,20 @@ export class Clone3DSim {
         st.d[o] = parsePropMesh(this.assets.props[o], o, parsed.neededTextures);
       }
     }
-    if (this.assets.oi) {
-      applyOiMetadata(st.e, this.assets.oi, st.d);
-    }
+    st.I = this.assets.oi ? applyOiMetadata(st.e, this.assets.oi, st.d) : new Int16Array(0);
     for (const p of st.e) {
-      const m = st.d[p.s];
-      if (m) {
-        p.a = m.a;
-        p.b = new Int16Array(m.b);
-        p.c = m.c;
-        p.d = m.d;
-        p.e = m.e;
-        p.f = m.f;
-        p.g = m.g;
-        p.h = m.h;
-        p.i = m.i;
+      if (!this.assets.oi) {
+        const m = st.d[p.s];
+        if (m) {
+          p.a = m.a;
+          p.b = new Int16Array(m.b);
+          p.e = m.e;
+          p.f = m.f;
+          p.g = m.g;
+          p.h = m.h;
+          p.i = m.i;
+          p.j = m.j;
+        }
       }
       if (p.s === 0) p.t = true; // barrels/pickups active
       updatePropSector(p, st);
@@ -560,7 +563,8 @@ export class Clone3DSim {
         st.h[u] = parseUnitModel(this.assets.units[u], u, parsed.neededTextures);
       }
     }
-    // Bind vertex arrays onto active units
+    // Bind vertex arrays onto active units (preserve unit.b movement vector!)
+    st.ai.fill(0);
     for (let idx = 0; idx < st.i.length; idx += 1) {
       const unit = st.i[idx];
       if (!unit) continue;
@@ -570,8 +574,9 @@ export class Clone3DSim {
         unit.e = mdl.a.map((fr) => (fr ? new Int16Array(fr) : null));
         unit.f = mdl.b;
         unit.v = mdl.c;
-        unit.b = mdl.d;
       }
+      unit.b = [0, 0, 0];
+      unit.g = [0, 0, 0];
       updateUnitSector(unit, st);
     }
 
@@ -582,11 +587,14 @@ export class Clone3DSim {
       p0.t = 220; // weapon ambient light level
       p0.N = true;
       p0.k = false;
+      p0.c = false;
+      p0.F = 1;
       p0.m = -1;
       p0.z = 4; // crosshair spread
       p0.D = parsed.aa;
       p0.C = parsed.Z || 270;
       dirFromAngles(p0.E, p0.C, p0.D);
+      st.ai.fill(0);
       updateUnitSector(p0, st);
       st.ab[0] = p0.w;
       st.ab[1] = p0.x;
@@ -1043,29 +1051,31 @@ export class Clone3DSim {
     if (input.lookDown) camTarget.C = Math.min(325, camTarget.C + 4);
 
     if (st.z === -1) {
-      const speed = p0.m >= 0 ? 18 : 14;
-      let vx = 0;
-      let vy = 0;
+      let bx = 0;
+      let by = 0;
       const sinD = SIN_TABLE[p0.D];
       const cosD = COS_TABLE[p0.D];
-      if (input.forward) { vx += (-sinD * speed) >> 0; vy += (-cosD * speed) >> 0; }
-      if (input.backward) { vx += (sinD * (speed - 2)) >> 0; vy += (cosD * (speed - 2)) >> 0; }
-      // Port of f.java:4501-4523 — strafeLeft (f.p) / strafeRight (f.q)
-      if (input.strafeLeft) { vx += (cosD * (speed - 2)) >> 0; vy += (-sinD * (speed - 2)) >> 0; }
-      if (input.strafeRight) { vx += (-cosD * (speed - 2)) >> 0; vy += (sinD * (speed - 2)) >> 0; }
+      // Exact J2ME movement vectors (f.java:4501-4535) fed into stepUnitPhysics (g.java:361-635)
+      if (input.forward) { bx -= sinD; by -= cosD; }
+      if (input.backward) { bx += sinD; by += cosD; }
+      if (input.strafeLeft) { bx += cosD; by -= sinD; }
+      if (input.strafeRight) { bx -= cosD; by += sinD; }
+      if ((input.forward || input.backward) && (input.strafeLeft || input.strafeRight)) {
+        bx = Math.trunc((bx * 46341) / 65536);
+        by = Math.trunc((by * 46341) / 65536);
+      }
 
-      if (vx !== 0 || vy !== 0) {
-        p0.w += vx;
-        p0.x += vy;
+      p0.b[0] = bx;
+      p0.b[1] = by;
+      p0.b[2] = 0;
+      p0.F = 1;
+      stepUnitPhysics(p0, st);
+      if (p0.G > 4) {
         st.bk = (st.bk + 16) % 360;
       }
       if (input.crouchToggle) {
         st.bK = st.bK === 0 ? 8 : 0;
       }
-
-      // Clamp/collide against sector planes
-      updateUnitSector(p0, st);
-      this._constrainEntityToSector(p0, p0.m >= 0 ? 110 : 65);
     }
 
     dirFromAngles(camTarget.E, camTarget.C, camTarget.D);
@@ -1078,6 +1088,7 @@ export class Clone3DSim {
     st.aa = camTarget.D;
     st.Z = camTarget.C;
     st.X = camTarget.B;
+    if (st.z === -1) updateCameraSector(st);
 
     // 3. Interact / switch weapon ('0' or 'R')
     this._scanInteractables(p0);
@@ -1141,53 +1152,6 @@ export class Clone3DSim {
     }
   }
 
-  _constrainEntityToSector(unit, radiusWorld) {
-    const sec = this.state.g[unit.B];
-    if (!sec || !sec.j) return;
-    const normals = this.state.c;
-    const verts = sec.a;
-    for (let i = sec.j.length - 2; i >= 0; i -= 2) {
-      const ni = sec.j[i];
-      const vi = sec.j[i + 1];
-      const nx = normals[ni];
-      const ny = normals[ni + 1];
-      const nz = normals[ni + 2];
-      // Wall portals exempt when crossing
-      const dx = (unit.w >> 16) - verts[vi];
-      const dy = (unit.x >> 16) - verts[vi + 1];
-      const dz = (unit.y >> 16) - verts[vi + 2];
-      const dot = (dx * nx + dy * ny + dz * nz) >> 16;
-      if (dot < radiusWorld && Math.abs(nz) < 40000) {
-        // Check if adjacent to an open portal
-        let throughPortal = false;
-        for (let pi = 0; pi < sec.n; pi += 1) {
-          const por = this.state.f[sec.m[pi]];
-          if (!por) continue;
-          const pv = por.b[0];
-          const pnx = Math.abs(pv.j - verts[vi]);
-          const pny = Math.abs(pv.k - verts[vi + 1]);
-          if (pnx < 50000000 && pny < 50000000) {
-            // Let entity walk near/through portal; sector updater handles switch
-            if (dot > -120) throughPortal = true;
-          }
-        }
-        if (!throughPortal) {
-          const push = (radiusWorld - dot);
-          unit.w += (nx * push) >> 0;
-          unit.x += (ny * push) >> 0;
-        }
-      }
-    }
-    // Keep z aligned near floor height of sector
-    if (sec.a && sec.a.length >= 3) {
-      let minZ = sec.a[2];
-      for (let i = 2; i < sec.a.length; i += 3) {
-        if (sec.a[i] < minZ) minZ = sec.a[i];
-      }
-      unit.y = (minZ + 125) << 16;
-    }
-  }
-
   _scanInteractables(p0) {
     const st = this.state;
     st.n = 0;
@@ -1228,13 +1192,12 @@ export class Clone3DSim {
         this.menuCursor = 0;
         return;
       }
-      // Button/switch: open nearby doors or advance level
+      // Button/switch: unlock locked doors in state.Q or advance level
       this.audio?.playSfx('door');
       let opened = false;
-      for (const sec of this.state.g) {
-        if (sec && sec.d && !sec.c) {
-          sec.c = true;
-          sec.g = 16;
+      for (let sIdx = 0; sIdx < this.state.Q.length; sIdx += 1) {
+        if (this.state.Q[sIdx] === 10) {
+          this.state.Q[sIdx] = 0;
           opened = true;
         }
       }
@@ -1392,15 +1355,111 @@ export class Clone3DSim {
     }
   }
 
+  // Port of f.java:2834-2854 (is any live unit near door sector)
+  _isNearDoorSector(sec) {
+    if (this.cutsceneActive) return false;
+    const units = this.state.i;
+    const cx = (sec.g + sec.d) >> 1;
+    const cy = (sec.h + sec.e) >> 1;
+    for (let u = 0; u < units.length; u += 1) {
+      const unit = units[u];
+      if (!unit || !unit.N || unit.k) continue;
+      const dx = (cx - unit.w) >> 16;
+      const dy = (cy - unit.x) >> 16;
+      if (dx * dx + dy * dy < 202500) return true;
+    }
+    return false;
+  }
+
+  // Port of f.java:4825-4955 (sliding split-panel doors & updating Q[] portal occlusion state)
+  _stepDoors() {
+    const sectors = this.state.g;
+    const props = this.state.e;
+    const Q = this.state.Q;
+    const bb = this.state.bb;
+    for (let sIdx = 0; sIdx < this.state.Y; sIdx += 1) {
+      const sec = sectors[sIdx];
+      if (!sec || sec.c - sec.o !== 2 || Q[sIdx] === 10) continue;
+      const pFirst = props[sec.o];
+      const pSecond = props[sec.o + 1];
+      if (!pFirst || !pSecond) continue;
+
+      let panelA = null;
+      let panelB = null;
+      if (pFirst.s > 2 && pFirst.s < 7) {
+        if (pFirst.s !== 3 && pFirst.s !== 5) { panelB = pFirst; panelA = pSecond; }
+        else { panelA = pFirst; panelB = pSecond; }
+      } else if (pFirst.s > 33 && pFirst.s < 38) {
+        if (pFirst.s === 34) { panelA = pFirst; panelB = pSecond; }
+        else if (pFirst.s === 35 || pFirst.s === 36) { panelB = pFirst; panelA = pSecond; }
+        else { panelA = pFirst; panelB = pSecond; }
+      } else {
+        continue;
+      }
+
+      const near = this._isNearDoorSector(sec);
+      const baseH = bb[sIdx] || 0;
+
+      // Panel B (lower/left)
+      let posB;
+      let spanB;
+      if (panelB.s === 34 || panelB.s === 35) { posB = panelB.m; spanB = 2; }
+      else if (panelB.s > 10) { posB = panelB.l; spanB = 2; }
+      else { posB = panelB.n; spanB = 1; }
+
+      let minB;
+      let maxB;
+      if (near) {
+        posB -= 1310720;
+        if ((posB >> 16) < baseH - spanB * 300) posB = (baseH << 16) - spanB * 19660800;
+        minB = posB;
+        maxB = posB + spanB * 9830400;
+      } else {
+        posB += 1310720;
+        if ((posB >> 16) > baseH - spanB * 150) posB = (baseH << 16) - spanB * 9830400;
+        minB = posB;
+        maxB = posB + spanB * 9830400;
+      }
+
+      if (panelB.s === 34 || panelB.s === 35) { panelB.i = minB; panelB.f = maxB; panelB.m = posB; }
+      else if (panelB.s > 10) { panelB.h = minB; panelB.e = maxB; panelB.l = posB; }
+      else { panelB.j = minB; panelB.g = maxB; panelB.n = posB; }
+
+      // Panel A (upper/right)
+      let posA;
+      let spanA;
+      if (panelA.s === 34 || panelA.s === 35) { posA = panelA.m; spanA = 2; }
+      else if (panelA.s > 10) { posA = panelA.l; spanA = 2; }
+      else { posA = panelA.n; spanA = 1; }
+
+      if (Q[sIdx] >= 0) Q[sIdx] = 0;
+
+      let minA;
+      let maxA;
+      if (near) {
+        posA += 1310720;
+        if ((posA >> 16) > baseH) posA = baseH << 16;
+        minA = posA;
+        maxA = posA + spanA * 9830400;
+      } else {
+        posA -= 1310720;
+        if ((posA >> 16) < baseH - spanA * 150) {
+          posA = (baseH << 16) - spanA * 9830400;
+          if (Q[sIdx] >= 0) Q[sIdx] = 1;
+        }
+        minA = posA;
+        maxA = posA + spanA * 9830400;
+      }
+
+      if (panelA.s === 34 || panelA.s === 35) { panelA.i = minA; panelA.f = maxA; panelA.m = posA; }
+      else if (panelA.s > 10) { panelA.h = minA; panelA.e = maxA; panelA.l = posA; }
+      else { panelA.j = minA; panelA.g = maxA; panelA.n = posA; }
+    }
+  }
+
   _stepPropsAndPickups(p0) {
     const st = this.state;
-    // Slide opening doors
-    for (const sec of st.g) {
-      if (sec && sec.c && sec.g > 0) {
-        sec.g -= 1;
-        for (let k = 2; k < sec.a.length; k += 3) sec.a[k] += 12;
-      }
-    }
+    this._stepDoors();
     // Check item pickups (medkit/armor/ammo/weapons)
     for (const prop of st.e) {
       if (!prop || !prop.t) continue;
@@ -1472,13 +1531,15 @@ export class Clone3DSim {
           }
         } else if (d2 > 55000 && d2 < aggroRangeSq) {
           u.L = 1;
-          const stepSpd = 6;
-          u.w += (-SIN_TABLE[u.D] * stepSpd);
-          u.x += (-COS_TABLE[u.D] * stepSpd);
-          this._constrainEntityToSector(u, 60);
-          updateUnitSector(u, st);
+          u.b[0] = -SIN_TABLE[u.D];
+          u.b[1] = -COS_TABLE[u.D];
+          u.b[2] = 0;
+          u.F = 0;
+          stepUnitPhysics(u, st);
         } else if (d2 <= 55000) {
           u.L = 3;
+          u.b[0] = 0; u.b[1] = 0; u.b[2] = 0;
+          stepUnitPhysics(u, st);
           if ((this.tickCount + uIdx) % 16 === 0 && !this.godMode) {
             p0.s -= dmgScale;
             st.aY = 5;

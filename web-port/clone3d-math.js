@@ -416,6 +416,13 @@ export function updateCameraSector(state) {
         return;
       }
     }
+    for (let i = state.Y - 1; i >= 0; i -= 1) {
+      const c2 = sectors[i];
+      if (c2.d >= cam[0] && c2.g <= cam[0] && c2.e >= cam[1] && c2.h <= cam[1] && c2.f >= cam[2] && c2.i <= cam[2]) {
+        state.X = i;
+        return;
+      }
+    }
   }
 }
 
@@ -694,11 +701,22 @@ export function updateUnitSector(p2, state) {
   const sectors = state.g;
   const cur = sectors[p2.B];
   if (!cur || cur.d < p2.w || cur.g > p2.w || cur.e < p2.x || cur.h > p2.x || cur.f < p2.y || cur.i > p2.y) {
+    let found = false;
     for (let i = state.Y - 1; i >= 0; i -= 1) {
       const s = sectors[i];
       if (s.d > p2.w && s.g < p2.w && s.e > p2.x && s.h < p2.x && s.f > p2.y && s.i < p2.y) {
         p2.B = i;
+        found = true;
         break;
+      }
+    }
+    if (!found) {
+      for (let i = state.Y - 1; i >= 0; i -= 1) {
+        const s = sectors[i];
+        if (s.d >= p2.w && s.g <= p2.w && s.e >= p2.x && s.h <= p2.x && s.f >= p2.y && s.i <= p2.y) {
+          p2.B = i;
+          break;
+        }
       }
     }
   }
@@ -728,6 +746,15 @@ export function updateUnitSector(p2, state) {
             p2.w = (p2.w + mulShiftLong(normals[ni], pen, 16)) | 0;
             p2.x = (p2.x + mulShiftLong(normals[ni + 1], pen, 16)) | 0;
             p2.y = (p2.y + mulShiftLong(normals[ni + 2], pen, 16)) | 0;
+          }
+        }
+        if (sCur.d < p2.w || sCur.g > p2.w || sCur.e < p2.x || sCur.h > p2.x || sCur.f < p2.y || sCur.i > p2.y) {
+          for (let j = state.Y - 1; j >= 0; j -= 1) {
+            const s = sectors[j];
+            if (s.d >= p2.w && s.g <= p2.w && s.e >= p2.x && s.h <= p2.x && s.f >= p2.y && s.i <= p2.y) {
+              p2.B = j;
+              break;
+            }
           }
         }
         return false;
@@ -793,8 +820,10 @@ export function stepUnitPhysics(p2, state) {
   p2.y = (p2.y + vel[2]) | 0;
 
   let grounded = false;
-  const planes = state.g[p2.B].j;
-  const verts = state.g[p2.B].a;
+  const curSec = state.g[p2.B];
+  if (!curSec) return;
+  const planes = curSec.j;
+  const verts = curSec.a;
   const normals = state.c;
   const radFp = UNIT_RADII_FP[p2.M];
 

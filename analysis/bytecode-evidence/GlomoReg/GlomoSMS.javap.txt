@@ -1,0 +1,190 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/GlomoReg/GlomoSMS.class
+  Last modified Dec 4, 2026; size 1270 bytes
+  SHA-256 checksum 437445cb7dedcf77c00b00ca7bdfb9c754d9a751fa67d8279f0a775e32131689
+public class GlomoReg.GlomoSMS
+  minor version: 0
+  major version: 47
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #20                         // GlomoReg/GlomoSMS
+  super_class: #21                        // java/lang/Object
+  interfaces: 0, fields: 2, methods: 4, attributes: 0
+Constant pool:
+   #1 = Methodref          #21.#35        // java/lang/Object."<init>":()V
+   #2 = Fieldref           #20.#36        // GlomoReg/GlomoSMS.sent:Z
+   #3 = Methodref          #37.#38        // java/lang/String.length:()I
+   #4 = Fieldref           #20.#39        // GlomoReg/GlomoSMS.conn:Ljavax/wireless/messaging/MessageConnection;
+   #5 = InterfaceMethodref #12.#40        // javax/wireless/messaging/MessageConnection.close:()V
+   #6 = Class              #41            // java/lang/StringBuffer
+   #7 = Methodref          #6.#35         // java/lang/StringBuffer."<init>":()V
+   #8 = String             #42            // sms://
+   #9 = Methodref          #6.#43         // java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #10 = Methodref          #6.#44         // java/lang/StringBuffer.toString:()Ljava/lang/String;
+  #11 = Methodref          #45.#46        // javax/microedition/io/Connector.open:(Ljava/lang/String;)Ljavax/microedition/io/Connection;
+  #12 = Class              #47            // javax/wireless/messaging/MessageConnection
+  #13 = String             #48            // text
+  #14 = InterfaceMethodref #12.#49        // javax/wireless/messaging/MessageConnection.newMessage:(Ljava/lang/String;)Ljavax/wireless/messaging/Message;
+  #15 = Class              #50            // javax/wireless/messaging/TextMessage
+  #16 = InterfaceMethodref #15.#51        // javax/wireless/messaging/TextMessage.setPayloadText:(Ljava/lang/String;)V
+  #17 = InterfaceMethodref #12.#52        // javax/wireless/messaging/MessageConnection.send:(Ljavax/wireless/messaging/Message;)V
+  #18 = Class              #53            // java/lang/Exception
+  #19 = Methodref          #18.#54        // java/lang/Exception.printStackTrace:()V
+  #20 = Class              #55            // GlomoReg/GlomoSMS
+  #21 = Class              #56            // java/lang/Object
+  #22 = Utf8               conn
+  #23 = Utf8               Ljavax/wireless/messaging/MessageConnection;
+  #24 = Utf8               sent
+  #25 = Utf8               Z
+  #26 = Utf8               <init>
+  #27 = Utf8               ()V
+  #28 = Utf8               Code
+  #29 = Utf8               send
+  #30 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Z
+  #31 = Utf8               Exceptions
+  #32 = Utf8               isSent
+  #33 = Utf8               ()Z
+  #34 = Utf8               <clinit>
+  #35 = NameAndType        #26:#27        // "<init>":()V
+  #36 = NameAndType        #24:#25        // sent:Z
+  #37 = Class              #57            // java/lang/String
+  #38 = NameAndType        #58:#59        // length:()I
+  #39 = NameAndType        #22:#23        // conn:Ljavax/wireless/messaging/MessageConnection;
+  #40 = NameAndType        #60:#27        // close:()V
+  #41 = Utf8               java/lang/StringBuffer
+  #42 = Utf8               sms://
+  #43 = NameAndType        #61:#62        // append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #44 = NameAndType        #63:#64        // toString:()Ljava/lang/String;
+  #45 = Class              #65            // javax/microedition/io/Connector
+  #46 = NameAndType        #66:#67        // open:(Ljava/lang/String;)Ljavax/microedition/io/Connection;
+  #47 = Utf8               javax/wireless/messaging/MessageConnection
+  #48 = Utf8               text
+  #49 = NameAndType        #68:#69        // newMessage:(Ljava/lang/String;)Ljavax/wireless/messaging/Message;
+  #50 = Utf8               javax/wireless/messaging/TextMessage
+  #51 = NameAndType        #70:#71        // setPayloadText:(Ljava/lang/String;)V
+  #52 = NameAndType        #29:#72        // send:(Ljavax/wireless/messaging/Message;)V
+  #53 = Utf8               java/lang/Exception
+  #54 = NameAndType        #73:#27        // printStackTrace:()V
+  #55 = Utf8               GlomoReg/GlomoSMS
+  #56 = Utf8               java/lang/Object
+  #57 = Utf8               java/lang/String
+  #58 = Utf8               length
+  #59 = Utf8               ()I
+  #60 = Utf8               close
+  #61 = Utf8               append
+  #62 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #63 = Utf8               toString
+  #64 = Utf8               ()Ljava/lang/String;
+  #65 = Utf8               javax/microedition/io/Connector
+  #66 = Utf8               open
+  #67 = Utf8               (Ljava/lang/String;)Ljavax/microedition/io/Connection;
+  #68 = Utf8               newMessage
+  #69 = Utf8               (Ljava/lang/String;)Ljavax/wireless/messaging/Message;
+  #70 = Utf8               setPayloadText
+  #71 = Utf8               (Ljava/lang/String;)V
+  #72 = Utf8               (Ljavax/wireless/messaging/Message;)V
+  #73 = Utf8               printStackTrace
+  #74 = Utf8               StackMap
+{
+  private static javax.wireless.messaging.MessageConnection conn;
+    descriptor: Ljavax/wireless/messaging/MessageConnection;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static boolean sent;
+    descriptor: Z
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  public GlomoReg.GlomoSMS();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static boolean send(java.lang.String, java.lang.String) throws java.lang.Exception;
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: iconst_0
+         1: putstatic     #2                  // Field sent:Z
+         4: aload_0
+         5: invokevirtual #3                  // Method java/lang/String.length:()I
+         8: ifle          113
+        11: getstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+        14: ifnull        29
+        17: getstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+        20: invokeinterface #5,  1            // InterfaceMethod javax/wireless/messaging/MessageConnection.close:()V
+        25: aconst_null
+        26: putstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+        29: new           #6                  // class java/lang/StringBuffer
+        32: dup
+        33: invokespecial #7                  // Method java/lang/StringBuffer."<init>":()V
+        36: ldc           #8                  // String sms://
+        38: invokevirtual #9                  // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        41: aload_0
+        42: invokevirtual #9                  // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        45: invokevirtual #10                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        48: invokestatic  #11                 // Method javax/microedition/io/Connector.open:(Ljava/lang/String;)Ljavax/microedition/io/Connection;
+        51: checkcast     #12                 // class javax/wireless/messaging/MessageConnection
+        54: putstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+        57: getstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+        60: ldc           #13                 // String text
+        62: invokeinterface #14,  2           // InterfaceMethod javax/wireless/messaging/MessageConnection.newMessage:(Ljava/lang/String;)Ljavax/wireless/messaging/Message;
+        67: checkcast     #15                 // class javax/wireless/messaging/TextMessage
+        70: astore_2
+        71: aload_2
+        72: aload_1
+        73: invokeinterface #16,  2           // InterfaceMethod javax/wireless/messaging/TextMessage.setPayloadText:(Ljava/lang/String;)V
+        78: getstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+        81: aload_2
+        82: invokeinterface #17,  2           // InterfaceMethod javax/wireless/messaging/MessageConnection.send:(Ljavax/wireless/messaging/Message;)V
+        87: getstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+        90: invokeinterface #5,  1            // InterfaceMethod javax/wireless/messaging/MessageConnection.close:()V
+        95: aconst_null
+        96: putstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+        99: iconst_1
+       100: putstatic     #2                  // Field sent:Z
+       103: goto          113
+       106: astore_2
+       107: aload_2
+       108: invokevirtual #19                 // Method java/lang/Exception.printStackTrace:()V
+       111: aload_2
+       112: athrow
+       113: getstatic     #2                  // Field sent:Z
+       116: ireturn
+      Exception table:
+         from    to  target type
+            11   103   106   Class java/lang/Exception
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 29
+          locals = [ class java/lang/String, class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 106
+          locals = [ class java/lang/String, class java/lang/String ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 113
+          locals = [ class java/lang/String, class java/lang/String ]
+          stack = []
+    Exceptions:
+      throws java.lang.Exception
+
+  public static boolean isSent();
+    descriptor: ()Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #2                  // Field sent:Z
+         3: ireturn
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: aconst_null
+         1: putstatic     #4                  // Field conn:Ljavax/wireless/messaging/MessageConnection;
+         4: iconst_0
+         5: putstatic     #2                  // Field sent:Z
+         8: return
+}

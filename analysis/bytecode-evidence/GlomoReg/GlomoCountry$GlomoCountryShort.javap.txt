@@ -1,0 +1,200 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/GlomoReg/GlomoCountry$GlomoCountryShort.class
+  Last modified Dec 4, 2026; size 958 bytes
+  SHA-256 checksum e1c254857d215b379b47622628c866d674ba5d4f49c37182db2dbd718dd98693
+public final class GlomoReg.GlomoCountry$GlomoCountryShort
+  minor version: 0
+  major version: 47
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #8                          // GlomoReg/GlomoCountry$GlomoCountryShort
+  super_class: #9                         // java/lang/Object
+  interfaces: 0, fields: 5, methods: 8, attributes: 1
+Constant pool:
+   #1 = Methodref          #9.#30         // java/lang/Object."<init>":()V
+   #2 = Fieldref           #8.#31         // GlomoReg/GlomoCountry$GlomoCountryShort.this$0:LGlomoReg/GlomoCountry;
+   #3 = Fieldref           #8.#32         // GlomoReg/GlomoCountry$GlomoCountryShort._id:I
+   #4 = Fieldref           #8.#33         // GlomoReg/GlomoCountry$GlomoCountryShort._sec_id:I
+   #5 = String             #34            //
+   #6 = Fieldref           #8.#35         // GlomoReg/GlomoCountry$GlomoCountryShort._name:Ljava/lang/String;
+   #7 = Fieldref           #8.#36         // GlomoReg/GlomoCountry$GlomoCountryShort._code:Ljava/lang/String;
+   #8 = Class              #39            // GlomoReg/GlomoCountry$GlomoCountryShort
+   #9 = Class              #42            // java/lang/Object
+  #10 = Utf8               _id
+  #11 = Utf8               I
+  #12 = Utf8               _sec_id
+  #13 = Utf8               _name
+  #14 = Utf8               Ljava/lang/String;
+  #15 = Utf8               _code
+  #16 = Utf8               this$0
+  #17 = Utf8               LGlomoReg/GlomoCountry;
+  #18 = Utf8               Synthetic
+  #19 = Utf8               <init>
+  #20 = Utf8               (LGlomoReg/GlomoCountry;ILjava/lang/String;Ljava/lang/String;)V
+  #21 = Utf8               Code
+  #22 = Utf8               name
+  #23 = Utf8               ()Ljava/lang/String;
+  #24 = Utf8               code
+  #25 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #26 = Utf8               id
+  #27 = Utf8               ()I
+  #28 = Utf8               sec_id
+  #29 = Utf8               (I)I
+  #30 = NameAndType        #19:#43        // "<init>":()V
+  #31 = NameAndType        #16:#17        // this$0:LGlomoReg/GlomoCountry;
+  #32 = NameAndType        #10:#11        // _id:I
+  #33 = NameAndType        #12:#11        // _sec_id:I
+  #34 = Utf8
+  #35 = NameAndType        #13:#14        // _name:Ljava/lang/String;
+  #36 = NameAndType        #15:#14        // _code:Ljava/lang/String;
+  #37 = Class              #44            // GlomoReg/GlomoCountry
+  #38 = Class              #46            // java/lang/String
+  #39 = Utf8               GlomoReg/GlomoCountry$GlomoCountryShort
+  #40 = Utf8               GlomoCountryShort
+  #41 = Utf8               InnerClasses
+  #42 = Utf8               java/lang/Object
+  #43 = Utf8               ()V
+  #44 = Utf8               GlomoReg/GlomoCountry
+  #45 = Utf8               StackMap
+  #46 = Utf8               java/lang/String
+{
+  private int _id;
+    descriptor: I
+    flags: (0x0002) ACC_PRIVATE
+
+  private int _sec_id;
+    descriptor: I
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.String _name;
+    descriptor: Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.String _code;
+    descriptor: Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  private final GlomoReg.GlomoCountry this$0;
+    descriptor: LGlomoReg/GlomoCountry;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Synthetic: true
+
+  public GlomoReg.GlomoCountry$GlomoCountryShort(GlomoReg.GlomoCountry, int, java.lang.String, java.lang.String);
+    descriptor: (LGlomoReg/GlomoCountry;ILjava/lang/String;Ljava/lang/String;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=5, args_size=5
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #2                  // Field this$0:LGlomoReg/GlomoCountry;
+         9: aload_0
+        10: iconst_m1
+        11: putfield      #3                  // Field _id:I
+        14: aload_0
+        15: iconst_m1
+        16: putfield      #4                  // Field _sec_id:I
+        19: aload_0
+        20: ldc           #5                  // String
+        22: putfield      #6                  // Field _name:Ljava/lang/String;
+        25: aload_0
+        26: ldc           #5                  // String
+        28: putfield      #7                  // Field _code:Ljava/lang/String;
+        31: aload_0
+        32: iload_2
+        33: putfield      #3                  // Field _id:I
+        36: aload_0
+        37: iload_2
+        38: putfield      #4                  // Field _sec_id:I
+        41: aload_0
+        42: aload_3
+        43: putfield      #6                  // Field _name:Ljava/lang/String;
+        46: aload_0
+        47: aload         4
+        49: putfield      #7                  // Field _code:Ljava/lang/String;
+        52: return
+
+  public java.lang.String name();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #6                  // Field _name:Ljava/lang/String;
+         4: ldc           #5                  // String
+         6: if_acmpne     16
+         9: aload_0
+        10: getfield      #7                  // Field _code:Ljava/lang/String;
+        13: goto          20
+        16: aload_0
+        17: getfield      #6                  // Field _name:Ljava/lang/String;
+        20: areturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 16
+          locals = [ class GlomoReg/GlomoCountry$GlomoCountryShort ]
+          stack = []
+        frame_type = 255 offset = 20
+          locals = [ class GlomoReg/GlomoCountry$GlomoCountryShort ]
+          stack = [ class java/lang/String ]
+
+  public java.lang.String code();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #7                  // Field _code:Ljava/lang/String;
+         4: areturn
+
+  public java.lang.String name(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: dup_x1
+         3: putfield      #6                  // Field _name:Ljava/lang/String;
+         6: areturn
+
+  public java.lang.String code(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: dup_x1
+         3: putfield      #7                  // Field _code:Ljava/lang/String;
+         6: areturn
+
+  public int id();
+    descriptor: ()I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #3                  // Field _id:I
+         4: ireturn
+
+  public int sec_id();
+    descriptor: ()I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #4                  // Field _sec_id:I
+         4: ireturn
+
+  public int sec_id(int);
+    descriptor: (I)I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: dup_x1
+         3: putfield      #4                  // Field _sec_id:I
+         6: ireturn
+}
+InnerClasses:
+  public final #40= #8 of #37;            // GlomoCountryShort=class GlomoReg/GlomoCountry$GlomoCountryShort of class GlomoReg/GlomoCountry

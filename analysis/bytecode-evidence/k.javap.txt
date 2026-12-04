@@ -1,0 +1,1368 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/k.class
+  Last modified Dec 4, 2026; size 5976 bytes
+  SHA-256 checksum d4ba6f0247adfddc712170e946cf471c48f25767dc99f343535e787da590d35f
+public final class k implements java.lang.Runnable
+  minor version: 0
+  major version: 48
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #30                         // k
+  super_class: #11                        // java/lang/Object
+  interfaces: 1, fields: 24, methods: 7, attributes: 0
+Constant pool:
+    #1 = Integer            10390323
+    #2 = String             #189          // 1020304050d0708093a1b121d1e1f101
+    #3 = String             #190          // ;
+    #4 = String             #214          // btl2cap://localhost:
+    #5 = Class              #207          // "[B"
+    #6 = Class              #208          // "[I"
+    #7 = Class              #209          // "[Ljavax/bluetooth/UUID;"
+    #8 = Class              #210          // a
+    #9 = Class              #234          // java/lang/Exception
+   #10 = Class              #235          // java/lang/InterruptedException
+   #11 = Class              #236          // java/lang/Object
+   #12 = Class              #237          // java/lang/Runnable
+   #13 = Class              #238          // java/lang/String
+   #14 = Class              #239          // java/lang/StringBuffer
+   #15 = Class              #240          // java/lang/System
+   #16 = Class              #241          // java/lang/Thread
+   #17 = Class              #242          // java/lang/Throwable
+   #18 = Class              #243          // java/util/Enumeration
+   #19 = Class              #244          // java/util/Vector
+   #20 = Class              #245          // javax/bluetooth/BluetoothStateException
+   #21 = Class              #246          // javax/bluetooth/DataElement
+   #22 = Class              #247          // javax/bluetooth/DiscoveryAgent
+   #23 = Class              #248          // javax/bluetooth/L2CAPConnection
+   #24 = Class              #249          // javax/bluetooth/L2CAPConnectionNotifier
+   #25 = Class              #250          // javax/bluetooth/LocalDevice
+   #26 = Class              #251          // javax/bluetooth/RemoteDevice
+   #27 = Class              #252          // javax/bluetooth/ServiceRecord
+   #28 = Class              #253          // javax/bluetooth/UUID
+   #29 = Class              #254          // javax/microedition/io/Connector
+   #30 = Class              #255          // k
+   #31 = Class              #265          // r
+   #32 = Class              #276          // t
+   #33 = Fieldref           #8.#103       // a.a:Ljava/util/Vector;
+   #34 = Fieldref           #30.#105      // k.a:Z
+   #35 = Fieldref           #30.#108      // k.b:Ljava/lang/String;
+   #36 = Fieldref           #30.#110      // k.c:Z
+   #37 = Fieldref           #30.#114      // k.d:[B
+   #38 = Fieldref           #30.#115      // k.e:[B
+   #39 = Fieldref           #30.#117      // k.f:Z
+   #40 = Fieldref           #30.#118      // k.g:B
+   #41 = Fieldref           #30.#126      // k.h:Z
+   #42 = Fieldref           #30.#128      // k.i:Z
+   #43 = Fieldref           #30.#130      // k.j:Ljava/lang/String;
+   #44 = Fieldref           #30.#131      // k.k:Ljava/lang/String;
+   #45 = Fieldref           #30.#132      // k.l:[I
+   #46 = Fieldref           #30.#134      // k.m:Ljava/lang/String;
+   #47 = Fieldref           #30.#135      // k.n:Ljavax/bluetooth/L2CAPConnection;
+   #48 = Fieldref           #30.#137      // k.o:Ljava/util/Enumeration;
+   #49 = Fieldref           #30.#139      // k.p:Ljavax/bluetooth/DiscoveryAgent;
+   #50 = Fieldref           #30.#140      // k.q:La;
+   #51 = Fieldref           #30.#141      // k.r:Ljavax/bluetooth/LocalDevice;
+   #52 = Fieldref           #30.#143      // k.s:Ljavax/bluetooth/LocalDevice;
+   #53 = Fieldref           #30.#151      // k.t:Ljava/lang/String;
+   #54 = Fieldref           #30.#153      // k.u:Lt;
+   #55 = Fieldref           #30.#154      // k.v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+   #56 = Fieldref           #30.#155      // k.w:Ljavax/bluetooth/ServiceRecord;
+   #57 = Fieldref           #30.#157      // k.x:Ljava/lang/Thread;
+   #58 = Fieldref           #31.#158      // r.y:B
+   #59 = Fieldref           #32.#104      // t.a:Ljavax/bluetooth/ServiceRecord;
+   #60 = Methodref          #8.#102       // a."<init>":(Lk;)V
+   #61 = Methodref          #11.#98       // java/lang/Object."<init>":()V
+   #62 = Methodref          #11.#156      // java/lang/Object.wait:()V
+   #63 = Methodref          #13.#129      // java/lang/String.indexOf:(Ljava/lang/String;)I
+   #64 = Methodref          #13.#133      // java/lang/String.length:()I
+   #65 = Methodref          #13.#150      // java/lang/String.substring:(II)Ljava/lang/String;
+   #66 = Methodref          #14.#98       // java/lang/StringBuffer."<init>":()V
+   #67 = Methodref          #14.#107      // java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+   #68 = Methodref          #14.#152      // java/lang/StringBuffer.toString:()Ljava/lang/String;
+   #69 = Methodref          #15.#112      // java/lang/System.currentTimeMillis:()J
+   #70 = Methodref          #16.#100      // java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+   #71 = Methodref          #16.#148      // java/lang/Thread.start:()V
+   #72 = Methodref          #16.#159      // java/lang/Thread.yield:()V
+   #73 = Methodref          #19.#116      // java/util/Vector.elements:()Ljava/util/Enumeration;
+   #74 = Methodref          #21.#99       // javax/bluetooth/DataElement."<init>":(ILjava/lang/Object;)V
+   #75 = Methodref          #22.#144      // javax/bluetooth/DiscoveryAgent.searchServices:([I[Ljavax/bluetooth/UUID;Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DiscoveryListener;)I
+   #76 = Methodref          #22.#149      // javax/bluetooth/DiscoveryAgent.startInquiry:(ILjavax/bluetooth/DiscoveryListener;)Z
+   #77 = Methodref          #25.#120      // javax/bluetooth/LocalDevice.getDiscoveryAgent:()Ljavax/bluetooth/DiscoveryAgent;
+   #78 = Methodref          #25.#121      // javax/bluetooth/LocalDevice.getFriendlyName:()Ljava/lang/String;
+   #79 = Methodref          #25.#124      // javax/bluetooth/LocalDevice.getLocalDevice:()Ljavax/bluetooth/LocalDevice;
+   #80 = Methodref          #25.#125      // javax/bluetooth/LocalDevice.getRecord:(Ljavax/microedition/io/Connection;)Ljavax/bluetooth/ServiceRecord;
+   #81 = Methodref          #25.#147      // javax/bluetooth/LocalDevice.setDiscoverable:(I)Z
+   #82 = Methodref          #26.#122      // javax/bluetooth/RemoteDevice.getFriendlyName:(Z)Ljava/lang/String;
+   #83 = Methodref          #28.#101      // javax/bluetooth/UUID."<init>":(Ljava/lang/String;Z)V
+   #84 = Methodref          #29.#138      // javax/microedition/io/Connector.open:(Ljava/lang/String;)Ljavax/microedition/io/Connection;
+   #85 = Methodref          #30.#109      // k.c:()V
+   #86 = Methodref          #30.#113      // k.d:()V
+   #87 = Methodref          #32.#102      // t."<init>":(Lk;)V
+   #88 = InterfaceMethodref #18.#127      // java/util/Enumeration.hasMoreElements:()Z
+   #89 = InterfaceMethodref #18.#136      // java/util/Enumeration.nextElement:()Ljava/lang/Object;
+   #90 = InterfaceMethodref #23.#111      // javax/bluetooth/L2CAPConnection.close:()V
+   #91 = InterfaceMethodref #23.#142      // javax/bluetooth/L2CAPConnection.receive:([B)I
+   #92 = InterfaceMethodref #23.#145      // javax/bluetooth/L2CAPConnection.send:([B)V
+   #93 = InterfaceMethodref #24.#106      // javax/bluetooth/L2CAPConnectionNotifier.acceptAndOpen:()Ljavax/bluetooth/L2CAPConnection;
+   #94 = InterfaceMethodref #24.#111      // javax/bluetooth/L2CAPConnectionNotifier.close:()V
+   #95 = InterfaceMethodref #27.#119      // javax/bluetooth/ServiceRecord.getConnectionURL:(IZ)Ljava/lang/String;
+   #96 = InterfaceMethodref #27.#123      // javax/bluetooth/ServiceRecord.getHostDevice:()Ljavax/bluetooth/RemoteDevice;
+   #97 = InterfaceMethodref #27.#146      // javax/bluetooth/ServiceRecord.setAttributeValue:(ILjavax/bluetooth/DataElement;)Z
+   #98 = NameAndType        #192:#169     // "<init>":()V
+   #99 = NameAndType        #192:#174     // "<init>":(ILjava/lang/Object;)V
+  #100 = NameAndType        #192:#178     // "<init>":(Ljava/lang/Runnable;)V
+  #101 = NameAndType        #192:#182     // "<init>":(Ljava/lang/String;Z)V
+  #102 = NameAndType        #192:#184     // "<init>":(Lk;)V
+  #103 = NameAndType        #210:#199     // a:Ljava/util/Vector;
+  #104 = NameAndType        #210:#204     // a:Ljavax/bluetooth/ServiceRecord;
+  #105 = NameAndType        #210:#206     // a:Z
+  #106 = NameAndType        #211:#166     // acceptAndOpen:()Ljavax/bluetooth/L2CAPConnection;
+  #107 = NameAndType        #212:#180     // append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #108 = NameAndType        #213:#196     // b:Ljava/lang/String;
+  #109 = NameAndType        #215:#169     // c:()V
+  #110 = NameAndType        #215:#206     // c:Z
+  #111 = NameAndType        #216:#169     // close:()V
+  #112 = NameAndType        #217:#161     // currentTimeMillis:()J
+  #113 = NameAndType        #218:#169     // d:()V
+  #114 = NameAndType        #218:#207     // d:[B
+  #115 = NameAndType        #219:#207     // e:[B
+  #116 = NameAndType        #220:#164     // elements:()Ljava/util/Enumeration;
+  #117 = NameAndType        #221:#206     // f:Z
+  #118 = NameAndType        #222:#193     // g:B
+  #119 = NameAndType        #223:#177     // getConnectionURL:(IZ)Ljava/lang/String;
+  #120 = NameAndType        #224:#165     // getDiscoveryAgent:()Ljavax/bluetooth/DiscoveryAgent;
+  #121 = NameAndType        #225:#163     // getFriendlyName:()Ljava/lang/String;
+  #122 = NameAndType        #225:#185     // getFriendlyName:(Z)Ljava/lang/String;
+  #123 = NameAndType        #226:#168     // getHostDevice:()Ljavax/bluetooth/RemoteDevice;
+  #124 = NameAndType        #227:#167     // getLocalDevice:()Ljavax/bluetooth/LocalDevice;
+  #125 = NameAndType        #228:#183     // getRecord:(Ljavax/microedition/io/Connection;)Ljavax/bluetooth/ServiceRecord;
+  #126 = NameAndType        #229:#206     // h:Z
+  #127 = NameAndType        #230:#170     // hasMoreElements:()Z
+  #128 = NameAndType        #231:#206     // i:Z
+  #129 = NameAndType        #232:#179     // indexOf:(Ljava/lang/String;)I
+  #130 = NameAndType        #233:#196     // j:Ljava/lang/String;
+  #131 = NameAndType        #255:#196     // k:Ljava/lang/String;
+  #132 = NameAndType        #256:#208     // l:[I
+  #133 = NameAndType        #257:#160     // length:()I
+  #134 = NameAndType        #258:#196     // m:Ljava/lang/String;
+  #135 = NameAndType        #259:#201     // n:Ljavax/bluetooth/L2CAPConnection;
+  #136 = NameAndType        #260:#162     // nextElement:()Ljava/lang/Object;
+  #137 = NameAndType        #261:#198     // o:Ljava/util/Enumeration;
+  #138 = NameAndType        #262:#181     // open:(Ljava/lang/String;)Ljavax/microedition/io/Connection;
+  #139 = NameAndType        #263:#200     // p:Ljavax/bluetooth/DiscoveryAgent;
+  #140 = NameAndType        #264:#195     // q:La;
+  #141 = NameAndType        #265:#203     // r:Ljavax/bluetooth/LocalDevice;
+  #142 = NameAndType        #266:#186     // receive:([B)I
+  #143 = NameAndType        #268:#203     // s:Ljavax/bluetooth/LocalDevice;
+  #144 = NameAndType        #269:#188     // searchServices:([I[Ljavax/bluetooth/UUID;Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DiscoveryListener;)I
+  #145 = NameAndType        #270:#187     // send:([B)V
+  #146 = NameAndType        #271:#175     // setAttributeValue:(ILjavax/bluetooth/DataElement;)Z
+  #147 = NameAndType        #272:#172     // setDiscoverable:(I)Z
+  #148 = NameAndType        #273:#169     // start:()V
+  #149 = NameAndType        #274:#176     // startInquiry:(ILjavax/bluetooth/DiscoveryListener;)Z
+  #150 = NameAndType        #275:#173     // substring:(II)Ljava/lang/String;
+  #151 = NameAndType        #276:#196     // t:Ljava/lang/String;
+  #152 = NameAndType        #277:#163     // toString:()Ljava/lang/String;
+  #153 = NameAndType        #278:#205     // u:Lt;
+  #154 = NameAndType        #279:#202     // v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+  #155 = NameAndType        #280:#204     // w:Ljavax/bluetooth/ServiceRecord;
+  #156 = NameAndType        #281:#169     // wait:()V
+  #157 = NameAndType        #282:#197     // x:Ljava/lang/Thread;
+  #158 = NameAndType        #283:#193     // y:B
+  #159 = NameAndType        #284:#169     // yield:()V
+  #160 = Utf8               ()I
+  #161 = Utf8               ()J
+  #162 = Utf8               ()Ljava/lang/Object;
+  #163 = Utf8               ()Ljava/lang/String;
+  #164 = Utf8               ()Ljava/util/Enumeration;
+  #165 = Utf8               ()Ljavax/bluetooth/DiscoveryAgent;
+  #166 = Utf8               ()Ljavax/bluetooth/L2CAPConnection;
+  #167 = Utf8               ()Ljavax/bluetooth/LocalDevice;
+  #168 = Utf8               ()Ljavax/bluetooth/RemoteDevice;
+  #169 = Utf8               ()V
+  #170 = Utf8               ()Z
+  #171 = Utf8               (I)V
+  #172 = Utf8               (I)Z
+  #173 = Utf8               (II)Ljava/lang/String;
+  #174 = Utf8               (ILjava/lang/Object;)V
+  #175 = Utf8               (ILjavax/bluetooth/DataElement;)Z
+  #176 = Utf8               (ILjavax/bluetooth/DiscoveryListener;)Z
+  #177 = Utf8               (IZ)Ljava/lang/String;
+  #178 = Utf8               (Ljava/lang/Runnable;)V
+  #179 = Utf8               (Ljava/lang/String;)I
+  #180 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #181 = Utf8               (Ljava/lang/String;)Ljavax/microedition/io/Connection;
+  #182 = Utf8               (Ljava/lang/String;Z)V
+  #183 = Utf8               (Ljavax/microedition/io/Connection;)Ljavax/bluetooth/ServiceRecord;
+  #184 = Utf8               (Lk;)V
+  #185 = Utf8               (Z)Ljava/lang/String;
+  #186 = Utf8               ([B)I
+  #187 = Utf8               ([B)V
+  #188 = Utf8               ([I[Ljavax/bluetooth/UUID;Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DiscoveryListener;)I
+  #189 = Utf8               1020304050d0708093a1b121d1e1f101
+  #190 = Utf8               ;
+  #191 = Utf8               <clinit>
+  #192 = Utf8               <init>
+  #193 = Utf8               B
+  #194 = Utf8               Code
+  #195 = Utf8               La;
+  #196 = Utf8               Ljava/lang/String;
+  #197 = Utf8               Ljava/lang/Thread;
+  #198 = Utf8               Ljava/util/Enumeration;
+  #199 = Utf8               Ljava/util/Vector;
+  #200 = Utf8               Ljavax/bluetooth/DiscoveryAgent;
+  #201 = Utf8               Ljavax/bluetooth/L2CAPConnection;
+  #202 = Utf8               Ljavax/bluetooth/L2CAPConnectionNotifier;
+  #203 = Utf8               Ljavax/bluetooth/LocalDevice;
+  #204 = Utf8               Ljavax/bluetooth/ServiceRecord;
+  #205 = Utf8               Lt;
+  #206 = Utf8               Z
+  #207 = Utf8               [B
+  #208 = Utf8               [I
+  #209 = Utf8               [Ljavax/bluetooth/UUID;
+  #210 = Utf8               a
+  #211 = Utf8               acceptAndOpen
+  #212 = Utf8               append
+  #213 = Utf8               b
+  #214 = Utf8               btl2cap://localhost:
+  #215 = Utf8               c
+  #216 = Utf8               close
+  #217 = Utf8               currentTimeMillis
+  #218 = Utf8               d
+  #219 = Utf8               e
+  #220 = Utf8               elements
+  #221 = Utf8               f
+  #222 = Utf8               g
+  #223 = Utf8               getConnectionURL
+  #224 = Utf8               getDiscoveryAgent
+  #225 = Utf8               getFriendlyName
+  #226 = Utf8               getHostDevice
+  #227 = Utf8               getLocalDevice
+  #228 = Utf8               getRecord
+  #229 = Utf8               h
+  #230 = Utf8               hasMoreElements
+  #231 = Utf8               i
+  #232 = Utf8               indexOf
+  #233 = Utf8               j
+  #234 = Utf8               java/lang/Exception
+  #235 = Utf8               java/lang/InterruptedException
+  #236 = Utf8               java/lang/Object
+  #237 = Utf8               java/lang/Runnable
+  #238 = Utf8               java/lang/String
+  #239 = Utf8               java/lang/StringBuffer
+  #240 = Utf8               java/lang/System
+  #241 = Utf8               java/lang/Thread
+  #242 = Utf8               java/lang/Throwable
+  #243 = Utf8               java/util/Enumeration
+  #244 = Utf8               java/util/Vector
+  #245 = Utf8               javax/bluetooth/BluetoothStateException
+  #246 = Utf8               javax/bluetooth/DataElement
+  #247 = Utf8               javax/bluetooth/DiscoveryAgent
+  #248 = Utf8               javax/bluetooth/L2CAPConnection
+  #249 = Utf8               javax/bluetooth/L2CAPConnectionNotifier
+  #250 = Utf8               javax/bluetooth/LocalDevice
+  #251 = Utf8               javax/bluetooth/RemoteDevice
+  #252 = Utf8               javax/bluetooth/ServiceRecord
+  #253 = Utf8               javax/bluetooth/UUID
+  #254 = Utf8               javax/microedition/io/Connector
+  #255 = Utf8               k
+  #256 = Utf8               l
+  #257 = Utf8               length
+  #258 = Utf8               m
+  #259 = Utf8               n
+  #260 = Utf8               nextElement
+  #261 = Utf8               o
+  #262 = Utf8               open
+  #263 = Utf8               p
+  #264 = Utf8               q
+  #265 = Utf8               r
+  #266 = Utf8               receive
+  #267 = Utf8               run
+  #268 = Utf8               s
+  #269 = Utf8               searchServices
+  #270 = Utf8               send
+  #271 = Utf8               setAttributeValue
+  #272 = Utf8               setDiscoverable
+  #273 = Utf8               start
+  #274 = Utf8               startInquiry
+  #275 = Utf8               substring
+  #276 = Utf8               t
+  #277 = Utf8               toString
+  #278 = Utf8               u
+  #279 = Utf8               v
+  #280 = Utf8               w
+  #281 = Utf8               wait
+  #282 = Utf8               x
+  #283 = Utf8               y
+  #284 = Utf8               yield
+  #285 = Utf8               StackMap
+{
+  private java.lang.String k;
+    descriptor: Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  static boolean a;
+    descriptor: Z
+    flags: (0x0008) ACC_STATIC
+
+  static java.lang.String b;
+    descriptor: Ljava/lang/String;
+    flags: (0x0008) ACC_STATIC
+
+  private int[] l;
+    descriptor: [I
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.String m;
+    descriptor: Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  private javax.bluetooth.L2CAPConnection n;
+    descriptor: Ljavax/bluetooth/L2CAPConnection;
+    flags: (0x0002) ACC_PRIVATE
+
+  static boolean c;
+    descriptor: Z
+    flags: (0x0008) ACC_STATIC
+
+  byte[] d;
+    descriptor: [B
+    flags: (0x0000)
+
+  byte[] e;
+    descriptor: [B
+    flags: (0x0000)
+
+  private java.util.Enumeration o;
+    descriptor: Ljava/util/Enumeration;
+    flags: (0x0002) ACC_PRIVATE
+
+  private javax.bluetooth.DiscoveryAgent p;
+    descriptor: Ljavax/bluetooth/DiscoveryAgent;
+    flags: (0x0002) ACC_PRIVATE
+
+  boolean f;
+    descriptor: Z
+    flags: (0x0000)
+
+  byte g;
+    descriptor: B
+    flags: (0x0000)
+
+  private a q;
+    descriptor: La;
+    flags: (0x0002) ACC_PRIVATE
+
+  private javax.bluetooth.LocalDevice r;
+    descriptor: Ljavax/bluetooth/LocalDevice;
+    flags: (0x0002) ACC_PRIVATE
+
+  private javax.bluetooth.LocalDevice s;
+    descriptor: Ljavax/bluetooth/LocalDevice;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.String t;
+    descriptor: Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  static boolean h;
+    descriptor: Z
+    flags: (0x0008) ACC_STATIC
+
+  static boolean i;
+    descriptor: Z
+    flags: (0x0008) ACC_STATIC
+
+  private t u;
+    descriptor: Lt;
+    flags: (0x0002) ACC_PRIVATE
+
+  private javax.bluetooth.L2CAPConnectionNotifier v;
+    descriptor: Ljavax/bluetooth/L2CAPConnectionNotifier;
+    flags: (0x0002) ACC_PRIVATE
+
+  java.lang.String j;
+    descriptor: Ljava/lang/String;
+    flags: (0x0000)
+
+  private javax.bluetooth.ServiceRecord w;
+    descriptor: Ljavax/bluetooth/ServiceRecord;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.Thread x;
+    descriptor: Ljava/lang/Thread;
+    flags: (0x0002) ACC_PRIVATE
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: iconst_0
+         1: putstatic     #42                 // Field i:Z
+         4: return
+
+  public k(int);
+    descriptor: (I)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #61                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: ldc           #2                  // String 1020304050d0708093a1b121d1e1f101
+         7: putfield      #44                 // Field k:Ljava/lang/String;
+        10: aload_0
+        11: iconst_1
+        12: newarray       int
+        14: putfield      #45                 // Field l:[I
+        17: aload_0
+        18: getfield      #45                 // Field l:[I
+        21: iconst_0
+        22: sipush        256
+        25: iastore
+        26: aload_0
+        27: aconst_null
+        28: putfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+        31: aload_0
+        32: aconst_null
+        33: putfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+        36: aload_0
+        37: aconst_null
+        38: putfield      #46                 // Field m:Ljava/lang/String;
+        41: aload_0
+        42: aconst_null
+        43: putfield      #56                 // Field w:Ljavax/bluetooth/ServiceRecord;
+        46: aload_0
+        47: aconst_null
+        48: putfield      #51                 // Field r:Ljavax/bluetooth/LocalDevice;
+        51: aload_0
+        52: aconst_null
+        53: putfield      #50                 // Field q:La;
+        56: aload_0
+        57: aconst_null
+        58: putfield      #54                 // Field u:Lt;
+        61: aload_0
+        62: aconst_null
+        63: putfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+        66: aload_0
+        67: aconst_null
+        68: putfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+        71: aload_0
+        72: aconst_null
+        73: putfield      #48                 // Field o:Ljava/util/Enumeration;
+        76: aload_0
+        77: aconst_null
+        78: putfield      #57                 // Field x:Ljava/lang/Thread;
+        81: aconst_null
+        82: putstatic     #35                 // Field b:Ljava/lang/String;
+        85: iconst_0
+        86: putstatic     #41                 // Field h:Z
+        89: aload_0
+        90: iconst_0
+        91: putfield      #39                 // Field f:Z
+        94: aload_0
+        95: sipush        385
+        98: newarray       byte
+       100: putfield      #37                 // Field d:[B
+       103: aload_0
+       104: sipush        385
+       107: newarray       byte
+       109: putfield      #38                 // Field e:[B
+       112: return
+
+  private void c();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=7, locals=4, args_size=1
+         0: aload_0
+         1: invokestatic  #79                 // Method javax/bluetooth/LocalDevice.getLocalDevice:()Ljavax/bluetooth/LocalDevice;
+         4: putfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+         7: aload_0
+         8: aload_0
+         9: getfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+        12: invokevirtual #77                 // Method javax/bluetooth/LocalDevice.getDiscoveryAgent:()Ljavax/bluetooth/DiscoveryAgent;
+        15: putfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+        18: aload_0
+        19: new           #8                  // class a
+        22: dup
+        23: aload_0
+        24: invokespecial #60                 // Method a."<init>":(Lk;)V
+        27: putfield      #50                 // Field q:La;
+        30: aload_0
+        31: getfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+        34: ldc           #1                  // int 10390323
+        36: invokevirtual #81                 // Method javax/bluetooth/LocalDevice.setDiscoverable:(I)Z
+        39: pop
+        40: aload_0
+        41: getfield      #50                 // Field q:La;
+        44: dup
+        45: astore_1
+        46: monitorenter
+        47: aload_0
+        48: getfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+        51: ldc           #1                  // int 10390323
+        53: aload_0
+        54: getfield      #50                 // Field q:La;
+        57: invokevirtual #76                 // Method javax/bluetooth/DiscoveryAgent.startInquiry:(ILjavax/bluetooth/DiscoveryListener;)Z
+        60: pop
+        61: aload_0
+        62: getfield      #50                 // Field q:La;
+        65: invokevirtual #62                 // Method java/lang/Object.wait:()V
+        68: goto          79
+        71: pop
+        72: iconst_0
+        73: putstatic     #36                 // Field c:Z
+        76: aload_1
+        77: monitorexit
+        78: return
+        79: aload_1
+        80: monitorexit
+        81: goto          89
+        84: astore_2
+        85: aload_1
+        86: monitorexit
+        87: aload_2
+        88: athrow
+        89: aload_0
+        90: aload_0
+        91: getfield      #50                 // Field q:La;
+        94: getfield      #33                 // Field a.a:Ljava/util/Vector;
+        97: invokevirtual #73                 // Method java/util/Vector.elements:()Ljava/util/Enumeration;
+       100: putfield      #48                 // Field o:Ljava/util/Enumeration;
+       103: iconst_1
+       104: anewarray     #28                 // class javax/bluetooth/UUID
+       107: dup
+       108: iconst_0
+       109: new           #28                 // class javax/bluetooth/UUID
+       112: dup
+       113: aload_0
+       114: getfield      #44                 // Field k:Ljava/lang/String;
+       117: iconst_0
+       118: invokespecial #83                 // Method javax/bluetooth/UUID."<init>":(Ljava/lang/String;Z)V
+       121: aastore
+       122: astore_1
+       123: iconst_1
+       124: newarray       int
+       126: dup
+       127: iconst_0
+       128: sipush        256
+       131: iastore
+       132: astore_2
+       133: aload_0
+       134: new           #32                 // class t
+       137: dup
+       138: aload_0
+       139: invokespecial #87                 // Method t."<init>":(Lk;)V
+       142: putfield      #54                 // Field u:Lt;
+       145: goto          209
+       148: aload_0
+       149: getfield      #54                 // Field u:Lt;
+       152: dup
+       153: astore_3
+       154: monitorenter
+       155: aload_0
+       156: getfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+       159: aload_2
+       160: aload_1
+       161: aload_0
+       162: getfield      #48                 // Field o:Ljava/util/Enumeration;
+       165: invokeinterface #89,  1           // InterfaceMethod java/util/Enumeration.nextElement:()Ljava/lang/Object;
+       170: checkcast     #26                 // class javax/bluetooth/RemoteDevice
+       173: aload_0
+       174: getfield      #54                 // Field u:Lt;
+       177: invokevirtual #75                 // Method javax/bluetooth/DiscoveryAgent.searchServices:([I[Ljavax/bluetooth/UUID;Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DiscoveryListener;)I
+       180: pop
+       181: aload_0
+       182: getfield      #54                 // Field u:Lt;
+       185: invokevirtual #62                 // Method java/lang/Object.wait:()V
+       188: goto          199
+       191: pop
+       192: iconst_0
+       193: putstatic     #36                 // Field c:Z
+       196: aload_3
+       197: monitorexit
+       198: return
+       199: aload_3
+       200: monitorexit
+       201: goto          209
+       204: astore_1
+       205: aload_3
+       206: monitorexit
+       207: aload_1
+       208: athrow
+       209: aload_0
+       210: getfield      #48                 // Field o:Ljava/util/Enumeration;
+       213: invokeinterface #88,  1           // InterfaceMethod java/util/Enumeration.hasMoreElements:()Z
+       218: ifne          148
+       221: goto          230
+       224: pop
+       225: iconst_0
+       226: putstatic     #36                 // Field c:Z
+       229: return
+       230: aload_0
+       231: getfield      #54                 // Field u:Lt;
+       234: getfield      #59                 // Field t.a:Ljavax/bluetooth/ServiceRecord;
+       237: ifnull        310
+       240: aload_0
+       241: aload_0
+       242: getfield      #54                 // Field u:Lt;
+       245: getfield      #59                 // Field t.a:Ljavax/bluetooth/ServiceRecord;
+       248: invokeinterface #96,  1           // InterfaceMethod javax/bluetooth/ServiceRecord.getHostDevice:()Ljavax/bluetooth/RemoteDevice;
+       253: iconst_1
+       254: invokevirtual #82                 // Method javax/bluetooth/RemoteDevice.getFriendlyName:(Z)Ljava/lang/String;
+       257: putfield      #43                 // Field j:Ljava/lang/String;
+       260: invokestatic  #79                 // Method javax/bluetooth/LocalDevice.getLocalDevice:()Ljavax/bluetooth/LocalDevice;
+       263: invokevirtual #78                 // Method javax/bluetooth/LocalDevice.getFriendlyName:()Ljava/lang/String;
+       266: pop
+       267: aload_0
+       268: getfield      #54                 // Field u:Lt;
+       271: getfield      #59                 // Field t.a:Ljavax/bluetooth/ServiceRecord;
+       274: iconst_0
+       275: iconst_0
+       276: invokeinterface #95,  3           // InterfaceMethod javax/bluetooth/ServiceRecord.getConnectionURL:(IZ)Ljava/lang/String;
+       281: putstatic     #35                 // Field b:Ljava/lang/String;
+       284: aload_0
+       285: getstatic     #35                 // Field b:Ljava/lang/String;
+       288: invokestatic  #84                 // Method javax/microedition/io/Connector.open:(Ljava/lang/String;)Ljavax/microedition/io/Connection;
+       291: checkcast     #23                 // class javax/bluetooth/L2CAPConnection
+       294: putfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       297: iconst_1
+       298: putstatic     #36                 // Field c:Z
+       301: goto          315
+       304: pop
+       305: iconst_0
+       306: putstatic     #36                 // Field c:Z
+       309: return
+       310: iconst_0
+       311: putstatic     #36                 // Field c:Z
+       314: return
+       315: return
+      Exception table:
+         from    to  target type
+            61    68    71   Class java/lang/InterruptedException
+            47    78    84   any
+            79    81    84   any
+            84    87    84   any
+           181   188   191   Class java/lang/InterruptedException
+           155   198   204   any
+           199   201   204   any
+           204   207   204   any
+             0    78   224   Class javax/bluetooth/BluetoothStateException
+            79   198   224   Class javax/bluetooth/BluetoothStateException
+           199   221   224   Class javax/bluetooth/BluetoothStateException
+           240   301   304   Class java/lang/Exception
+      StackMap: number_of_entries = 14
+        frame_type = 255 offset = 71
+          locals = [ class k, class a ]
+          stack = [ class java/lang/InterruptedException ]
+        frame_type = 255 offset = 79
+          locals = [ class k, class a ]
+          stack = []
+        frame_type = 255 offset = 84
+          locals = [ class k, class a ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 offset = 89
+          locals = [ class k, class a ]
+          stack = []
+        frame_type = 255 offset = 148
+          locals = [ class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 191
+          locals = [ class k, class "[Ljavax/bluetooth/UUID;", class "[I", class t ]
+          stack = [ class java/lang/InterruptedException ]
+        frame_type = 255 offset = 199
+          locals = [ class k, class "[Ljavax/bluetooth/UUID;", class "[I", class t ]
+          stack = []
+        frame_type = 255 offset = 204
+          locals = [ class k, class java/lang/Object, class "[I", class t ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 offset = 209
+          locals = [ class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 224
+          locals = [ class k ]
+          stack = [ class javax/bluetooth/BluetoothStateException ]
+        frame_type = 255 offset = 230
+          locals = [ class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 304
+          locals = [ class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 310
+          locals = [ class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 315
+          locals = [ class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+
+  final void a();
+    descriptor: ()V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+         4: invokeinterface #90,  1           // InterfaceMethod javax/bluetooth/L2CAPConnection.close:()V
+         9: goto          13
+        12: pop
+        13: aload_0
+        14: getfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+        17: invokeinterface #94,  1           // InterfaceMethod javax/bluetooth/L2CAPConnectionNotifier.close:()V
+        22: goto          26
+        25: pop
+        26: iconst_0
+        27: putstatic     #36                 // Field c:Z
+        30: aload_0
+        31: aconst_null
+        32: putfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+        35: return
+      Exception table:
+         from    to  target type
+             0     9    12   Class java/lang/Exception
+            13    22    25   Class java/lang/Exception
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 12
+          locals = [ class k ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 13
+          locals = [ class k ]
+          stack = []
+        frame_type = 255 offset = 25
+          locals = [ class k ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 26
+          locals = [ class k ]
+          stack = []
+
+  public final void run();
+    descriptor: ()V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=7, locals=5, args_size=1
+         0: iconst_1
+         1: putstatic     #42                 // Field i:Z
+         4: aload_0
+         5: getfield      #39                 // Field f:Z
+         8: ifeq          317
+        11: aload_0
+        12: astore_1
+        13: aload_1
+        14: invokestatic  #79                 // Method javax/bluetooth/LocalDevice.getLocalDevice:()Ljavax/bluetooth/LocalDevice;
+        17: putfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+        20: aload_1
+        21: aload_1
+        22: getfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+        25: invokevirtual #77                 // Method javax/bluetooth/LocalDevice.getDiscoveryAgent:()Ljavax/bluetooth/DiscoveryAgent;
+        28: putfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+        31: aload_1
+        32: new           #8                  // class a
+        35: dup
+        36: aload_1
+        37: invokespecial #60                 // Method a."<init>":(Lk;)V
+        40: putfield      #50                 // Field q:La;
+        43: aload_1
+        44: getfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+        47: ldc           #1                  // int 10390323
+        49: invokevirtual #81                 // Method javax/bluetooth/LocalDevice.setDiscoverable:(I)Z
+        52: pop
+        53: aload_1
+        54: getfield      #50                 // Field q:La;
+        57: dup
+        58: astore_2
+        59: monitorenter
+        60: aload_1
+        61: getfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+        64: ldc           #1                  // int 10390323
+        66: aload_1
+        67: getfield      #50                 // Field q:La;
+        70: invokevirtual #76                 // Method javax/bluetooth/DiscoveryAgent.startInquiry:(ILjavax/bluetooth/DiscoveryListener;)Z
+        73: pop
+        74: aload_1
+        75: getfield      #50                 // Field q:La;
+        78: invokevirtual #62                 // Method java/lang/Object.wait:()V
+        81: goto          94
+        84: pop
+        85: iconst_0
+        86: putstatic     #36                 // Field c:Z
+        89: aload_2
+        90: monitorexit
+        91: goto          854
+        94: aload_2
+        95: monitorexit
+        96: goto          104
+        99: astore_3
+       100: aload_2
+       101: monitorexit
+       102: aload_3
+       103: athrow
+       104: aload_1
+       105: aload_1
+       106: getfield      #50                 // Field q:La;
+       109: getfield      #33                 // Field a.a:Ljava/util/Vector;
+       112: invokevirtual #73                 // Method java/util/Vector.elements:()Ljava/util/Enumeration;
+       115: putfield      #48                 // Field o:Ljava/util/Enumeration;
+       118: iconst_1
+       119: anewarray     #28                 // class javax/bluetooth/UUID
+       122: dup
+       123: iconst_0
+       124: new           #28                 // class javax/bluetooth/UUID
+       127: dup
+       128: aload_1
+       129: getfield      #44                 // Field k:Ljava/lang/String;
+       132: iconst_0
+       133: invokespecial #83                 // Method javax/bluetooth/UUID."<init>":(Ljava/lang/String;Z)V
+       136: aastore
+       137: astore_2
+       138: iconst_1
+       139: newarray       int
+       141: dup
+       142: iconst_0
+       143: sipush        256
+       146: iastore
+       147: astore_3
+       148: aload_1
+       149: new           #32                 // class t
+       152: dup
+       153: aload_1
+       154: invokespecial #87                 // Method t."<init>":(Lk;)V
+       157: putfield      #54                 // Field u:Lt;
+       160: goto          230
+       163: aload_1
+       164: getfield      #54                 // Field u:Lt;
+       167: dup
+       168: astore        4
+       170: monitorenter
+       171: aload_1
+       172: getfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+       175: aload_3
+       176: aload_2
+       177: aload_1
+       178: getfield      #48                 // Field o:Ljava/util/Enumeration;
+       181: invokeinterface #89,  1           // InterfaceMethod java/util/Enumeration.nextElement:()Ljava/lang/Object;
+       186: checkcast     #26                 // class javax/bluetooth/RemoteDevice
+       189: aload_1
+       190: getfield      #54                 // Field u:Lt;
+       193: invokevirtual #75                 // Method javax/bluetooth/DiscoveryAgent.searchServices:([I[Ljavax/bluetooth/UUID;Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DiscoveryListener;)I
+       196: pop
+       197: aload_1
+       198: getfield      #54                 // Field u:Lt;
+       201: invokevirtual #62                 // Method java/lang/Object.wait:()V
+       204: goto          218
+       207: pop
+       208: iconst_0
+       209: putstatic     #36                 // Field c:Z
+       212: aload         4
+       214: monitorexit
+       215: goto          854
+       218: aload         4
+       220: monitorexit
+       221: goto          230
+       224: astore_1
+       225: aload         4
+       227: monitorexit
+       228: aload_1
+       229: athrow
+       230: aload_1
+       231: getfield      #48                 // Field o:Ljava/util/Enumeration;
+       234: invokeinterface #88,  1           // InterfaceMethod java/util/Enumeration.hasMoreElements:()Z
+       239: ifne          163
+       242: goto          253
+       245: pop
+       246: iconst_0
+       247: putstatic     #36                 // Field c:Z
+       250: goto          854
+       253: aload_1
+       254: getfield      #54                 // Field u:Lt;
+       257: getfield      #59                 // Field t.a:Ljavax/bluetooth/ServiceRecord;
+       260: ifnull        314
+       263: aload_1
+       264: aload_1
+       265: getfield      #54                 // Field u:Lt;
+       268: getfield      #59                 // Field t.a:Ljavax/bluetooth/ServiceRecord;
+       271: invokeinterface #96,  1           // InterfaceMethod javax/bluetooth/ServiceRecord.getHostDevice:()Ljavax/bluetooth/RemoteDevice;
+       276: iconst_1
+       277: invokevirtual #82                 // Method javax/bluetooth/RemoteDevice.getFriendlyName:(Z)Ljava/lang/String;
+       280: putfield      #43                 // Field j:Ljava/lang/String;
+       283: invokestatic  #79                 // Method javax/bluetooth/LocalDevice.getLocalDevice:()Ljavax/bluetooth/LocalDevice;
+       286: invokevirtual #78                 // Method javax/bluetooth/LocalDevice.getFriendlyName:()Ljava/lang/String;
+       289: pop
+       290: aload_1
+       291: getfield      #54                 // Field u:Lt;
+       294: getfield      #59                 // Field t.a:Ljavax/bluetooth/ServiceRecord;
+       297: iconst_0
+       298: iconst_0
+       299: invokeinterface #95,  3           // InterfaceMethod javax/bluetooth/ServiceRecord.getConnectionURL:(IZ)Ljava/lang/String;
+       304: putstatic     #35                 // Field b:Ljava/lang/String;
+       307: goto          314
+       310: pop
+       311: goto          854
+       314: goto          854
+       317: getstatic     #34                 // Field a:Z
+       320: ifeq          555
+       323: aload_0
+       324: astore_1
+       325: aload_1
+       326: invokestatic  #79                 // Method javax/bluetooth/LocalDevice.getLocalDevice:()Ljavax/bluetooth/LocalDevice;
+       329: putfield      #51                 // Field r:Ljavax/bluetooth/LocalDevice;
+       332: aload_1
+       333: getfield      #51                 // Field r:Ljavax/bluetooth/LocalDevice;
+       336: ldc           #1                  // int 10390323
+       338: invokevirtual #81                 // Method javax/bluetooth/LocalDevice.setDiscoverable:(I)Z
+       341: pop
+       342: aload_1
+       343: new           #14                 // class java/lang/StringBuffer
+       346: dup
+       347: invokespecial #66                 // Method java/lang/StringBuffer."<init>":()V
+       350: ldc           #4                  // String btl2cap://localhost:
+       352: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       355: aload_1
+       356: getfield      #44                 // Field k:Ljava/lang/String;
+       359: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       362: invokevirtual #68                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+       365: invokestatic  #84                 // Method javax/microedition/io/Connector.open:(Ljava/lang/String;)Ljavax/microedition/io/Connection;
+       368: checkcast     #24                 // class javax/bluetooth/L2CAPConnectionNotifier
+       371: putfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+       374: aload_1
+       375: aload_1
+       376: getfield      #51                 // Field r:Ljavax/bluetooth/LocalDevice;
+       379: aload_1
+       380: getfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+       383: invokevirtual #80                 // Method javax/bluetooth/LocalDevice.getRecord:(Ljavax/microedition/io/Connection;)Ljavax/bluetooth/ServiceRecord;
+       386: putfield      #56                 // Field w:Ljavax/bluetooth/ServiceRecord;
+       389: aload_1
+       390: aload_1
+       391: getfield      #51                 // Field r:Ljavax/bluetooth/LocalDevice;
+       394: invokevirtual #78                 // Method javax/bluetooth/LocalDevice.getFriendlyName:()Ljava/lang/String;
+       397: putfield      #53                 // Field t:Ljava/lang/String;
+       400: aload_1
+       401: getfield      #56                 // Field w:Ljavax/bluetooth/ServiceRecord;
+       404: aload_1
+       405: getfield      #45                 // Field l:[I
+       408: iconst_0
+       409: iaload
+       410: new           #21                 // class javax/bluetooth/DataElement
+       413: dup
+       414: bipush        32
+       416: aload_1
+       417: getfield      #53                 // Field t:Ljava/lang/String;
+       420: invokespecial #74                 // Method javax/bluetooth/DataElement."<init>":(ILjava/lang/Object;)V
+       423: invokeinterface #97,  3           // InterfaceMethod javax/bluetooth/ServiceRecord.setAttributeValue:(ILjavax/bluetooth/DataElement;)Z
+       428: pop
+       429: aload_1
+       430: getfield      #56                 // Field w:Ljavax/bluetooth/ServiceRecord;
+       433: iconst_0
+       434: iconst_1
+       435: invokeinterface #95,  3           // InterfaceMethod javax/bluetooth/ServiceRecord.getConnectionURL:(IZ)Ljava/lang/String;
+       440: bipush        10
+       442: aload_1
+       443: getfield      #56                 // Field w:Ljavax/bluetooth/ServiceRecord;
+       446: iconst_0
+       447: iconst_1
+       448: invokeinterface #95,  3           // InterfaceMethod javax/bluetooth/ServiceRecord.getConnectionURL:(IZ)Ljava/lang/String;
+       453: invokevirtual #64                 // Method java/lang/String.length:()I
+       456: invokevirtual #65                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+       459: dup
+       460: putstatic     #35                 // Field b:Ljava/lang/String;
+       463: iconst_0
+       464: getstatic     #35                 // Field b:Ljava/lang/String;
+       467: ldc           #3                  // String ;
+       469: invokevirtual #63                 // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+       472: invokevirtual #65                 // Method java/lang/String.substring:(II)Ljava/lang/String;
+       475: putstatic     #35                 // Field b:Ljava/lang/String;
+       478: aload_1
+       479: aload_1
+       480: getfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+       483: invokeinterface #93,  1           // InterfaceMethod javax/bluetooth/L2CAPConnectionNotifier.acceptAndOpen:()Ljavax/bluetooth/L2CAPConnection;
+       488: putfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       491: aload_1
+       492: getfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+       495: invokeinterface #94,  1           // InterfaceMethod javax/bluetooth/L2CAPConnectionNotifier.close:()V
+       500: aload_1
+       501: astore_2
+       502: iconst_0
+       503: putstatic     #41                 // Field h:Z
+       506: aload_2
+       507: getfield      #38                 // Field e:[B
+       510: iconst_0
+       511: getstatic     #58                 // Field r.y:B
+       514: bastore
+       515: aload_2
+       516: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       519: aload_2
+       520: getfield      #38                 // Field e:[B
+       523: invokeinterface #92,  2           // InterfaceMethod javax/bluetooth/L2CAPConnection.send:([B)V
+       528: iconst_1
+       529: putstatic     #41                 // Field h:Z
+       532: goto          540
+       535: pop
+       536: aload_2
+       537: invokespecial #86                 // Method d:()V
+       540: iconst_1
+       541: putstatic     #36                 // Field c:Z
+       544: goto          646
+       547: pop
+       548: iconst_0
+       549: putstatic     #36                 // Field c:Z
+       552: goto          646
+       555: getstatic     #35                 // Field b:Ljava/lang/String;
+       558: ifnonnull     568
+       561: aload_0
+       562: invokespecial #85                 // Method c:()V
+       565: goto          646
+       568: aload_0
+       569: astore_1
+       570: aload_1
+       571: getstatic     #35                 // Field b:Ljava/lang/String;
+       574: invokestatic  #84                 // Method javax/microedition/io/Connector.open:(Ljava/lang/String;)Ljavax/microedition/io/Connection;
+       577: checkcast     #23                 // class javax/bluetooth/L2CAPConnection
+       580: putfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       583: iconst_1
+       584: putstatic     #36                 // Field c:Z
+       587: goto          595
+       590: pop
+       591: iconst_0
+       592: putstatic     #36                 // Field c:Z
+       595: aload_1
+       596: astore_2
+       597: iconst_0
+       598: putstatic     #41                 // Field h:Z
+       601: aload_2
+       602: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       605: aload_2
+       606: getfield      #37                 // Field d:[B
+       609: invokeinterface #91,  2           // InterfaceMethod javax/bluetooth/L2CAPConnection.receive:([B)I
+       614: pop
+       615: iconst_1
+       616: putstatic     #41                 // Field h:Z
+       619: aload_2
+       620: getfield      #37                 // Field d:[B
+       623: iconst_0
+       624: baload
+       625: putstatic     #58                 // Field r.y:B
+       628: aload_2
+       629: iconst_1
+       630: putfield      #40                 // Field g:B
+       633: goto          646
+       636: pop
+       637: aload_2
+       638: invokespecial #86                 // Method d:()V
+       641: aload_2
+       642: iconst_m1
+       643: putfield      #40                 // Field g:B
+       646: getstatic     #36                 // Field c:Z
+       649: ifeq          774
+       652: aload_0
+       653: getfield      #37                 // Field d:[B
+       656: astore_1
+       657: aload_0
+       658: getfield      #38                 // Field e:[B
+       661: astore_2
+       662: iconst_0
+       663: putstatic     #41                 // Field h:Z
+       666: goto          768
+       669: invokestatic  #72                 // Method java/lang/Thread.yield:()V
+       672: goto          676
+       675: pop
+       676: getstatic     #41                 // Field h:Z
+       679: ifne          768
+       682: invokestatic  #69                 // Method java/lang/System.currentTimeMillis:()J
+       685: pop2
+       686: getstatic     #34                 // Field a:Z
+       689: ifeq          728
+       692: aload_0
+       693: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       696: aload_2
+       697: invokeinterface #92,  2           // InterfaceMethod javax/bluetooth/L2CAPConnection.send:([B)V
+       702: aload_0
+       703: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       706: aload_1
+       707: invokeinterface #91,  2           // InterfaceMethod javax/bluetooth/L2CAPConnection.receive:([B)I
+       712: pop
+       713: iconst_1
+       714: putstatic     #41                 // Field h:Z
+       717: goto          764
+       720: pop
+       721: aload_0
+       722: invokespecial #86                 // Method d:()V
+       725: goto          768
+       728: aload_0
+       729: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       732: aload_1
+       733: invokeinterface #91,  2           // InterfaceMethod javax/bluetooth/L2CAPConnection.receive:([B)I
+       738: pop
+       739: aload_0
+       740: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       743: aload_2
+       744: invokeinterface #92,  2           // InterfaceMethod javax/bluetooth/L2CAPConnection.send:([B)V
+       749: iconst_1
+       750: putstatic     #41                 // Field h:Z
+       753: goto          764
+       756: pop
+       757: aload_0
+       758: invokespecial #86                 // Method d:()V
+       761: goto          768
+       764: invokestatic  #69                 // Method java/lang/System.currentTimeMillis:()J
+       767: pop2
+       768: getstatic     #36                 // Field c:Z
+       771: ifne          669
+       774: aload_0
+       775: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       778: invokeinterface #90,  1           // InterfaceMethod javax/bluetooth/L2CAPConnection.close:()V
+       783: goto          787
+       786: pop
+       787: aload_0
+       788: aconst_null
+       789: putfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+       792: iconst_0
+       793: putstatic     #41                 // Field h:Z
+       796: aload_0
+       797: aconst_null
+       798: putfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+       801: aload_0
+       802: aconst_null
+       803: putfield      #46                 // Field m:Ljava/lang/String;
+       806: aload_0
+       807: aconst_null
+       808: putfield      #56                 // Field w:Ljavax/bluetooth/ServiceRecord;
+       811: aload_0
+       812: aconst_null
+       813: putfield      #51                 // Field r:Ljavax/bluetooth/LocalDevice;
+       816: aload_0
+       817: aconst_null
+       818: putfield      #50                 // Field q:La;
+       821: aload_0
+       822: aconst_null
+       823: putfield      #54                 // Field u:Lt;
+       826: aload_0
+       827: aconst_null
+       828: putfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+       831: aload_0
+       832: aconst_null
+       833: putfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+       836: aload_0
+       837: aconst_null
+       838: putfield      #48                 // Field o:Ljava/util/Enumeration;
+       841: aconst_null
+       842: putstatic     #35                 // Field b:Ljava/lang/String;
+       845: iconst_0
+       846: putstatic     #36                 // Field c:Z
+       849: aload_0
+       850: iconst_0
+       851: putfield      #39                 // Field f:Z
+       854: aload_0
+       855: iconst_0
+       856: putfield      #39                 // Field f:Z
+       859: iconst_0
+       860: putstatic     #42                 // Field i:Z
+       863: return
+      Exception table:
+         from    to  target type
+            74    81    84   Class java/lang/InterruptedException
+            60    91    99   any
+            94    96    99   any
+            99   102    99   any
+           197   204   207   Class java/lang/InterruptedException
+           171   215   224   any
+           218   221   224   any
+           224   228   224   any
+            13    91   245   Class javax/bluetooth/BluetoothStateException
+            94   215   245   Class javax/bluetooth/BluetoothStateException
+           218   242   245   Class javax/bluetooth/BluetoothStateException
+           263   307   310   Class java/lang/Exception
+           515   532   535   Class java/lang/Exception
+           325   544   547   Class java/lang/Exception
+           601   633   636   Class java/lang/Exception
+           570   587   590   Class java/lang/Exception
+           669   672   675   Class java/lang/Exception
+           692   717   720   Class java/lang/Exception
+           728   753   756   Class java/lang/Exception
+           774   783   786   Class java/lang/Exception
+      StackMap: number_of_entries = 35
+        frame_type = 255 offset = 84
+          locals = [ class k, class k, class a ]
+          stack = [ class java/lang/InterruptedException ]
+        frame_type = 255 offset = 94
+          locals = [ class k, class k, class a ]
+          stack = []
+        frame_type = 255 offset = 99
+          locals = [ class k, class k, class a ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 offset = 104
+          locals = [ class k, class k, class a ]
+          stack = []
+        frame_type = 255 offset = 163
+          locals = [ class k, class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 207
+          locals = [ class k, class k, class "[Ljavax/bluetooth/UUID;", class "[I", class t ]
+          stack = [ class java/lang/InterruptedException ]
+        frame_type = 255 offset = 218
+          locals = [ class k, class k, class "[Ljavax/bluetooth/UUID;", class "[I", class t ]
+          stack = []
+        frame_type = 255 offset = 224
+          locals = [ class k, class java/lang/Object, class "[Ljavax/bluetooth/UUID;", class "[I", class t ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 255 offset = 230
+          locals = [ class k, class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 245
+          locals = [ class k, class java/lang/Object ]
+          stack = [ class javax/bluetooth/BluetoothStateException ]
+        frame_type = 255 offset = 253
+          locals = [ class k, class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 310
+          locals = [ class k, class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 314
+          locals = [ class k, class k, class "[Ljavax/bluetooth/UUID;", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 317
+          locals = [ class k ]
+          stack = []
+        frame_type = 255 offset = 535
+          locals = [ class k, class k, class k ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 540
+          locals = [ class k, class k, class k ]
+          stack = []
+        frame_type = 255 offset = 547
+          locals = [ class k, class k ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 555
+          locals = [ class k ]
+          stack = []
+        frame_type = 255 offset = 568
+          locals = [ class k ]
+          stack = []
+        frame_type = 255 offset = 590
+          locals = [ class k, class k ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 595
+          locals = [ class k, class k ]
+          stack = []
+        frame_type = 255 offset = 636
+          locals = [ class k, class k, class k ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 646
+          locals = [ class k ]
+          stack = []
+        frame_type = 255 offset = 669
+          locals = [ class k, class "[B", class "[B" ]
+          stack = []
+        frame_type = 255 offset = 675
+          locals = [ class k, class "[B", class "[B" ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 676
+          locals = [ class k, class "[B", class "[B" ]
+          stack = []
+        frame_type = 255 offset = 720
+          locals = [ class k, class "[B", class "[B" ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 728
+          locals = [ class k, class "[B", class "[B" ]
+          stack = []
+        frame_type = 255 offset = 756
+          locals = [ class k, class "[B", class "[B" ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 764
+          locals = [ class k, class "[B", class "[B" ]
+          stack = []
+        frame_type = 255 offset = 768
+          locals = [ class k, class "[B", class "[B" ]
+          stack = []
+        frame_type = 255 offset = 774
+          locals = [ class k ]
+          stack = []
+        frame_type = 255 offset = 786
+          locals = [ class k ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 787
+          locals = [ class k ]
+          stack = []
+        frame_type = 255 offset = 854
+          locals = [ class k ]
+          stack = []
+
+  public final void b();
+    descriptor: ()V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=4, locals=1, args_size=1
+         0: aload_0
+         1: aconst_null
+         2: putfield      #57                 // Field x:Ljava/lang/Thread;
+         5: iconst_0
+         6: putstatic     #36                 // Field c:Z
+         9: aload_0
+        10: new           #16                 // class java/lang/Thread
+        13: dup
+        14: aload_0
+        15: invokespecial #70                 // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+        18: putfield      #57                 // Field x:Ljava/lang/Thread;
+        21: aload_0
+        22: getfield      #57                 // Field x:Ljava/lang/Thread;
+        25: invokevirtual #71                 // Method java/lang/Thread.start:()V
+        28: return
+
+  private void d();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=1, args_size=1
+         0: iconst_0
+         1: putstatic     #36                 // Field c:Z
+         4: aload_0
+         5: getfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+         8: invokeinterface #90,  1           // InterfaceMethod javax/bluetooth/L2CAPConnection.close:()V
+        13: goto          17
+        16: pop
+        17: aload_0
+        18: aconst_null
+        19: putfield      #47                 // Field n:Ljavax/bluetooth/L2CAPConnection;
+        22: aload_0
+        23: iconst_0
+        24: putfield      #39                 // Field f:Z
+        27: iconst_0
+        28: putstatic     #41                 // Field h:Z
+        31: aload_0
+        32: aconst_null
+        33: putfield      #55                 // Field v:Ljavax/bluetooth/L2CAPConnectionNotifier;
+        36: aload_0
+        37: aconst_null
+        38: putfield      #46                 // Field m:Ljava/lang/String;
+        41: aload_0
+        42: aconst_null
+        43: putfield      #56                 // Field w:Ljavax/bluetooth/ServiceRecord;
+        46: aload_0
+        47: aconst_null
+        48: putfield      #51                 // Field r:Ljavax/bluetooth/LocalDevice;
+        51: aload_0
+        52: aconst_null
+        53: putfield      #50                 // Field q:La;
+        56: aload_0
+        57: aconst_null
+        58: putfield      #54                 // Field u:Lt;
+        61: aload_0
+        62: aconst_null
+        63: putfield      #52                 // Field s:Ljavax/bluetooth/LocalDevice;
+        66: aload_0
+        67: aconst_null
+        68: putfield      #49                 // Field p:Ljavax/bluetooth/DiscoveryAgent;
+        71: aload_0
+        72: aconst_null
+        73: putfield      #48                 // Field o:Ljava/util/Enumeration;
+        76: aconst_null
+        77: putstatic     #35                 // Field b:Ljava/lang/String;
+        80: return
+      Exception table:
+         from    to  target type
+             4    13    16   Class java/lang/Exception
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 16
+          locals = [ class k ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 17
+          locals = [ class k ]
+          stack = []
+}

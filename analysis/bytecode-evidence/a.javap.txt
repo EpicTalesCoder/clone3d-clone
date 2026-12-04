@@ -1,0 +1,145 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/a.class
+  Last modified Dec 4, 2026; size 914 bytes
+  SHA-256 checksum c8862bc7a7ca01b0d298010c227519f22e303f9fb74ede0628abe4393c01e80e
+final class a implements javax.bluetooth.DiscoveryListener
+  minor version: 0
+  major version: 48
+  flags: (0x0030) ACC_FINAL, ACC_SUPER
+  this_class: #1                          // a
+  super_class: #2                         // java/lang/Object
+  interfaces: 1, fields: 1, methods: 5, attributes: 0
+Constant pool:
+   #1 = Class              #34            // a
+   #2 = Class              #40            // java/lang/Object
+   #3 = Class              #41            // java/lang/Throwable
+   #4 = Class              #42            // java/util/Vector
+   #5 = Class              #43            // javax/bluetooth/DeviceClass
+   #6 = Class              #44            // javax/bluetooth/DiscoveryListener
+   #7 = Class              #45            // javax/bluetooth/RemoteDevice
+   #8 = Class              #46            // k
+   #9 = Fieldref           #1.#17         // a.a:Ljava/util/Vector;
+  #10 = Methodref          #2.#16         // java/lang/Object."<init>":()V
+  #11 = Methodref          #2.#21         // java/lang/Object.notify:()V
+  #12 = Methodref          #4.#16         // java/util/Vector."<init>":()V
+  #13 = Methodref          #4.#18         // java/util/Vector.addElement:(Ljava/lang/Object;)V
+  #14 = Methodref          #4.#19         // java/util/Vector.contains:(Ljava/lang/Object;)Z
+  #15 = Methodref          #5.#20         // javax/bluetooth/DeviceClass.getMajorDeviceClass:()I
+  #16 = NameAndType        #31:#23        // "<init>":()V
+  #17 = NameAndType        #34:#33        // a:Ljava/util/Vector;
+  #18 = NameAndType        #35:#27        // addElement:(Ljava/lang/Object;)V
+  #19 = NameAndType        #36:#28        // contains:(Ljava/lang/Object;)Z
+  #20 = NameAndType        #38:#22        // getMajorDeviceClass:()I
+  #21 = NameAndType        #47:#23        // notify:()V
+  #22 = Utf8               ()I
+  #23 = Utf8               ()V
+  #24 = Utf8               (I)V
+  #25 = Utf8               (II)V
+  #26 = Utf8               (I[Ljavax/bluetooth/ServiceRecord;)V
+  #27 = Utf8               (Ljava/lang/Object;)V
+  #28 = Utf8               (Ljava/lang/Object;)Z
+  #29 = Utf8               (Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DeviceClass;)V
+  #30 = Utf8               (Lk;)V
+  #31 = Utf8               <init>
+  #32 = Utf8               Code
+  #33 = Utf8               Ljava/util/Vector;
+  #34 = Utf8               a
+  #35 = Utf8               addElement
+  #36 = Utf8               contains
+  #37 = Utf8               deviceDiscovered
+  #38 = Utf8               getMajorDeviceClass
+  #39 = Utf8               inquiryCompleted
+  #40 = Utf8               java/lang/Object
+  #41 = Utf8               java/lang/Throwable
+  #42 = Utf8               java/util/Vector
+  #43 = Utf8               javax/bluetooth/DeviceClass
+  #44 = Utf8               javax/bluetooth/DiscoveryListener
+  #45 = Utf8               javax/bluetooth/RemoteDevice
+  #46 = Utf8               k
+  #47 = Utf8               notify
+  #48 = Utf8               serviceSearchCompleted
+  #49 = Utf8               servicesDiscovered
+  #50 = Utf8               StackMap
+{
+  public java.util.Vector a;
+    descriptor: Ljava/util/Vector;
+    flags: (0x0001) ACC_PUBLIC
+
+  public a(k);
+    descriptor: (Lk;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #10                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #4                  // class java/util/Vector
+         8: dup
+         9: invokespecial #12                 // Method java/util/Vector."<init>":()V
+        12: putfield      #9                  // Field a:Ljava/util/Vector;
+        15: return
+
+  public final void deviceDiscovered(javax.bluetooth.RemoteDevice, javax.bluetooth.DeviceClass);
+    descriptor: (Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DeviceClass;)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=3, args_size=3
+         0: aload_2
+         1: invokevirtual #15                 // Method javax/bluetooth/DeviceClass.getMajorDeviceClass:()I
+         4: pop
+         5: aload_0
+         6: getfield      #9                  // Field a:Ljava/util/Vector;
+         9: aload_1
+        10: invokevirtual #14                 // Method java/util/Vector.contains:(Ljava/lang/Object;)Z
+        13: ifne          24
+        16: aload_0
+        17: getfield      #9                  // Field a:Ljava/util/Vector;
+        20: aload_1
+        21: invokevirtual #13                 // Method java/util/Vector.addElement:(Ljava/lang/Object;)V
+        24: return
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 24
+          locals = [ class a, class javax/bluetooth/RemoteDevice, class javax/bluetooth/DeviceClass ]
+          stack = []
+
+  public final void inquiryCompleted(int);
+    descriptor: (I)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: dup
+         2: astore_1
+         3: monitorenter
+         4: aload_0
+         5: invokevirtual #11                 // Method java/lang/Object.notify:()V
+         8: aload_1
+         9: monitorexit
+        10: return
+        11: astore_2
+        12: aload_1
+        13: monitorexit
+        14: aload_2
+        15: athrow
+      Exception table:
+         from    to  target type
+             4    10    11   any
+            11    14    11   any
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 11
+          locals = [ class a, class a ]
+          stack = [ class java/lang/Throwable ]
+
+  public final void serviceSearchCompleted(int, int);
+    descriptor: (II)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=0, locals=3, args_size=3
+         0: return
+
+  public final void servicesDiscovered(int, javax.bluetooth.ServiceRecord[]);
+    descriptor: (I[Ljavax/bluetooth/ServiceRecord;)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=0, locals=3, args_size=3
+         0: return
+}

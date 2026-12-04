@@ -1,0 +1,297 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/m.class
+  Last modified Dec 4, 2026; size 1446 bytes
+  SHA-256 checksum 6470694917bfaaf3c14fbc4d3c761495e0c98776ba04d555aacc4a143fc93edd
+public class m extends javax.microedition.lcdui.Canvas
+  minor version: 0
+  major version: 48
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #7                          // m
+  super_class: #4                         // javax/microedition/lcdui/Canvas
+  interfaces: 0, fields: 1, methods: 5, attributes: 0
+Constant pool:
+   #1 = Class              #47            // NET_Lizard
+   #2 = Class              #48            // "[I"
+   #3 = Class              #58            // java/lang/Exception
+   #4 = Class              #59            // javax/microedition/lcdui/Canvas
+   #5 = Class              #60            // javax/microedition/lcdui/Display
+   #6 = Class              #61            // javax/microedition/lcdui/Graphics
+   #7 = Class              #62            // m
+   #8 = Fieldref           #1.#22         // NET_Lizard.a:LNET_Lizard;
+   #9 = Fieldref           #7.#23         // m.a:[I
+  #10 = Methodref          #4.#21         // javax/microedition/lcdui/Canvas."<init>":()V
+  #11 = Methodref          #5.#27         // javax/microedition/lcdui/Display.getDisplay:(Ljavax/microedition/midlet/MIDlet;)Ljavax/microedition/lcdui/Display;
+  #12 = Methodref          #5.#30         // javax/microedition/lcdui/Display.numAlphaLevels:()I
+  #13 = Methodref          #6.#24         // javax/microedition/lcdui/Graphics.drawRGB:([IIIIIIIZ)V
+  #14 = Methodref          #6.#25         // javax/microedition/lcdui/Graphics.fillRect:(IIII)V
+  #15 = Methodref          #6.#26         // javax/microedition/lcdui/Graphics.getColor:()I
+  #16 = Methodref          #6.#28         // javax/microedition/lcdui/Graphics.getTranslateX:()I
+  #17 = Methodref          #6.#29         // javax/microedition/lcdui/Graphics.getTranslateY:()I
+  #18 = Methodref          #6.#31         // javax/microedition/lcdui/Graphics.setColor:(I)V
+  #19 = Methodref          #6.#33         // javax/microedition/lcdui/Graphics.translate:(II)V
+  #20 = Methodref          #7.#32         // m.setFullScreenMode:(Z)V
+  #21 = NameAndType        #44:#35        // "<init>":()V
+  #22 = NameAndType        #49:#46        // a:LNET_Lizard;
+  #23 = NameAndType        #49:#48        // a:[I
+  #24 = NameAndType        #50:#43        // drawRGB:([IIIIIIIZ)V
+  #25 = NameAndType        #51:#38        // fillRect:(IIII)V
+  #26 = NameAndType        #52:#34        // getColor:()I
+  #27 = NameAndType        #53:#41        // getDisplay:(Ljavax/microedition/midlet/MIDlet;)Ljavax/microedition/lcdui/Display;
+  #28 = NameAndType        #55:#34        // getTranslateX:()I
+  #29 = NameAndType        #56:#34        // getTranslateY:()I
+  #30 = NameAndType        #63:#34        // numAlphaLevels:()I
+  #31 = NameAndType        #65:#36        // setColor:(I)V
+  #32 = NameAndType        #66:#42        // setFullScreenMode:(Z)V
+  #33 = NameAndType        #67:#37        // translate:(II)V
+  #34 = Utf8               ()I
+  #35 = Utf8               ()V
+  #36 = Utf8               (I)V
+  #37 = Utf8               (II)V
+  #38 = Utf8               (IIII)V
+  #39 = Utf8               (Ljavax/microedition/lcdui/Graphics;)V
+  #40 = Utf8               (Ljavax/microedition/lcdui/Graphics;IIIIII)V
+  #41 = Utf8               (Ljavax/microedition/midlet/MIDlet;)Ljavax/microedition/lcdui/Display;
+  #42 = Utf8               (Z)V
+  #43 = Utf8               ([IIIIIIIZ)V
+  #44 = Utf8               <init>
+  #45 = Utf8               Code
+  #46 = Utf8               LNET_Lizard;
+  #47 = Utf8               NET_Lizard
+  #48 = Utf8               [I
+  #49 = Utf8               a
+  #50 = Utf8               drawRGB
+  #51 = Utf8               fillRect
+  #52 = Utf8               getColor
+  #53 = Utf8               getDisplay
+  #54 = Utf8               getHeight
+  #55 = Utf8               getTranslateX
+  #56 = Utf8               getTranslateY
+  #57 = Utf8               getWidth
+  #58 = Utf8               java/lang/Exception
+  #59 = Utf8               javax/microedition/lcdui/Canvas
+  #60 = Utf8               javax/microedition/lcdui/Display
+  #61 = Utf8               javax/microedition/lcdui/Graphics
+  #62 = Utf8               m
+  #63 = Utf8               numAlphaLevels
+  #64 = Utf8               paint
+  #65 = Utf8               setColor
+  #66 = Utf8               setFullScreenMode
+  #67 = Utf8               translate
+  #68 = Utf8               StackMap
+{
+  static int[] a;
+    descriptor: [I
+    flags: (0x0008) ACC_STATIC
+
+  public m();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #10                 // Method javax/microedition/lcdui/Canvas."<init>":()V
+         4: aload_0
+         5: iconst_1
+         6: invokevirtual #20                 // Method setFullScreenMode:(Z)V
+         9: return
+
+  static final void a(javax.microedition.lcdui.Graphics, int, int, int, int, int, int);
+    descriptor: (Ljavax/microedition/lcdui/Graphics;IIIIII)V
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=9, locals=11, args_size=7
+         0: aload_0
+         1: invokevirtual #16                 // Method javax/microedition/lcdui/Graphics.getTranslateX:()I
+         4: istore        5
+         6: aload_0
+         7: invokevirtual #17                 // Method javax/microedition/lcdui/Graphics.getTranslateY:()I
+        10: istore        7
+        12: aload_0
+        13: iload         5
+        15: ineg
+        16: iload         7
+        18: ineg
+        19: invokevirtual #19                 // Method javax/microedition/lcdui/Graphics.translate:(II)V
+        22: iload_1
+        23: iload         5
+        25: iadd
+        26: istore_1
+        27: iload_2
+        28: iload         7
+        30: iadd
+        31: istore_2
+        32: sipush        480
+        35: istore        8
+        37: sipush        480
+        40: iload_3
+        41: if_icmpge     47
+        44: iload_3
+        45: istore        8
+        47: getstatic     #9                  // Field a:[I
+        50: ifnull        68
+        53: iload         8
+        55: getstatic     #9                  // Field a:[I
+        58: arraylength
+        59: if_icmpge     68
+        62: getstatic     #9                  // Field a:[I
+        65: arraylength
+        66: istore        8
+        68: iconst_1
+        69: istore        9
+        71: iconst_0
+        72: iload         6
+        74: bipush        24
+        76: ishl
+        77: iadd
+        78: istore        6
+        80: getstatic     #8                  // Field NET_Lizard.a:LNET_Lizard;
+        83: invokestatic  #11                 // Method javax/microedition/lcdui/Display.getDisplay:(Ljavax/microedition/midlet/MIDlet;)Ljavax/microedition/lcdui/Display;
+        86: invokevirtual #12                 // Method javax/microedition/lcdui/Display.numAlphaLevels:()I
+        89: iconst_2
+        90: if_icmple     197
+        93: getstatic     #9                  // Field a:[I
+        96: ifnull        118
+        99: getstatic     #9                  // Field a:[I
+       102: arraylength
+       103: iload         8
+       105: if_icmpne     118
+       108: getstatic     #9                  // Field a:[I
+       111: iconst_0
+       112: iaload
+       113: iload         6
+       115: if_icmpeq     179
+       118: getstatic     #9                  // Field a:[I
+       121: ifnull        133
+       124: getstatic     #9                  // Field a:[I
+       127: arraylength
+       128: iload         8
+       130: if_icmpeq     150
+       133: getstatic     #9                  // Field a:[I
+       136: ifnull        143
+       139: aconst_null
+       140: putstatic     #9                  // Field a:[I
+       143: iload         8
+       145: newarray       int
+       147: putstatic     #9                  // Field a:[I
+       150: getstatic     #9                  // Field a:[I
+       153: astore        8
+       155: iconst_0
+       156: istore        10
+       158: goto          171
+       161: aload         8
+       163: iload         10
+       165: iload         6
+       167: iastore
+       168: iinc          10, 1
+       171: iload         10
+       173: aload         8
+       175: arraylength
+       176: if_icmplt     161
+       179: aload_0
+       180: getstatic     #9                  // Field a:[I
+       183: iconst_0
+       184: iconst_0
+       185: iload_1
+       186: iload_2
+       187: iload_3
+       188: iload         4
+       190: iconst_1
+       191: invokevirtual #13                 // Method javax/microedition/lcdui/Graphics.drawRGB:([IIIIIIIZ)V
+       194: iconst_0
+       195: istore        9
+       197: goto          201
+       200: pop
+       201: iload         9
+       203: ifeq          236
+       206: aload_0
+       207: invokevirtual #15                 // Method javax/microedition/lcdui/Graphics.getColor:()I
+       210: istore        6
+       212: aload_0
+       213: iconst_0
+       214: invokevirtual #18                 // Method javax/microedition/lcdui/Graphics.setColor:(I)V
+       217: aload_0
+       218: iload_1
+       219: iload_2
+       220: iload_3
+       221: iload         4
+       223: invokevirtual #14                 // Method javax/microedition/lcdui/Graphics.fillRect:(IIII)V
+       226: aload_0
+       227: iload         6
+       229: invokevirtual #18                 // Method javax/microedition/lcdui/Graphics.setColor:(I)V
+       232: goto          236
+       235: pop
+       236: aload_0
+       237: iload         5
+       239: iload         7
+       241: invokevirtual #19                 // Method javax/microedition/lcdui/Graphics.translate:(II)V
+       244: return
+      Exception table:
+         from    to  target type
+            71   197   200   Class java/lang/Exception
+           206   232   235   Class java/lang/Exception
+      StackMap: number_of_entries = 14
+        frame_type = 255 offset = 47
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 68
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 118
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 133
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 143
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 150
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 161
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, class "[I", int, int ]
+          stack = []
+        frame_type = 255 offset = 171
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, class "[I", int, int ]
+          stack = []
+        frame_type = 255 offset = 179
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, top, int ]
+          stack = []
+        frame_type = 255 offset = 197
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, top, int ]
+          stack = []
+        frame_type = 255 offset = 200
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, top, int ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 201
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, top, int ]
+          stack = []
+        frame_type = 255 offset = 235
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, top, int ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 236
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, top, int ]
+          stack = []
+
+  public int getHeight();
+    descriptor: ()I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: sipush        320
+         3: ireturn
+
+  public int getWidth();
+    descriptor: ()I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: sipush        240
+         3: ireturn
+
+  public void paint(javax.microedition.lcdui.Graphics);
+    descriptor: (Ljavax/microedition/lcdui/Graphics;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=0, locals=2, args_size=2
+         0: return
+}

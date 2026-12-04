@@ -1,0 +1,1020 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/GlomoReg/GlomoDistributer.class
+  Last modified Dec 4, 2026; size 4688 bytes
+  SHA-256 checksum e7d9142b520458a992f08778492299b84673fda1d8771bbbf978b3be37737826
+public class GlomoReg.GlomoDistributer extends GlomoReg.GlomoInfoObject
+  minor version: 0
+  major version: 47
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #86                         // GlomoReg/GlomoDistributer
+  super_class: #87                        // GlomoReg/GlomoInfoObject
+  interfaces: 0, fields: 1, methods: 40, attributes: 0
+Constant pool:
+    #1 = Methodref          #87.#124      // GlomoReg/GlomoInfoObject."<init>":()V
+    #2 = Class              #125          // java/util/Hashtable
+    #3 = Methodref          #2.#126       // java/util/Hashtable."<init>":(I)V
+    #4 = Fieldref           #86.#127      // GlomoReg/GlomoDistributer.DistrFieldsOrder:Ljava/util/Hashtable;
+    #5 = Class              #128          // java/lang/String
+    #6 = String             #129          //
+    #7 = String             #130          // DistID
+    #8 = String             #131          // SubDistID
+    #9 = String             #132          // DistName
+   #10 = String             #133          // DistWWW
+   #11 = String             #134          // DistWWWTitle
+   #12 = String             #135          // DistMoreGamesLink
+   #13 = String             #136          // DistMoreGamesTitle
+   #14 = String             #137          // DistLetter
+   #15 = String             #138          // DistFlags
+   #16 = String             #139          // RegisterSizeKey
+   #17 = String             #140          // BonusSizeKey
+   #18 = String             #141          // RegisterSizeKeyType1
+   #19 = String             #142          // RegisterSizeKeyType2
+   #20 = String             #143          // RegisterSizeKeyType3
+   #21 = String             #144          // RegisterSizeKeyType4
+   #22 = String             #145          // TailSeparator
+   #23 = String             #146          // SmsKeyVersion
+   #24 = String             #147          // ,
+   #25 = String             #148          // ,id,chId,name,glink,glinkTtl,mglink,mglinkTtl,pflag,gflag,kszReg,kszBns,kszSub1,kszSub2,kszSub3,kszSub4,tailSepar,smsKeyVer
+   #26 = Methodref          #149.#150     // GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+   #27 = String             #151          // CFG_1
+   #28 = Methodref          #2.#152       // java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #29 = String             #153          // JAD_1
+   #30 = String             #154          // CFG_2
+   #31 = String             #155          // JAD_2
+   #32 = String             #156          // 0001
+   #33 = Methodref          #86.#157      // GlomoReg/GlomoDistributer.id:(Ljava/lang/String;)Ljava/lang/String;
+   #34 = String             #158          // 00
+   #35 = Methodref          #86.#159      // GlomoReg/GlomoDistributer.channelId:(Ljava/lang/String;)Ljava/lang/String;
+   #36 = String             #160          // GlowingMobile
+   #37 = Methodref          #86.#161      // GlomoReg/GlomoDistributer.name:(Ljava/lang/String;)Ljava/lang/String;
+   #38 = String             #162          // www.glowingmobile.com
+   #39 = Methodref          #86.#163      // GlomoReg/GlomoDistributer.gameLink:(Ljava/lang/String;)Ljava/lang/String;
+   #40 = String             #164          // Game link title
+   #41 = Methodref          #86.#165      // GlomoReg/GlomoDistributer.gameLinkTitle:(Ljava/lang/String;)Ljava/lang/String;
+   #42 = String             #166          // www.glomogames.com
+   #43 = Methodref          #86.#167      // GlomoReg/GlomoDistributer.moreGamesLink:(Ljava/lang/String;)Ljava/lang/String;
+   #44 = String             #168          // More games
+   #45 = Methodref          #86.#169      // GlomoReg/GlomoDistributer.moreGamesTitle:(Ljava/lang/String;)Ljava/lang/String;
+   #46 = String             #170          // A
+   #47 = Methodref          #86.#171      // GlomoReg/GlomoDistributer.partnerFlags:(Ljava/lang/String;)Ljava/lang/String;
+   #48 = String             #172          // FLAG
+   #49 = Methodref          #86.#173      // GlomoReg/GlomoDistributer.gameFlags:(Ljava/lang/String;)Ljava/lang/String;
+   #50 = String             #174          // 6
+   #51 = Methodref          #86.#175      // GlomoReg/GlomoDistributer.keySize_Register:(Ljava/lang/String;)Ljava/lang/String;
+   #52 = String             #176          // 4
+   #53 = Methodref          #86.#177      // GlomoReg/GlomoDistributer.keySize_Bonus:(Ljava/lang/String;)Ljava/lang/String;
+   #54 = Methodref          #86.#178      // GlomoReg/GlomoDistributer.keySize_SubscribeType1:(Ljava/lang/String;)Ljava/lang/String;
+   #55 = Methodref          #86.#179      // GlomoReg/GlomoDistributer.keySize_SubscribeType2:(Ljava/lang/String;)Ljava/lang/String;
+   #56 = Methodref          #86.#180      // GlomoReg/GlomoDistributer.keySize_SubscribeType3:(Ljava/lang/String;)Ljava/lang/String;
+   #57 = Methodref          #86.#181      // GlomoReg/GlomoDistributer.keySize_SubscribeType4:(Ljava/lang/String;)Ljava/lang/String;
+   #58 = String             #182          // #
+   #59 = Methodref          #86.#183      // GlomoReg/GlomoDistributer.smsCustomTailSeparator:(Ljava/lang/String;)Ljava/lang/String;
+   #60 = String             #184          // 0
+   #61 = Methodref          #86.#185      // GlomoReg/GlomoDistributer.smsKeyVersion:(Ljava/lang/String;)Ljava/lang/String;
+   #62 = Methodref          #86.#186      // GlomoReg/GlomoDistributer.info:(Ljava/lang/String;)Ljava/lang/String;
+   #63 = Methodref          #5.#187       // java/lang/String.length:()I
+   #64 = Methodref          #188.#189     // GlomoReg/GlomoConfig.versionInt:()I
+   #65 = Class              #190          // java/lang/StringBuffer
+   #66 = Methodref          #65.#124      // java/lang/StringBuffer."<init>":()V
+   #67 = Methodref          #65.#191      // java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+   #68 = Methodref          #65.#192      // java/lang/StringBuffer.toString:()Ljava/lang/String;
+   #69 = Methodref          #86.#193      // GlomoReg/GlomoDistributer.info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #70 = Methodref          #86.#194      // GlomoReg/GlomoDistributer.gameFlags:()Ljava/lang/String;
+   #71 = Methodref          #5.#195       // java/lang/String.indexOf:(Ljava/lang/String;)I
+   #72 = Methodref          #86.#196      // GlomoReg/GlomoDistributer.flag:(Ljava/lang/String;)Z
+   #73 = Methodref          #86.#197      // GlomoReg/GlomoDistributer.readConfig_from_JAD:([Ljava/lang/String;)[Ljava/lang/String;
+   #74 = String             #198          // CFG_
+   #75 = Methodref          #188.#199     // GlomoReg/GlomoConfig.version:()Ljava/lang/String;
+   #76 = Methodref          #2.#200       // java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #77 = Class              #201          // "[Ljava/lang/String;"
+   #78 = Methodref          #86.#202      // GlomoReg/GlomoDistributer.readFieldsFromArray:([Ljava/lang/String;[Ljava/lang/String;)V
+   #79 = String             #203          // JAD_
+   #80 = Methodref          #5.#204       // java/lang/String.compareTo:(Ljava/lang/String;)I
+   #81 = String             #205          // dst_
+   #82 = Methodref          #86.#206      // GlomoReg/GlomoDistributer.JAD:(Ljava/lang/String;)Ljava/lang/String;
+   #83 = Methodref          #86.#207      // GlomoReg/GlomoDistributer.readConfig_from_CFG:([Ljava/lang/String;II)V
+   #84 = String             #208          // ;
+   #85 = Methodref          #86.#209      // GlomoReg/GlomoDistributer.readFromArray:([Ljava/lang/String;)V
+   #86 = Class              #210          // GlomoReg/GlomoDistributer
+   #87 = Class              #211          // GlomoReg/GlomoInfoObject
+   #88 = Utf8               DistrFieldsOrder
+   #89 = Utf8               Ljava/util/Hashtable;
+   #90 = Utf8               <init>
+   #91 = Utf8               ()V
+   #92 = Utf8               Code
+   #93 = Utf8               id
+   #94 = Utf8               ()Ljava/lang/String;
+   #95 = Utf8               channelId
+   #96 = Utf8               name
+   #97 = Utf8               gameLink
+   #98 = Utf8               gameLinkTitle
+   #99 = Utf8               moreGamesLink
+  #100 = Utf8               moreGamesTitle
+  #101 = Utf8               partnerFlags
+  #102 = Utf8               gameFlags
+  #103 = Utf8               keySize_Register
+  #104 = Utf8               keySize_Bonus
+  #105 = Utf8               keySize_SubscribtionType1
+  #106 = Utf8               keySize_SubscribtionType2
+  #107 = Utf8               keySize_SubscribtionType3
+  #108 = Utf8               keySize_SubscribtionType4
+  #109 = Utf8               smsCustomTailSeparator
+  #110 = Utf8               smsKeyVersion
+  #111 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #112 = Utf8               keySize_SubscribeType1
+  #113 = Utf8               keySize_SubscribeType2
+  #114 = Utf8               keySize_SubscribeType3
+  #115 = Utf8               keySize_SubscribeType4
+  #116 = Utf8               checkGameFlag
+  #117 = Utf8               (Ljava/lang/String;)Z
+  #118 = Utf8               readFromArray
+  #119 = Utf8               ([Ljava/lang/String;)V
+  #120 = Utf8               readConfig_from_JAD
+  #121 = Utf8               ([Ljava/lang/String;)[Ljava/lang/String;
+  #122 = Utf8               readConfig_from_CFG
+  #123 = Utf8               ([Ljava/lang/String;II)V
+  #124 = NameAndType        #90:#91       // "<init>":()V
+  #125 = Utf8               java/util/Hashtable
+  #126 = NameAndType        #90:#212      // "<init>":(I)V
+  #127 = NameAndType        #88:#89       // DistrFieldsOrder:Ljava/util/Hashtable;
+  #128 = Utf8               java/lang/String
+  #129 = Utf8
+  #130 = Utf8               DistID
+  #131 = Utf8               SubDistID
+  #132 = Utf8               DistName
+  #133 = Utf8               DistWWW
+  #134 = Utf8               DistWWWTitle
+  #135 = Utf8               DistMoreGamesLink
+  #136 = Utf8               DistMoreGamesTitle
+  #137 = Utf8               DistLetter
+  #138 = Utf8               DistFlags
+  #139 = Utf8               RegisterSizeKey
+  #140 = Utf8               BonusSizeKey
+  #141 = Utf8               RegisterSizeKeyType1
+  #142 = Utf8               RegisterSizeKeyType2
+  #143 = Utf8               RegisterSizeKeyType3
+  #144 = Utf8               RegisterSizeKeyType4
+  #145 = Utf8               TailSeparator
+  #146 = Utf8               SmsKeyVersion
+  #147 = Utf8               ,
+  #148 = Utf8               ,id,chId,name,glink,glinkTtl,mglink,mglinkTtl,pflag,gflag,kszReg,kszBns,kszSub1,kszSub2,kszSub3,kszSub4,tailSepar,smsKeyVer
+  #149 = Class              #213          // GlomoReg/GlomoUtil
+  #150 = NameAndType        #214:#215     // split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+  #151 = Utf8               CFG_1
+  #152 = NameAndType        #216:#217     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #153 = Utf8               JAD_1
+  #154 = Utf8               CFG_2
+  #155 = Utf8               JAD_2
+  #156 = Utf8               0001
+  #157 = NameAndType        #93:#111      // id:(Ljava/lang/String;)Ljava/lang/String;
+  #158 = Utf8               00
+  #159 = NameAndType        #95:#111      // channelId:(Ljava/lang/String;)Ljava/lang/String;
+  #160 = Utf8               GlowingMobile
+  #161 = NameAndType        #96:#111      // name:(Ljava/lang/String;)Ljava/lang/String;
+  #162 = Utf8               www.glowingmobile.com
+  #163 = NameAndType        #97:#111      // gameLink:(Ljava/lang/String;)Ljava/lang/String;
+  #164 = Utf8               Game link title
+  #165 = NameAndType        #98:#111      // gameLinkTitle:(Ljava/lang/String;)Ljava/lang/String;
+  #166 = Utf8               www.glomogames.com
+  #167 = NameAndType        #99:#111      // moreGamesLink:(Ljava/lang/String;)Ljava/lang/String;
+  #168 = Utf8               More games
+  #169 = NameAndType        #100:#111     // moreGamesTitle:(Ljava/lang/String;)Ljava/lang/String;
+  #170 = Utf8               A
+  #171 = NameAndType        #101:#111     // partnerFlags:(Ljava/lang/String;)Ljava/lang/String;
+  #172 = Utf8               FLAG
+  #173 = NameAndType        #102:#111     // gameFlags:(Ljava/lang/String;)Ljava/lang/String;
+  #174 = Utf8               6
+  #175 = NameAndType        #103:#111     // keySize_Register:(Ljava/lang/String;)Ljava/lang/String;
+  #176 = Utf8               4
+  #177 = NameAndType        #104:#111     // keySize_Bonus:(Ljava/lang/String;)Ljava/lang/String;
+  #178 = NameAndType        #112:#111     // keySize_SubscribeType1:(Ljava/lang/String;)Ljava/lang/String;
+  #179 = NameAndType        #113:#111     // keySize_SubscribeType2:(Ljava/lang/String;)Ljava/lang/String;
+  #180 = NameAndType        #114:#111     // keySize_SubscribeType3:(Ljava/lang/String;)Ljava/lang/String;
+  #181 = NameAndType        #115:#111     // keySize_SubscribeType4:(Ljava/lang/String;)Ljava/lang/String;
+  #182 = Utf8               #
+  #183 = NameAndType        #109:#111     // smsCustomTailSeparator:(Ljava/lang/String;)Ljava/lang/String;
+  #184 = Utf8               0
+  #185 = NameAndType        #110:#111     // smsKeyVersion:(Ljava/lang/String;)Ljava/lang/String;
+  #186 = NameAndType        #218:#111     // info:(Ljava/lang/String;)Ljava/lang/String;
+  #187 = NameAndType        #219:#220     // length:()I
+  #188 = Class              #221          // GlomoReg/GlomoConfig
+  #189 = NameAndType        #222:#220     // versionInt:()I
+  #190 = Utf8               java/lang/StringBuffer
+  #191 = NameAndType        #223:#224     // append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #192 = NameAndType        #225:#94      // toString:()Ljava/lang/String;
+  #193 = NameAndType        #218:#226     // info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #194 = NameAndType        #102:#94      // gameFlags:()Ljava/lang/String;
+  #195 = NameAndType        #227:#228     // indexOf:(Ljava/lang/String;)I
+  #196 = NameAndType        #229:#117     // flag:(Ljava/lang/String;)Z
+  #197 = NameAndType        #120:#121     // readConfig_from_JAD:([Ljava/lang/String;)[Ljava/lang/String;
+  #198 = Utf8               CFG_
+  #199 = NameAndType        #230:#94      // version:()Ljava/lang/String;
+  #200 = NameAndType        #231:#232     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #201 = Utf8               [Ljava/lang/String;
+  #202 = NameAndType        #233:#234     // readFieldsFromArray:([Ljava/lang/String;[Ljava/lang/String;)V
+  #203 = Utf8               JAD_
+  #204 = NameAndType        #235:#228     // compareTo:(Ljava/lang/String;)I
+  #205 = Utf8               dst_
+  #206 = NameAndType        #236:#111     // JAD:(Ljava/lang/String;)Ljava/lang/String;
+  #207 = NameAndType        #122:#123     // readConfig_from_CFG:([Ljava/lang/String;II)V
+  #208 = Utf8               ;
+  #209 = NameAndType        #118:#119     // readFromArray:([Ljava/lang/String;)V
+  #210 = Utf8               GlomoReg/GlomoDistributer
+  #211 = Utf8               GlomoReg/GlomoInfoObject
+  #212 = Utf8               (I)V
+  #213 = Utf8               GlomoReg/GlomoUtil
+  #214 = Utf8               split
+  #215 = Utf8               (Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+  #216 = Utf8               put
+  #217 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #218 = Utf8               info
+  #219 = Utf8               length
+  #220 = Utf8               ()I
+  #221 = Utf8               GlomoReg/GlomoConfig
+  #222 = Utf8               versionInt
+  #223 = Utf8               append
+  #224 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #225 = Utf8               toString
+  #226 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #227 = Utf8               indexOf
+  #228 = Utf8               (Ljava/lang/String;)I
+  #229 = Utf8               flag
+  #230 = Utf8               version
+  #231 = Utf8               get
+  #232 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #233 = Utf8               readFieldsFromArray
+  #234 = Utf8               ([Ljava/lang/String;[Ljava/lang/String;)V
+  #235 = Utf8               compareTo
+  #236 = Utf8               JAD
+  #237 = Utf8               StackMap
+{
+  public java.util.Hashtable DistrFieldsOrder;
+    descriptor: Ljava/util/Hashtable;
+    flags: (0x0001) ACC_PUBLIC
+
+  public GlomoReg.GlomoDistributer();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method GlomoReg/GlomoInfoObject."<init>":()V
+         4: aload_0
+         5: new           #2                  // class java/util/Hashtable
+         8: dup
+         9: iconst_4
+        10: invokespecial #3                  // Method java/util/Hashtable."<init>":(I)V
+        13: putfield      #4                  // Field DistrFieldsOrder:Ljava/util/Hashtable;
+        16: bipush        18
+        18: anewarray     #5                  // class java/lang/String
+        21: dup
+        22: iconst_0
+        23: ldc           #6                  // String
+        25: aastore
+        26: dup
+        27: iconst_1
+        28: ldc           #7                  // String DistID
+        30: aastore
+        31: dup
+        32: iconst_2
+        33: ldc           #8                  // String SubDistID
+        35: aastore
+        36: dup
+        37: iconst_3
+        38: ldc           #9                  // String DistName
+        40: aastore
+        41: dup
+        42: iconst_4
+        43: ldc           #10                 // String DistWWW
+        45: aastore
+        46: dup
+        47: iconst_5
+        48: ldc           #11                 // String DistWWWTitle
+        50: aastore
+        51: dup
+        52: bipush        6
+        54: ldc           #12                 // String DistMoreGamesLink
+        56: aastore
+        57: dup
+        58: bipush        7
+        60: ldc           #13                 // String DistMoreGamesTitle
+        62: aastore
+        63: dup
+        64: bipush        8
+        66: ldc           #14                 // String DistLetter
+        68: aastore
+        69: dup
+        70: bipush        9
+        72: ldc           #15                 // String DistFlags
+        74: aastore
+        75: dup
+        76: bipush        10
+        78: ldc           #16                 // String RegisterSizeKey
+        80: aastore
+        81: dup
+        82: bipush        11
+        84: ldc           #17                 // String BonusSizeKey
+        86: aastore
+        87: dup
+        88: bipush        12
+        90: ldc           #18                 // String RegisterSizeKeyType1
+        92: aastore
+        93: dup
+        94: bipush        13
+        96: ldc           #19                 // String RegisterSizeKeyType2
+        98: aastore
+        99: dup
+       100: bipush        14
+       102: ldc           #20                 // String RegisterSizeKeyType3
+       104: aastore
+       105: dup
+       106: bipush        15
+       108: ldc           #21                 // String RegisterSizeKeyType4
+       110: aastore
+       111: dup
+       112: bipush        16
+       114: ldc           #22                 // String TailSeparator
+       116: aastore
+       117: dup
+       118: bipush        17
+       120: ldc           #23                 // String SmsKeyVersion
+       122: aastore
+       123: astore_1
+       124: ldc           #24                 // String ,
+       126: ldc           #25                 // String ,id,chId,name,glink,glinkTtl,mglink,mglinkTtl,pflag,gflag,kszReg,kszBns,kszSub1,kszSub2,kszSub3,kszSub4,tailSepar,smsKeyVer
+       128: invokestatic  #26                 // Method GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+       131: astore_2
+       132: aload_0
+       133: getfield      #4                  // Field DistrFieldsOrder:Ljava/util/Hashtable;
+       136: ldc           #27                 // String CFG_1
+       138: aload_1
+       139: invokevirtual #28                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       142: pop
+       143: aload_0
+       144: getfield      #4                  // Field DistrFieldsOrder:Ljava/util/Hashtable;
+       147: ldc           #29                 // String JAD_1
+       149: aload_2
+       150: invokevirtual #28                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       153: pop
+       154: aload_0
+       155: getfield      #4                  // Field DistrFieldsOrder:Ljava/util/Hashtable;
+       158: ldc           #30                 // String CFG_2
+       160: aload_1
+       161: invokevirtual #28                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       164: pop
+       165: aload_0
+       166: getfield      #4                  // Field DistrFieldsOrder:Ljava/util/Hashtable;
+       169: ldc           #31                 // String JAD_2
+       171: aload_2
+       172: invokevirtual #28                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       175: pop
+       176: aload_0
+       177: ldc           #32                 // String 0001
+       179: invokevirtual #33                 // Method id:(Ljava/lang/String;)Ljava/lang/String;
+       182: pop
+       183: aload_0
+       184: ldc           #34                 // String 00
+       186: invokevirtual #35                 // Method channelId:(Ljava/lang/String;)Ljava/lang/String;
+       189: pop
+       190: aload_0
+       191: ldc           #36                 // String GlowingMobile
+       193: invokevirtual #37                 // Method name:(Ljava/lang/String;)Ljava/lang/String;
+       196: pop
+       197: aload_0
+       198: ldc           #38                 // String www.glowingmobile.com
+       200: invokevirtual #39                 // Method gameLink:(Ljava/lang/String;)Ljava/lang/String;
+       203: pop
+       204: aload_0
+       205: ldc           #40                 // String Game link title
+       207: invokevirtual #41                 // Method gameLinkTitle:(Ljava/lang/String;)Ljava/lang/String;
+       210: pop
+       211: aload_0
+       212: ldc           #42                 // String www.glomogames.com
+       214: invokevirtual #43                 // Method moreGamesLink:(Ljava/lang/String;)Ljava/lang/String;
+       217: pop
+       218: aload_0
+       219: ldc           #44                 // String More games
+       221: invokevirtual #45                 // Method moreGamesTitle:(Ljava/lang/String;)Ljava/lang/String;
+       224: pop
+       225: aload_0
+       226: ldc           #46                 // String A
+       228: invokevirtual #47                 // Method partnerFlags:(Ljava/lang/String;)Ljava/lang/String;
+       231: pop
+       232: aload_0
+       233: ldc           #48                 // String FLAG
+       235: invokevirtual #49                 // Method gameFlags:(Ljava/lang/String;)Ljava/lang/String;
+       238: pop
+       239: aload_0
+       240: ldc           #50                 // String 6
+       242: invokevirtual #51                 // Method keySize_Register:(Ljava/lang/String;)Ljava/lang/String;
+       245: pop
+       246: aload_0
+       247: ldc           #52                 // String 4
+       249: invokevirtual #53                 // Method keySize_Bonus:(Ljava/lang/String;)Ljava/lang/String;
+       252: pop
+       253: aload_0
+       254: ldc           #50                 // String 6
+       256: invokevirtual #54                 // Method keySize_SubscribeType1:(Ljava/lang/String;)Ljava/lang/String;
+       259: pop
+       260: aload_0
+       261: ldc           #50                 // String 6
+       263: invokevirtual #55                 // Method keySize_SubscribeType2:(Ljava/lang/String;)Ljava/lang/String;
+       266: pop
+       267: aload_0
+       268: ldc           #50                 // String 6
+       270: invokevirtual #56                 // Method keySize_SubscribeType3:(Ljava/lang/String;)Ljava/lang/String;
+       273: pop
+       274: aload_0
+       275: ldc           #50                 // String 6
+       277: invokevirtual #57                 // Method keySize_SubscribeType4:(Ljava/lang/String;)Ljava/lang/String;
+       280: pop
+       281: aload_0
+       282: ldc           #58                 // String #
+       284: invokevirtual #59                 // Method smsCustomTailSeparator:(Ljava/lang/String;)Ljava/lang/String;
+       287: pop
+       288: aload_0
+       289: ldc           #60                 // String 0
+       291: invokevirtual #61                 // Method smsKeyVersion:(Ljava/lang/String;)Ljava/lang/String;
+       294: pop
+       295: return
+
+  public final java.lang.String id();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #7                  // String DistID
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String channelId();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=1
+         0: aload_0
+         1: ldc           #8                  // String SubDistID
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: astore_1
+         7: aload_1
+         8: invokevirtual #63                 // Method java/lang/String.length:()I
+        11: invokestatic  #64                 // Method GlomoReg/GlomoConfig.versionInt:()I
+        14: iconst_1
+        15: if_icmple     22
+        18: iconst_5
+        19: goto          23
+        22: iconst_2
+        23: if_icmpge     49
+        26: new           #65                 // class java/lang/StringBuffer
+        29: dup
+        30: invokespecial #66                 // Method java/lang/StringBuffer."<init>":()V
+        33: ldc           #60                 // String 0
+        35: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        38: aload_1
+        39: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        42: invokevirtual #68                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        45: astore_1
+        46: goto          7
+        49: aload_1
+        50: areturn
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 7
+          locals = [ class GlomoReg/GlomoDistributer, class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoDistributer, class java/lang/String ]
+          stack = [ int ]
+        frame_type = 255 offset = 23
+          locals = [ class GlomoReg/GlomoDistributer, class java/lang/String ]
+          stack = [ int, int ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoDistributer, class java/lang/String ]
+          stack = []
+
+  public final java.lang.String name();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #9                  // String DistName
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String gameLink();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #10                 // String DistWWW
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String gameLinkTitle();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #11                 // String DistWWWTitle
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String moreGamesLink();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #12                 // String DistMoreGamesLink
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String moreGamesTitle();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #13                 // String DistMoreGamesTitle
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String partnerFlags();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #14                 // String DistLetter
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String gameFlags();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #15                 // String DistFlags
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String keySize_Register();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #16                 // String RegisterSizeKey
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String keySize_Bonus();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #17                 // String BonusSizeKey
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String keySize_SubscribtionType1();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #18                 // String RegisterSizeKeyType1
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String keySize_SubscribtionType2();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #19                 // String RegisterSizeKeyType2
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String keySize_SubscribtionType3();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #20                 // String RegisterSizeKeyType3
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String keySize_SubscribtionType4();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #21                 // String RegisterSizeKeyType4
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String smsCustomTailSeparator();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #22                 // String TailSeparator
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String smsKeyVersion();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #23                 // String SmsKeyVersion
+         3: invokevirtual #62                 // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String id(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #7                  // String DistID
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String channelId(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #8                  // String SubDistID
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String name(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #9                  // String DistName
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String gameLinkTitle(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #11                 // String DistWWWTitle
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String gameLink(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #10                 // String DistWWW
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String moreGamesLink(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #12                 // String DistMoreGamesLink
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String moreGamesTitle(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #13                 // String DistMoreGamesTitle
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String partnerFlags(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #14                 // String DistLetter
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String gameFlags(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #15                 // String DistFlags
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String keySize_Register(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #16                 // String RegisterSizeKey
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String keySize_Bonus(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #17                 // String BonusSizeKey
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String keySize_SubscribeType1(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #18                 // String RegisterSizeKeyType1
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String keySize_SubscribeType2(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #19                 // String RegisterSizeKeyType2
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String keySize_SubscribeType3(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #20                 // String RegisterSizeKeyType3
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String keySize_SubscribeType4(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #21                 // String RegisterSizeKeyType4
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String smsCustomTailSeparator(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #22                 // String TailSeparator
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String smsKeyVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #23                 // String SmsKeyVersion
+         3: aload_1
+         4: invokevirtual #69                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final boolean checkGameFlag(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: invokevirtual #70                 // Method gameFlags:()Ljava/lang/String;
+         4: aload_1
+         5: invokevirtual #71                 // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+         8: iconst_m1
+         9: if_icmpgt     20
+        12: aload_0
+        13: aload_1
+        14: invokevirtual #72                 // Method flag:(Ljava/lang/String;)Z
+        17: ifeq          24
+        20: iconst_1
+        21: goto          25
+        24: iconst_0
+        25: ireturn
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 20
+          locals = [ class GlomoReg/GlomoDistributer, class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 24
+          locals = [ class GlomoReg/GlomoDistributer, class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 25
+          locals = [ class GlomoReg/GlomoDistributer, class java/lang/String ]
+          stack = [ int ]
+
+  public final void readFromArray(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #73                 // Method readConfig_from_JAD:([Ljava/lang/String;)[Ljava/lang/String;
+         5: pop
+         6: aload_0
+         7: aload_0
+         8: getfield      #4                  // Field DistrFieldsOrder:Ljava/util/Hashtable;
+        11: new           #65                 // class java/lang/StringBuffer
+        14: dup
+        15: invokespecial #66                 // Method java/lang/StringBuffer."<init>":()V
+        18: ldc           #74                 // String CFG_
+        20: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        23: invokestatic  #75                 // Method GlomoReg/GlomoConfig.version:()Ljava/lang/String;
+        26: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        29: invokevirtual #68                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        32: invokevirtual #76                 // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        35: checkcast     #77                 // class "[Ljava/lang/String;"
+        38: checkcast     #77                 // class "[Ljava/lang/String;"
+        41: aload_1
+        42: invokevirtual #78                 // Method readFieldsFromArray:([Ljava/lang/String;[Ljava/lang/String;)V
+        45: return
+
+  public final java.lang.String[] readConfig_from_JAD(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)[Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=6, locals=4, args_size=2
+         0: aload_0
+         1: getfield      #4                  // Field DistrFieldsOrder:Ljava/util/Hashtable;
+         4: new           #65                 // class java/lang/StringBuffer
+         7: dup
+         8: invokespecial #66                 // Method java/lang/StringBuffer."<init>":()V
+        11: ldc           #79                 // String JAD_
+        13: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        16: invokestatic  #75                 // Method GlomoReg/GlomoConfig.version:()Ljava/lang/String;
+        19: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        22: invokevirtual #68                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        25: invokevirtual #76                 // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        28: checkcast     #77                 // class "[Ljava/lang/String;"
+        31: checkcast     #77                 // class "[Ljava/lang/String;"
+        34: astore_2
+        35: iconst_0
+        36: istore_3
+        37: iload_3
+        38: aload_2
+        39: arraylength
+        40: if_icmpge     127
+        43: iload_3
+        44: aload_1
+        45: arraylength
+        46: if_icmpge     121
+        49: aload_2
+        50: iload_3
+        51: aaload
+        52: ldc           #6                  // String
+        54: invokevirtual #80                 // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        57: ifeq          121
+        60: aload_0
+        61: new           #65                 // class java/lang/StringBuffer
+        64: dup
+        65: invokespecial #66                 // Method java/lang/StringBuffer."<init>":()V
+        68: ldc           #81                 // String dst_
+        70: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        73: aload_2
+        74: iload_3
+        75: aaload
+        76: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        79: invokevirtual #68                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        82: invokevirtual #82                 // Method JAD:(Ljava/lang/String;)Ljava/lang/String;
+        85: ldc           #6                  // String
+        87: invokevirtual #80                 // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        90: ifeq          121
+        93: aload_1
+        94: iload_3
+        95: aload_0
+        96: new           #65                 // class java/lang/StringBuffer
+        99: dup
+       100: invokespecial #66                 // Method java/lang/StringBuffer."<init>":()V
+       103: ldc           #81                 // String dst_
+       105: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       108: aload_2
+       109: iload_3
+       110: aaload
+       111: invokevirtual #67                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       114: invokevirtual #68                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+       117: invokevirtual #82                 // Method JAD:(Ljava/lang/String;)Ljava/lang/String;
+       120: aastore
+       121: iinc          3, 1
+       124: goto          37
+       127: aload_1
+       128: areturn
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 37
+          locals = [ class GlomoReg/GlomoDistributer, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 255 offset = 121
+          locals = [ class GlomoReg/GlomoDistributer, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 255 offset = 127
+          locals = [ class GlomoReg/GlomoDistributer, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int ]
+          stack = []
+
+  public final void readConfig_from_CFG(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: iconst_0
+         3: iconst_1
+         4: invokevirtual #83                 // Method readConfig_from_CFG:([Ljava/lang/String;II)V
+         7: return
+
+  public final void readConfig_from_CFG(java.lang.String[], int, int);
+    descriptor: ([Ljava/lang/String;II)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=6, args_size=4
+         0: iload_2
+         1: istore        5
+         3: iload         5
+         5: iload_3
+         6: if_icmpge     46
+         9: iload         5
+        11: aload_1
+        12: arraylength
+        13: if_icmpge     46
+        16: ldc           #84                 // String ;
+        18: aload_1
+        19: iload         5
+        21: aaload
+        22: invokestatic  #26                 // Method GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+        25: astore        4
+        27: aload         4
+        29: arraylength
+        30: iconst_1
+        31: if_icmple     40
+        34: aload_0
+        35: aload         4
+        37: invokevirtual #85                 // Method readFromArray:([Ljava/lang/String;)V
+        40: iinc          5, 1
+        43: goto          3
+        46: return
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 3
+          locals = [ class GlomoReg/GlomoDistributer, class "[Ljava/lang/String;", int, int, top, int ]
+          stack = []
+        frame_type = 255 offset = 40
+          locals = [ class GlomoReg/GlomoDistributer, class "[Ljava/lang/String;", int, int, class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoDistributer, class "[Ljava/lang/String;", int, int, top, int ]
+          stack = []
+}

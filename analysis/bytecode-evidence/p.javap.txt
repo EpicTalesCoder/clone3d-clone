@@ -1,0 +1,358 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/p.class
+  Last modified Dec 4, 2026; size 986 bytes
+  SHA-256 checksum 1cc021d1f35855bb01a230b71aa97d9c019d40787c9d66149ba8935c03d49f49
+public final class p
+  minor version: 0
+  major version: 48
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // p
+  super_class: #1                         // java/lang/Object
+  interfaces: 0, fields: 42, methods: 1, attributes: 0
+Constant pool:
+    #1 = Class              #84           // java/lang/Object
+    #2 = Class              #90           // p
+    #3 = Fieldref           #2.#27        // p.A:B
+    #4 = Fieldref           #2.#28        // p.C:S
+    #5 = Fieldref           #2.#29        // p.D:S
+    #6 = Fieldref           #2.#30        // p.E:[I
+    #7 = Fieldref           #2.#31        // p.F:B
+    #8 = Fieldref           #2.#32        // p.K:B
+    #9 = Fieldref           #2.#33        // p.N:Z
+   #10 = Fieldref           #2.#34        // p.O:B
+   #11 = Fieldref           #2.#35        // p.P:Z
+   #12 = Fieldref           #2.#36        // p.a:B
+   #13 = Fieldref           #2.#37        // p.b:[I
+   #14 = Fieldref           #2.#38        // p.c:Z
+   #15 = Fieldref           #2.#39        // p.d:B
+   #16 = Fieldref           #2.#40        // p.g:[I
+   #17 = Fieldref           #2.#41        // p.h:S
+   #18 = Fieldref           #2.#42        // p.i:Z
+   #19 = Fieldref           #2.#43        // p.k:Z
+   #20 = Fieldref           #2.#44        // p.l:B
+   #21 = Fieldref           #2.#45        // p.m:B
+   #22 = Fieldref           #2.#46        // p.s:S
+   #23 = Fieldref           #2.#47        // p.u:B
+   #24 = Fieldref           #2.#48        // p.z:B
+   #25 = Methodref          #1.#26        // java/lang/Object."<init>":()V
+   #26 = NameAndType        #50:#49       // "<init>":()V
+   #27 = NameAndType        #51:#52       // A:B
+   #28 = NameAndType        #53:#68       // C:S
+   #29 = NameAndType        #55:#68       // D:S
+   #30 = NameAndType        #56:#70       // E:[I
+   #31 = NameAndType        #57:#52       // F:B
+   #32 = NameAndType        #62:#52       // K:B
+   #33 = NameAndType        #65:#69       // N:Z
+   #34 = NameAndType        #66:#52       // O:B
+   #35 = NameAndType        #67:#69       // P:Z
+   #36 = NameAndType        #74:#52       // a:B
+   #37 = NameAndType        #75:#70       // b:[I
+   #38 = NameAndType        #76:#69       // c:Z
+   #39 = NameAndType        #77:#52       // d:B
+   #40 = NameAndType        #80:#70       // g:[I
+   #41 = NameAndType        #81:#68       // h:S
+   #42 = NameAndType        #82:#69       // i:Z
+   #43 = NameAndType        #85:#69       // k:Z
+   #44 = NameAndType        #86:#52       // l:B
+   #45 = NameAndType        #87:#52       // m:B
+   #46 = NameAndType        #93:#68       // s:S
+   #47 = NameAndType        #95:#52       // u:B
+   #48 = NameAndType        #100:#52      // z:B
+   #49 = Utf8               ()V
+   #50 = Utf8               <init>
+   #51 = Utf8               A
+   #52 = Utf8               B
+   #53 = Utf8               C
+   #54 = Utf8               Code
+   #55 = Utf8               D
+   #56 = Utf8               E
+   #57 = Utf8               F
+   #58 = Utf8               G
+   #59 = Utf8               H
+   #60 = Utf8               I
+   #61 = Utf8               J
+   #62 = Utf8               K
+   #63 = Utf8               L
+   #64 = Utf8               M
+   #65 = Utf8               N
+   #66 = Utf8               O
+   #67 = Utf8               P
+   #68 = Utf8               S
+   #69 = Utf8               Z
+   #70 = Utf8               [I
+   #71 = Utf8               [S
+   #72 = Utf8               [[B
+   #73 = Utf8               [[S
+   #74 = Utf8               a
+   #75 = Utf8               b
+   #76 = Utf8               c
+   #77 = Utf8               d
+   #78 = Utf8               e
+   #79 = Utf8               f
+   #80 = Utf8               g
+   #81 = Utf8               h
+   #82 = Utf8               i
+   #83 = Utf8               j
+   #84 = Utf8               java/lang/Object
+   #85 = Utf8               k
+   #86 = Utf8               l
+   #87 = Utf8               m
+   #88 = Utf8               n
+   #89 = Utf8               o
+   #90 = Utf8               p
+   #91 = Utf8               q
+   #92 = Utf8               r
+   #93 = Utf8               s
+   #94 = Utf8               t
+   #95 = Utf8               u
+   #96 = Utf8               v
+   #97 = Utf8               w
+   #98 = Utf8               x
+   #99 = Utf8               y
+  #100 = Utf8               z
+{
+  byte a;
+    descriptor: B
+    flags: (0x0000)
+
+  int[] b;
+    descriptor: [I
+    flags: (0x0000)
+
+  boolean c;
+    descriptor: Z
+    flags: (0x0000)
+
+  byte d;
+    descriptor: B
+    flags: (0x0000)
+
+  short[][] e;
+    descriptor: [[S
+    flags: (0x0000)
+
+  short[] f;
+    descriptor: [S
+    flags: (0x0000)
+
+  int[] g;
+    descriptor: [I
+    flags: (0x0000)
+
+  short h;
+    descriptor: S
+    flags: (0x0000)
+
+  boolean i;
+    descriptor: Z
+    flags: (0x0000)
+
+  byte j;
+    descriptor: B
+    flags: (0x0000)
+
+  boolean k;
+    descriptor: Z
+    flags: (0x0000)
+
+  byte l;
+    descriptor: B
+    flags: (0x0000)
+
+  byte m;
+    descriptor: B
+    flags: (0x0000)
+
+  byte n;
+    descriptor: B
+    flags: (0x0000)
+
+  int o;
+    descriptor: I
+    flags: (0x0000)
+
+  int p;
+    descriptor: I
+    flags: (0x0000)
+
+  int q;
+    descriptor: I
+    flags: (0x0000)
+
+  int r;
+    descriptor: I
+    flags: (0x0000)
+
+  short s;
+    descriptor: S
+    flags: (0x0000)
+
+  short t;
+    descriptor: S
+    flags: (0x0000)
+
+  byte u;
+    descriptor: B
+    flags: (0x0000)
+
+  byte[][] v;
+    descriptor: [[B
+    flags: (0x0000)
+
+  int w;
+    descriptor: I
+    flags: (0x0000)
+
+  int x;
+    descriptor: I
+    flags: (0x0000)
+
+  int y;
+    descriptor: I
+    flags: (0x0000)
+
+  byte z;
+    descriptor: B
+    flags: (0x0000)
+
+  byte A;
+    descriptor: B
+    flags: (0x0000)
+
+  short B;
+    descriptor: S
+    flags: (0x0000)
+
+  short C;
+    descriptor: S
+    flags: (0x0000)
+
+  short D;
+    descriptor: S
+    flags: (0x0000)
+
+  int[] E;
+    descriptor: [I
+    flags: (0x0000)
+
+  byte F;
+    descriptor: B
+    flags: (0x0000)
+
+  byte G;
+    descriptor: B
+    flags: (0x0000)
+
+  int H;
+    descriptor: I
+    flags: (0x0000)
+
+  int I;
+    descriptor: I
+    flags: (0x0000)
+
+  int J;
+    descriptor: I
+    flags: (0x0000)
+
+  byte K;
+    descriptor: B
+    flags: (0x0000)
+
+  byte L;
+    descriptor: B
+    flags: (0x0000)
+
+  byte M;
+    descriptor: B
+    flags: (0x0000)
+
+  boolean N;
+    descriptor: Z
+    flags: (0x0000)
+
+  byte O;
+    descriptor: B
+    flags: (0x0000)
+
+  boolean P;
+    descriptor: Z
+    flags: (0x0000)
+
+  public p();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #25                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: bipush        20
+         7: putfield      #15                 // Field d:B
+        10: aload_0
+        11: iconst_0
+        12: putfield      #19                 // Field k:Z
+        15: aload_0
+        16: bipush        100
+        18: putfield      #22                 // Field s:S
+        21: aload_0
+        22: iconst_0
+        23: putfield      #17                 // Field h:S
+        26: aload_0
+        27: iconst_1
+        28: putfield      #18                 // Field i:Z
+        31: aload_0
+        32: iconst_0
+        33: putfield      #3                  // Field A:B
+        36: aload_0
+        37: iconst_m1
+        38: putfield      #21                 // Field m:B
+        41: aload_0
+        42: iconst_0
+        43: putfield      #5                  // Field D:S
+        46: aload_0
+        47: sipush        270
+        50: putfield      #4                  // Field C:S
+        53: aload_0
+        54: iconst_0
+        55: putfield      #7                  // Field F:B
+        58: aload_0
+        59: iconst_1
+        60: putfield      #10                 // Field O:B
+        63: aload_0
+        64: iconst_0
+        65: putfield      #11                 // Field P:Z
+        68: aload_0
+        69: iconst_0
+        70: putfield      #12                 // Field a:B
+        73: aload_0
+        74: iconst_1
+        75: putfield      #8                  // Field K:B
+        78: aload_0
+        79: iconst_m1
+        80: putfield      #20                 // Field l:B
+        83: aload_0
+        84: iconst_0
+        85: putfield      #23                 // Field u:B
+        88: aload_0
+        89: iconst_0
+        90: putfield      #24                 // Field z:B
+        93: aload_0
+        94: iconst_1
+        95: putfield      #9                  // Field N:Z
+        98: aload_0
+        99: iconst_0
+       100: putfield      #14                 // Field c:Z
+       103: aload_0
+       104: iconst_3
+       105: newarray       int
+       107: putfield      #13                 // Field b:[I
+       110: aload_0
+       111: iconst_3
+       112: newarray       int
+       114: putfield      #16                 // Field g:[I
+       117: aload_0
+       118: iconst_3
+       119: newarray       int
+       121: putfield      #6                  // Field E:[I
+       124: return
+}

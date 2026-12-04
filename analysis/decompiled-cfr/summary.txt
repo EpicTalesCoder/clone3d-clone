@@ -1,0 +1,50 @@
+Summary for /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/original/clone3d_mrfjcnzy.jar
+Decompiled with CFR 0.152
+
+
+d
+----------------------------
+
+a(boolean )
+  Unable to fully structure code
+
+
+f
+----------------------------
+
+a(int[] int int int )
+  Unable to fully structure code
+a(int int[][] )
+  Unable to fully structure code
+  Could not resolve type clashes
+
+
+l
+----------------------------
+
+a(e e e int int )
+  Unable to fully structure code
+b(e e e int int )
+  Unable to fully structure code
+
+
+o
+----------------------------
+
+a(java.lang.String )
+  Unable to fully structure code
+  Could not resolve type clashes
+
+
+r
+----------------------------
+
+run()
+  Unable to fully structure code
+
+
+GlomoReg.GlomoRMS
+----------------------------
+
+CheckBonus(long )
+  Unable to fully structure code

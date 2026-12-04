@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+MicroEdition-Configuration: CLDC-1.0
+MIDlet-Name: clone 3D
+MIDlet-Icon: /icons/ico.png
+MIDlet-Vendor: NET Lizard
+MIDlet-1: clone 3D, /icons/ico.png, NET_Lizard
+MIDlet-Version: 1.0
+MicroEdition-Profile: MIDP-1.0
+MIDlet-Install-Notify: http://www.glowingmobile.com/pub/notify.php?a=clone3d&p=9
+

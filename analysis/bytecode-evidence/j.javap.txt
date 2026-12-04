@@ -1,0 +1,441 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/j.class
+  Last modified Dec 4, 2026; size 1443 bytes
+  SHA-256 checksum 5d6096020f2048d7917d7df25b6d470a89962115ff92f295f16a85ed47dfc179
+public final class j
+  minor version: 0
+  major version: 48
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #7                          // j
+  super_class: #8                         // java/lang/Object
+  interfaces: 0, fields: 5, methods: 2, attributes: 0
+Constant pool:
+   #1 = Integer            -2097152
+   #2 = Class              #38            // "[I"
+   #3 = Class              #39            // "[Le;"
+   #4 = Class              #40            // "[[I"
+   #5 = Class              #45            // e
+   #6 = Class              #46            // f
+   #7 = Class              #48            // j
+   #8 = Class              #49            // java/lang/Object
+   #9 = Fieldref           #5.#21         // e.a:I
+  #10 = Fieldref           #5.#22         // e.b:I
+  #11 = Fieldref           #5.#24         // e.c:I
+  #12 = Fieldref           #5.#26         // e.f:S
+  #13 = Fieldref           #5.#27         // e.h:S
+  #14 = Fieldref           #6.#20         // f.U:[I
+  #15 = Fieldref           #6.#28         // f.t:[I
+  #16 = Fieldref           #7.#23         // j.b:[Le;
+  #17 = Fieldref           #7.#25         // j.e:Z
+  #18 = Methodref          #8.#19         // java/lang/Object."<init>":()V
+  #19 = NameAndType        #31:#29        // "<init>":()V
+  #20 = NameAndType        #36:#38        // U:[I
+  #21 = NameAndType        #41:#34        // a:I
+  #22 = NameAndType        #42:#34        // b:I
+  #23 = NameAndType        #42:#39        // b:[Le;
+  #24 = NameAndType        #43:#34        // c:I
+  #25 = NameAndType        #45:#37        // e:Z
+  #26 = NameAndType        #46:#35        // f:S
+  #27 = NameAndType        #47:#35        // h:S
+  #28 = NameAndType        #50:#38        // t:[I
+  #29 = Utf8               ()V
+  #30 = Utf8               ([Le;[Le;[[I)I
+  #31 = Utf8               <init>
+  #32 = Utf8               B
+  #33 = Utf8               Code
+  #34 = Utf8               I
+  #35 = Utf8               S
+  #36 = Utf8               U
+  #37 = Utf8               Z
+  #38 = Utf8               [I
+  #39 = Utf8               [Le;
+  #40 = Utf8               [[I
+  #41 = Utf8               a
+  #42 = Utf8               b
+  #43 = Utf8               c
+  #44 = Utf8               d
+  #45 = Utf8               e
+  #46 = Utf8               f
+  #47 = Utf8               h
+  #48 = Utf8               j
+  #49 = Utf8               java/lang/Object
+  #50 = Utf8               t
+  #51 = Utf8               StackMap
+{
+  byte a;
+    descriptor: B
+    flags: (0x0000)
+
+  e[] b;
+    descriptor: [Le;
+    flags: (0x0000)
+
+  short c;
+    descriptor: S
+    flags: (0x0000)
+
+  short d;
+    descriptor: S
+    flags: (0x0000)
+
+  boolean e;
+    descriptor: Z
+    flags: (0x0000)
+
+  public j();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #18                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_0
+         6: putfield      #17                 // Field e:Z
+         9: aload_0
+        10: iconst_4
+        11: anewarray     #5                  // class e
+        14: putfield      #16                 // Field b:[Le;
+        17: aload_0
+        18: iconst_0
+        19: putfield      #17                 // Field e:Z
+        22: return
+
+  public static final int a(e[], e[], int[][]);
+    descriptor: ([Le;[Le;[[I)I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=7, locals=24, args_size=3
+         0: getstatic     #15                 // Field f.t:[I
+         3: astore_3
+         4: ldc           #1                  // int -2097152
+         6: istore        4
+         8: iconst_3
+         9: istore        5
+        11: iconst_0
+        12: istore        14
+        14: getstatic     #14                 // Field f.U:[I
+        17: astore        18
+        19: iconst_0
+        20: istore        23
+        22: goto          510
+        25: aload_2
+        26: iload         23
+        28: aaload
+        29: dup
+        30: astore        6
+        32: iconst_0
+        33: iaload
+        34: istore        11
+        36: aload         6
+        38: iconst_1
+        39: iaload
+        40: istore        12
+        42: aload         6
+        44: iconst_2
+        45: iaload
+        46: istore        13
+        48: iconst_0
+        49: istore        14
+        51: iload         5
+        53: bipush        9
+        55: imul
+        56: istore        9
+        58: iconst_0
+        59: istore        6
+        61: goto          473
+        64: aload_1
+        65: iload         6
+        67: aaload
+        68: astore        15
+        70: aload_1
+        71: aload         18
+        73: iload         9
+        75: iinc          9, 1
+        78: iaload
+        79: aaload
+        80: astore        16
+        82: aload_0
+        83: iload         14
+        85: aaload
+        86: astore        17
+        88: aload         15
+        90: getfield      #9                  // Field e.a:I
+        93: i2l
+        94: iload         11
+        96: i2l
+        97: lmul
+        98: aload         15
+       100: getfield      #10                 // Field e.b:I
+       103: i2l
+       104: iload         12
+       106: i2l
+       107: lmul
+       108: ladd
+       109: aload         15
+       111: getfield      #11                 // Field e.c:I
+       114: iload         4
+       116: iadd
+       117: i2l
+       118: iload         13
+       120: i2l
+       121: lmul
+       122: ladd
+       123: bipush        22
+       125: lshr
+       126: l2i
+       127: istore        7
+       129: aload         16
+       131: getfield      #9                  // Field e.a:I
+       134: i2l
+       135: iload         11
+       137: i2l
+       138: lmul
+       139: aload         16
+       141: getfield      #10                 // Field e.b:I
+       144: i2l
+       145: iload         12
+       147: i2l
+       148: lmul
+       149: ladd
+       150: aload         16
+       152: getfield      #11                 // Field e.c:I
+       155: iload         4
+       157: iadd
+       158: i2l
+       159: iload         13
+       161: i2l
+       162: lmul
+       163: ladd
+       164: bipush        22
+       166: lshr
+       167: l2i
+       168: istore        8
+       170: iload         7
+       172: iflt          238
+       175: aload         17
+       177: aload         15
+       179: getfield      #9                  // Field e.a:I
+       182: putfield      #9                  // Field e.a:I
+       185: aload         17
+       187: aload         15
+       189: getfield      #10                 // Field e.b:I
+       192: putfield      #10                 // Field e.b:I
+       195: aload         17
+       197: aload         15
+       199: getfield      #11                 // Field e.c:I
+       202: putfield      #11                 // Field e.c:I
+       205: aload         17
+       207: aload         15
+       209: getfield      #12                 // Field e.f:S
+       212: putfield      #12                 // Field e.f:S
+       215: aload         17
+       217: aload         15
+       219: getfield      #13                 // Field e.h:S
+       222: putfield      #13                 // Field e.h:S
+       225: iload         14
+       227: iconst_1
+       228: iadd
+       229: i2b
+       230: istore        14
+       232: aload_0
+       233: iload         14
+       235: aaload
+       236: astore        17
+       238: iload         8
+       240: iload         7
+       242: isub
+       243: ifle          275
+       246: aload_3
+       247: iload         8
+       249: iload         7
+       251: isub
+       252: iaload
+       253: istore        10
+       255: iload         8
+       257: iload         10
+       259: imul
+       260: i2l
+       261: lstore        19
+       263: iload         7
+       265: ineg
+       266: iload         10
+       268: imul
+       269: i2l
+       270: lstore        21
+       272: goto          301
+       275: aload_3
+       276: iload         7
+       278: iload         8
+       280: isub
+       281: iaload
+       282: istore        10
+       284: iload         8
+       286: ineg
+       287: iload         10
+       289: imul
+       290: i2l
+       291: lstore        19
+       293: iload         7
+       295: iload         10
+       297: imul
+       298: i2l
+       299: lstore        21
+       301: iload         7
+       303: ifle          311
+       306: iload         8
+       308: iflt          321
+       311: iload         8
+       313: ifle          470
+       316: iload         7
+       318: ifge          470
+       321: aload         17
+       323: aload         15
+       325: getfield      #9                  // Field e.a:I
+       328: i2l
+       329: lload         19
+       331: lmul
+       332: aload         16
+       334: getfield      #9                  // Field e.a:I
+       337: i2l
+       338: lload         21
+       340: lmul
+       341: ladd
+       342: bipush        18
+       344: lshr
+       345: l2i
+       346: putfield      #9                  // Field e.a:I
+       349: aload         17
+       351: aload         15
+       353: getfield      #10                 // Field e.b:I
+       356: i2l
+       357: lload         19
+       359: lmul
+       360: aload         16
+       362: getfield      #10                 // Field e.b:I
+       365: i2l
+       366: lload         21
+       368: lmul
+       369: ladd
+       370: bipush        18
+       372: lshr
+       373: l2i
+       374: putfield      #10                 // Field e.b:I
+       377: aload         17
+       379: aload         15
+       381: getfield      #11                 // Field e.c:I
+       384: i2l
+       385: lload         19
+       387: lmul
+       388: aload         16
+       390: getfield      #11                 // Field e.c:I
+       393: i2l
+       394: lload         21
+       396: lmul
+       397: ladd
+       398: bipush        18
+       400: lshr
+       401: l2i
+       402: putfield      #11                 // Field e.c:I
+       405: aload         17
+       407: aload         15
+       409: getfield      #12                 // Field e.f:S
+       412: i2l
+       413: lload         19
+       415: lmul
+       416: aload         16
+       418: getfield      #12                 // Field e.f:S
+       421: i2l
+       422: lload         21
+       424: lmul
+       425: ladd
+       426: bipush        18
+       428: lshr
+       429: l2i
+       430: i2s
+       431: putfield      #12                 // Field e.f:S
+       434: aload         17
+       436: aload         15
+       438: getfield      #13                 // Field e.h:S
+       441: i2l
+       442: lload         19
+       444: lmul
+       445: aload         16
+       447: getfield      #13                 // Field e.h:S
+       450: i2l
+       451: lload         21
+       453: lmul
+       454: ladd
+       455: bipush        18
+       457: lshr
+       458: l2i
+       459: i2s
+       460: putfield      #13                 // Field e.h:S
+       463: iload         14
+       465: iconst_1
+       466: iadd
+       467: i2b
+       468: istore        14
+       470: iinc          6, 1
+       473: iload         6
+       475: iload         5
+       477: if_icmplt     64
+       480: iload         14
+       482: ifne          487
+       485: iconst_0
+       486: ireturn
+       487: iload         23
+       489: ifne          495
+       492: iconst_0
+       493: istore        4
+       495: aload_0
+       496: astore        5
+       498: aload_1
+       499: astore_0
+       500: aload         5
+       502: astore_1
+       503: iload         14
+       505: istore        5
+       507: iinc          23, 1
+       510: iload         23
+       512: iconst_5
+       513: if_icmplt     25
+       516: iload         14
+       518: ireturn
+      StackMap: number_of_entries = 12
+        frame_type = 255 offset = 25
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, top, top, top, top, top, top, top, top, int, top, top, top, class "[I", top, top, top, top, int ]
+          stack = []
+        frame_type = 255 offset = 64
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, top, top, int, top, int, int, int, int, top, top, top, class "[I", top, top, top, top, int ]
+          stack = []
+        frame_type = 255 offset = 238
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, int, int, int, top, int, int, int, int, class e, class e, class e, class "[I", top, top, top, top, int ]
+          stack = []
+        frame_type = 255 offset = 275
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, int, int, int, top, int, int, int, int, class e, class e, class e, class "[I", top, top, top, top, int ]
+          stack = []
+        frame_type = 255 offset = 301
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, class e, class e, class e, class "[I", long, long, int ]
+          stack = []
+        frame_type = 255 offset = 311
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, class e, class e, class e, class "[I", long, long, int ]
+          stack = []
+        frame_type = 255 offset = 321
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, class e, class e, class e, class "[I", long, long, int ]
+          stack = []
+        frame_type = 255 offset = 470
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, class e, class e, class e, class "[I", long, long, int ]
+          stack = []
+        frame_type = 255 offset = 473
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, top, top, int, top, int, int, int, int, top, top, top, class "[I", top, top, top, top, int ]
+          stack = []
+        frame_type = 255 offset = 487
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, top, top, int, top, int, int, int, int, top, top, top, class "[I", top, top, top, top, int ]
+          stack = []
+        frame_type = 255 offset = 495
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, int, top, top, int, top, int, int, int, int, top, top, top, class "[I", top, top, top, top, int ]
+          stack = []
+        frame_type = 255 offset = 510
+          locals = [ class "[Le;", class "[Le;", class "[[I", class "[I", int, int, top, top, top, top, top, top, top, top, int, top, top, top, class "[I", top, top, top, top, int ]
+          stack = []
+}

@@ -1,0 +1,5087 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/l.class
+  Last modified Dec 4, 2026; size 14246 bytes
+  SHA-256 checksum 050f9ff76a277c146ae8caa79fb2b72cc0796df5267eff2deac5aa95be28a91e
+public final class l
+  minor version: 0
+  major version: 48
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #13                         // l
+  super_class: #12                        // java/lang/Object
+  interfaces: 0, fields: 2, methods: 10, attributes: 0
+Constant pool:
+    #1 = Integer            33600
+    #2 = Integer            65280
+    #3 = Integer            65535
+    #4 = Integer            16711680
+    #5 = Class              #112          // "[B"
+    #6 = Class              #113          // "[I"
+    #7 = Class              #115          // "[[I"
+    #8 = Class              #126          // e
+    #9 = Class              #127          // f
+   #10 = Class              #128          // g
+   #11 = Class              #132          // java/lang/Math
+   #12 = Class              #133          // java/lang/Object
+   #13 = Class              #135          // l
+   #14 = Long               120l
+   #16 = Long               126l
+   #18 = Long               240l
+   #20 = Long               7864320l
+   #22 = Long               8257536l
+   #24 = Long               15728640l
+   #26 = Fieldref           #8.#70        // e.a:I
+   #27 = Fieldref           #8.#79        // e.b:I
+   #28 = Fieldref           #8.#81        // e.c:I
+   #29 = Fieldref           #8.#82        // e.d:S
+   #30 = Fieldref           #8.#84        // e.e:S
+   #31 = Fieldref           #8.#85        // e.f:S
+   #32 = Fieldref           #8.#86        // e.g:I
+   #33 = Fieldref           #8.#87        // e.h:S
+   #34 = Fieldref           #8.#88        // e.i:I
+   #35 = Fieldref           #8.#89        // e.j:I
+   #36 = Fieldref           #8.#90        // e.k:I
+   #37 = Fieldref           #8.#91        // e.l:I
+   #38 = Fieldref           #8.#92        // e.m:I
+   #39 = Fieldref           #9.#64        // f.A:I
+   #40 = Fieldref           #9.#65        // f.R:[[I
+   #41 = Fieldref           #9.#66        // f.S:[I
+   #42 = Fieldref           #9.#67        // f.Z:I
+   #43 = Fieldref           #9.#72        // f.aa:I
+   #44 = Fieldref           #9.#73        // f.ab:[I
+   #45 = Fieldref           #9.#75        // f.af:[[B
+   #46 = Fieldref           #9.#76        // f.ag:[[B
+   #47 = Fieldref           #9.#89        // f.j:I
+   #48 = Fieldref           #9.#93        // f.o:[I
+   #49 = Fieldref           #9.#94        // f.q:[[S
+   #50 = Fieldref           #9.#95        // f.s:[I
+   #51 = Fieldref           #9.#96        // f.t:[I
+   #52 = Fieldref           #10.#71       // g.a:[I
+   #53 = Fieldref           #10.#83       // g.d:[I
+   #54 = Fieldref           #13.#70       // l.a:I
+   #55 = Fieldref           #13.#80       // l.b:S
+   #56 = Methodref          #8.#63        // e."<init>":()V
+   #57 = Methodref          #10.#77       // g.b:(Le;)V
+   #58 = Methodref          #11.#74       // java/lang/Math.abs:(I)I
+   #59 = Methodref          #12.#63       // java/lang/Object."<init>":()V
+   #60 = Methodref          #13.#68       // l.a:(I)I
+   #61 = Methodref          #13.#69       // l.a:(Le;Le;Le;II)V
+   #62 = Methodref          #13.#78       // l.b:(Le;Le;Le;II)V
+   #63 = NameAndType        #105:#97      // "<init>":()V
+   #64 = NameAndType        #106:#108     // A:I
+   #65 = NameAndType        #109:#115     // R:[[I
+   #66 = NameAndType        #110:#113     // S:[I
+   #67 = NameAndType        #111:#108     // Z:I
+   #68 = NameAndType        #117:#98      // a:(I)I
+   #69 = NameAndType        #117:#102     // a:(Le;Le;Le;II)V
+   #70 = NameAndType        #117:#108     // a:I
+   #71 = NameAndType        #117:#113     // a:[I
+   #72 = NameAndType        #118:#108     // aa:I
+   #73 = NameAndType        #119:#113     // ab:[I
+   #74 = NameAndType        #120:#98      // abs:(I)I
+   #75 = NameAndType        #121:#114     // af:[[B
+   #76 = NameAndType        #122:#114     // ag:[[B
+   #77 = NameAndType        #123:#100     // b:(Le;)V
+   #78 = NameAndType        #123:#102     // b:(Le;Le;Le;II)V
+   #79 = NameAndType        #123:#108     // b:I
+   #80 = NameAndType        #123:#110     // b:S
+   #81 = NameAndType        #124:#108     // c:I
+   #82 = NameAndType        #125:#110     // d:S
+   #83 = NameAndType        #125:#113     // d:[I
+   #84 = NameAndType        #126:#110     // e:S
+   #85 = NameAndType        #127:#110     // f:S
+   #86 = NameAndType        #128:#108     // g:I
+   #87 = NameAndType        #129:#110     // h:S
+   #88 = NameAndType        #130:#108     // i:I
+   #89 = NameAndType        #131:#108     // j:I
+   #90 = NameAndType        #134:#108     // k:I
+   #91 = NameAndType        #135:#108     // l:I
+   #92 = NameAndType        #136:#108     // m:I
+   #93 = NameAndType        #137:#113     // o:[I
+   #94 = NameAndType        #138:#116     // q:[[S
+   #95 = NameAndType        #139:#113     // s:[I
+   #96 = NameAndType        #140:#113     // t:[I
+   #97 = Utf8               ()V
+   #98 = Utf8               (I)I
+   #99 = Utf8               (IIII[[I)V
+  #100 = Utf8               (Le;)V
+  #101 = Utf8               (Le;Le;Le;)V
+  #102 = Utf8               (Le;Le;Le;II)V
+  #103 = Utf8               ([I[[I)V
+  #104 = Utf8               <clinit>
+  #105 = Utf8               <init>
+  #106 = Utf8               A
+  #107 = Utf8               Code
+  #108 = Utf8               I
+  #109 = Utf8               R
+  #110 = Utf8               S
+  #111 = Utf8               Z
+  #112 = Utf8               [B
+  #113 = Utf8               [I
+  #114 = Utf8               [[B
+  #115 = Utf8               [[I
+  #116 = Utf8               [[S
+  #117 = Utf8               a
+  #118 = Utf8               aa
+  #119 = Utf8               ab
+  #120 = Utf8               abs
+  #121 = Utf8               af
+  #122 = Utf8               ag
+  #123 = Utf8               b
+  #124 = Utf8               c
+  #125 = Utf8               d
+  #126 = Utf8               e
+  #127 = Utf8               f
+  #128 = Utf8               g
+  #129 = Utf8               h
+  #130 = Utf8               i
+  #131 = Utf8               j
+  #132 = Utf8               java/lang/Math
+  #133 = Utf8               java/lang/Object
+  #134 = Utf8               k
+  #135 = Utf8               l
+  #136 = Utf8               m
+  #137 = Utf8               o
+  #138 = Utf8               q
+  #139 = Utf8               s
+  #140 = Utf8               t
+  #141 = Utf8               StackMap
+{
+  static int a;
+    descriptor: I
+    flags: (0x0008) ACC_STATIC
+
+  static short b;
+    descriptor: S
+    flags: (0x0008) ACC_STATIC
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: iconst_0
+         1: putstatic     #55                 // Field b:S
+         4: iconst_0
+         5: putstatic     #54                 // Field a:I
+         8: return
+
+  public l();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #59                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  private static final int a(int);
+    descriptor: (I)I
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=1
+         0: iload_0
+         1: bipush        16
+         3: ishr
+         4: bipush        16
+         6: ishl
+         7: dup
+         8: istore_1
+         9: iload_0
+        10: if_icmpge     20
+        13: iload_1
+        14: bipush        16
+        16: ishr
+        17: iconst_1
+        18: iadd
+        19: ireturn
+        20: iload_1
+        21: bipush        16
+        23: ishr
+        24: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 20
+          locals = [ int, int ]
+          stack = []
+
+  private static void a(e, e, e, int, int);
+    descriptor: (Le;Le;Le;II)V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=5, locals=32, args_size=5
+         0: getstatic     #45                 // Field f.af:[[B
+         3: getstatic     #39                 // Field f.A:I
+         6: aaload
+         7: astore        5
+         9: getstatic     #40                 // Field f.R:[[I
+        12: getstatic     #39                 // Field f.A:I
+        15: aaload
+        16: astore        6
+        18: getstatic     #50                 // Field f.s:[I
+        21: astore        7
+        23: getstatic     #48                 // Field f.o:[I
+        26: astore        8
+        28: aload_0
+        29: getfield      #30                 // Field e.e:S
+        32: sipush        240
+        35: imul
+        36: istore        9
+        38: aload_0
+        39: getfield      #29                 // Field e.d:S
+        42: bipush        16
+        44: ishl
+        45: istore        12
+        47: aload_1
+        48: getfield      #29                 // Field e.d:S
+        51: bipush        16
+        53: ishl
+        54: istore        13
+        56: aload_0
+        57: getfield      #29                 // Field e.d:S
+        60: bipush        16
+        62: ishl
+        63: istore        14
+        65: aload_0
+        66: getfield      #31                 // Field e.f:S
+        69: bipush        16
+        71: ishl
+        72: istore        15
+        74: aload_1
+        75: getfield      #31                 // Field e.f:S
+        78: bipush        16
+        80: ishl
+        81: istore        16
+        83: aload_0
+        84: getfield      #31                 // Field e.f:S
+        87: bipush        16
+        89: ishl
+        90: istore        17
+        92: aload_0
+        93: getfield      #33                 // Field e.h:S
+        96: bipush        16
+        98: ishl
+        99: istore        18
+       101: aload_1
+       102: getfield      #33                 // Field e.h:S
+       105: bipush        16
+       107: ishl
+       108: istore        19
+       110: aload_0
+       111: getfield      #33                 // Field e.h:S
+       114: bipush        16
+       116: ishl
+       117: istore        20
+       119: aload_2
+       120: getfield      #29                 // Field e.d:S
+       123: aload_0
+       124: getfield      #29                 // Field e.d:S
+       127: isub
+       128: aload         8
+       130: aload_2
+       131: getfield      #30                 // Field e.e:S
+       134: aload_0
+       135: getfield      #30                 // Field e.e:S
+       138: isub
+       139: iaload
+       140: imul
+       141: istore        21
+       143: aload_1
+       144: getfield      #29                 // Field e.d:S
+       147: aload_0
+       148: getfield      #29                 // Field e.d:S
+       151: isub
+       152: aload         8
+       154: aload_1
+       155: getfield      #30                 // Field e.e:S
+       158: aload_0
+       159: getfield      #30                 // Field e.e:S
+       162: isub
+       163: iaload
+       164: imul
+       165: istore        22
+       167: aload_2
+       168: getfield      #29                 // Field e.d:S
+       171: aload_1
+       172: getfield      #29                 // Field e.d:S
+       175: isub
+       176: aload         8
+       178: aload_2
+       179: getfield      #30                 // Field e.e:S
+       182: aload_1
+       183: getfield      #30                 // Field e.e:S
+       186: isub
+       187: iaload
+       188: imul
+       189: istore        23
+       191: aload_2
+       192: getfield      #31                 // Field e.f:S
+       195: aload_0
+       196: getfield      #31                 // Field e.f:S
+       199: isub
+       200: aload         8
+       202: aload_2
+       203: getfield      #30                 // Field e.e:S
+       206: aload_0
+       207: getfield      #30                 // Field e.e:S
+       210: isub
+       211: iaload
+       212: imul
+       213: istore        24
+       215: aload_1
+       216: getfield      #31                 // Field e.f:S
+       219: aload_0
+       220: getfield      #31                 // Field e.f:S
+       223: isub
+       224: aload         8
+       226: aload_1
+       227: getfield      #30                 // Field e.e:S
+       230: aload_0
+       231: getfield      #30                 // Field e.e:S
+       234: isub
+       235: iaload
+       236: imul
+       237: istore        25
+       239: aload_2
+       240: getfield      #31                 // Field e.f:S
+       243: aload_1
+       244: getfield      #31                 // Field e.f:S
+       247: isub
+       248: aload         8
+       250: aload_2
+       251: getfield      #30                 // Field e.e:S
+       254: aload_1
+       255: getfield      #30                 // Field e.e:S
+       258: isub
+       259: iaload
+       260: imul
+       261: istore        26
+       263: aload_2
+       264: getfield      #33                 // Field e.h:S
+       267: aload_0
+       268: getfield      #33                 // Field e.h:S
+       271: isub
+       272: aload         8
+       274: aload_2
+       275: getfield      #30                 // Field e.e:S
+       278: aload_0
+       279: getfield      #30                 // Field e.e:S
+       282: isub
+       283: iaload
+       284: imul
+       285: istore        27
+       287: aload_1
+       288: getfield      #33                 // Field e.h:S
+       291: aload_0
+       292: getfield      #33                 // Field e.h:S
+       295: isub
+       296: aload         8
+       298: aload_1
+       299: getfield      #30                 // Field e.e:S
+       302: aload_0
+       303: getfield      #30                 // Field e.e:S
+       306: isub
+       307: iaload
+       308: imul
+       309: istore        28
+       311: aload_2
+       312: getfield      #33                 // Field e.h:S
+       315: aload_1
+       316: getfield      #33                 // Field e.h:S
+       319: isub
+       320: aload         8
+       322: aload_2
+       323: getfield      #30                 // Field e.e:S
+       326: aload_1
+       327: getfield      #30                 // Field e.e:S
+       330: isub
+       331: iaload
+       332: imul
+       333: istore        29
+       335: iload         21
+       337: iload         22
+       339: if_icmpge     488
+       342: aload_0
+       343: getfield      #30                 // Field e.e:S
+       346: istore        11
+       348: goto          476
+       351: iload         15
+       353: istore        17
+       355: iload         18
+       357: istore        20
+       359: iload         9
+       361: iload         12
+       363: bipush        16
+       365: ishr
+       366: iadd
+       367: istore        10
+       369: iload         14
+       371: iload         12
+       373: isub
+       374: invokestatic  #60                 // Method a:(I)I
+       377: istore        8
+       379: goto          431
+       382: aload         6
+       384: aload         5
+       386: iload         20
+       388: iload         4
+       390: iadd
+       391: dup
+       392: istore        20
+       394: bipush        16
+       396: ishr
+       397: bipush        7
+       399: ishl
+       400: iload         17
+       402: iload_3
+       403: iadd
+       404: dup
+       405: istore        17
+       407: bipush        16
+       409: ishr
+       410: iadd
+       411: sipush        16383
+       414: iand
+       415: baload
+       416: iaload
+       417: dup
+       418: istore_0
+       419: ifeq          428
+       422: aload         7
+       424: iload         10
+       426: iload_0
+       427: iastore
+       428: iinc          10, 1
+       431: iinc          8, -1
+       434: iload         8
+       436: ifge          382
+       439: iload         12
+       441: iload         21
+       443: iadd
+       444: istore        12
+       446: iload         14
+       448: iload         22
+       450: iadd
+       451: istore        14
+       453: iload         15
+       455: iload         24
+       457: iadd
+       458: istore        15
+       460: iload         18
+       462: iload         27
+       464: iadd
+       465: istore        18
+       467: iinc_w        9, 240
+       473: iinc          11, 1
+       476: iload         11
+       478: aload_1
+       479: getfield      #30                 // Field e.e:S
+       482: if_icmple     351
+       485: goto          631
+       488: aload_0
+       489: getfield      #30                 // Field e.e:S
+       492: istore        11
+       494: goto          622
+       497: iload         17
+       499: istore        30
+       501: iload         20
+       503: istore        31
+       505: iload         9
+       507: iload         14
+       509: bipush        16
+       511: ishr
+       512: iadd
+       513: istore        10
+       515: iload         12
+       517: iload         14
+       519: isub
+       520: invokestatic  #60                 // Method a:(I)I
+       523: istore        8
+       525: goto          577
+       528: aload         6
+       530: aload         5
+       532: iload         31
+       534: iload         4
+       536: iadd
+       537: dup
+       538: istore        31
+       540: bipush        16
+       542: ishr
+       543: bipush        7
+       545: ishl
+       546: iload         30
+       548: iload_3
+       549: iadd
+       550: dup
+       551: istore        30
+       553: bipush        16
+       555: ishr
+       556: iadd
+       557: sipush        16383
+       560: iand
+       561: baload
+       562: iaload
+       563: dup
+       564: istore_0
+       565: ifeq          574
+       568: aload         7
+       570: iload         10
+       572: iload_0
+       573: iastore
+       574: iinc          10, 1
+       577: iinc          8, -1
+       580: iload         8
+       582: ifge          528
+       585: iload         12
+       587: iload         21
+       589: iadd
+       590: istore        12
+       592: iload         14
+       594: iload         22
+       596: iadd
+       597: istore        14
+       599: iload         17
+       601: iload         25
+       603: iadd
+       604: istore        17
+       606: iload         20
+       608: iload         28
+       610: iadd
+       611: istore        20
+       613: iinc_w        9, 240
+       619: iinc          11, 1
+       622: iload         11
+       624: aload_1
+       625: getfield      #30                 // Field e.e:S
+       628: if_icmple     497
+       631: iload         21
+       633: iload         12
+       635: iadd
+       636: iload         23
+       638: iload         13
+       640: iadd
+       641: if_icmpge     907
+       644: goto          772
+       647: iload         15
+       649: istore        17
+       651: iload         18
+       653: istore        20
+       655: iload         9
+       657: iload         12
+       659: bipush        16
+       661: ishr
+       662: iadd
+       663: istore        10
+       665: iload         13
+       667: iload         12
+       669: isub
+       670: invokestatic  #60                 // Method a:(I)I
+       673: istore        8
+       675: goto          727
+       678: aload         6
+       680: aload         5
+       682: iload         20
+       684: iload         4
+       686: iadd
+       687: dup
+       688: istore        20
+       690: bipush        16
+       692: ishr
+       693: bipush        7
+       695: ishl
+       696: iload         17
+       698: iload_3
+       699: iadd
+       700: dup
+       701: istore        17
+       703: bipush        16
+       705: ishr
+       706: iadd
+       707: sipush        16383
+       710: iand
+       711: baload
+       712: iaload
+       713: dup
+       714: istore_0
+       715: ifeq          724
+       718: aload         7
+       720: iload         10
+       722: iload_0
+       723: iastore
+       724: iinc          10, 1
+       727: iinc          8, -1
+       730: iload         8
+       732: ifge          678
+       735: iload         12
+       737: iload         21
+       739: iadd
+       740: istore        12
+       742: iload         13
+       744: iload         23
+       746: iadd
+       747: istore        13
+       749: iload         15
+       751: iload         24
+       753: iadd
+       754: istore        15
+       756: iload         18
+       758: iload         27
+       760: iadd
+       761: istore        18
+       763: iinc_w        9, 240
+       769: iinc          11, 1
+       772: iload         11
+       774: aload_2
+       775: getfield      #30                 // Field e.e:S
+       778: if_icmplt     647
+       781: return
+       782: iload         16
+       784: istore        30
+       786: iload         19
+       788: istore        31
+       790: iload         9
+       792: iload         13
+       794: bipush        16
+       796: ishr
+       797: iadd
+       798: istore        10
+       800: iload         12
+       802: iload         13
+       804: isub
+       805: invokestatic  #60                 // Method a:(I)I
+       808: istore        8
+       810: goto          862
+       813: aload         6
+       815: aload         5
+       817: iload         31
+       819: iload         4
+       821: iadd
+       822: dup
+       823: istore        31
+       825: bipush        16
+       827: ishr
+       828: bipush        7
+       830: ishl
+       831: iload         30
+       833: iload_3
+       834: iadd
+       835: dup
+       836: istore        30
+       838: bipush        16
+       840: ishr
+       841: iadd
+       842: sipush        16383
+       845: iand
+       846: baload
+       847: iaload
+       848: dup
+       849: istore_0
+       850: ifeq          859
+       853: aload         7
+       855: iload         10
+       857: iload_0
+       858: iastore
+       859: iinc          10, 1
+       862: iinc          8, -1
+       865: iload         8
+       867: ifge          813
+       870: iload         12
+       872: iload         21
+       874: iadd
+       875: istore        12
+       877: iload         13
+       879: iload         23
+       881: iadd
+       882: istore        13
+       884: iload         16
+       886: iload         26
+       888: iadd
+       889: istore        16
+       891: iload         19
+       893: iload         29
+       895: iadd
+       896: istore        19
+       898: iinc_w        9, 240
+       904: iinc          11, 1
+       907: iload         11
+       909: aload_2
+       910: getfield      #30                 // Field e.e:S
+       913: if_icmplt     782
+       916: return
+      StackMap: number_of_entries = 22
+        frame_type = 255 offset = 351
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 382
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 428
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 431
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 476
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 488
+          locals = [ class e, class e, class e, int, int, class "[B", class "[I", class "[I", class "[I", int, top, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 497
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 528
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 574
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 577
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 622
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 631
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 647
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 678
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 724
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 727
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 772
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 782
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 813
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 859
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 862
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 907
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+
+  private static void b(e, e, e, int, int);
+    descriptor: (Le;Le;Le;II)V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=7, locals=31, args_size=5
+         0: getstatic     #45                 // Field f.af:[[B
+         3: getstatic     #39                 // Field f.A:I
+         6: aaload
+         7: astore        5
+         9: getstatic     #40                 // Field f.R:[[I
+        12: getstatic     #39                 // Field f.A:I
+        15: aaload
+        16: astore        6
+        18: getstatic     #50                 // Field f.s:[I
+        21: astore        7
+        23: getstatic     #48                 // Field f.o:[I
+        26: astore        8
+        28: aload_0
+        29: getfield      #30                 // Field e.e:S
+        32: sipush        240
+        35: imul
+        36: istore        9
+        38: aload_0
+        39: getfield      #29                 // Field e.d:S
+        42: bipush        16
+        44: ishl
+        45: istore        11
+        47: aload_1
+        48: getfield      #29                 // Field e.d:S
+        51: bipush        16
+        53: ishl
+        54: istore        12
+        56: aload_0
+        57: getfield      #29                 // Field e.d:S
+        60: bipush        16
+        62: ishl
+        63: istore        13
+        65: aload_0
+        66: getfield      #31                 // Field e.f:S
+        69: bipush        16
+        71: ishl
+        72: istore        14
+        74: aload_1
+        75: getfield      #31                 // Field e.f:S
+        78: bipush        16
+        80: ishl
+        81: istore        15
+        83: aload_0
+        84: getfield      #31                 // Field e.f:S
+        87: bipush        16
+        89: ishl
+        90: istore        16
+        92: aload_0
+        93: getfield      #33                 // Field e.h:S
+        96: bipush        16
+        98: ishl
+        99: istore        17
+       101: aload_1
+       102: getfield      #33                 // Field e.h:S
+       105: bipush        16
+       107: ishl
+       108: istore        18
+       110: aload_0
+       111: getfield      #33                 // Field e.h:S
+       114: bipush        16
+       116: ishl
+       117: istore        19
+       119: aload_2
+       120: getfield      #29                 // Field e.d:S
+       123: aload_0
+       124: getfield      #29                 // Field e.d:S
+       127: isub
+       128: aload         8
+       130: aload_2
+       131: getfield      #30                 // Field e.e:S
+       134: aload_0
+       135: getfield      #30                 // Field e.e:S
+       138: isub
+       139: iaload
+       140: imul
+       141: istore        20
+       143: aload_1
+       144: getfield      #29                 // Field e.d:S
+       147: aload_0
+       148: getfield      #29                 // Field e.d:S
+       151: isub
+       152: aload         8
+       154: aload_1
+       155: getfield      #30                 // Field e.e:S
+       158: aload_0
+       159: getfield      #30                 // Field e.e:S
+       162: isub
+       163: iaload
+       164: imul
+       165: istore        21
+       167: aload_2
+       168: getfield      #29                 // Field e.d:S
+       171: aload_1
+       172: getfield      #29                 // Field e.d:S
+       175: isub
+       176: aload         8
+       178: aload_2
+       179: getfield      #30                 // Field e.e:S
+       182: aload_1
+       183: getfield      #30                 // Field e.e:S
+       186: isub
+       187: iaload
+       188: imul
+       189: istore        22
+       191: aload_2
+       192: getfield      #31                 // Field e.f:S
+       195: aload_0
+       196: getfield      #31                 // Field e.f:S
+       199: isub
+       200: aload         8
+       202: aload_2
+       203: getfield      #30                 // Field e.e:S
+       206: aload_0
+       207: getfield      #30                 // Field e.e:S
+       210: isub
+       211: iaload
+       212: imul
+       213: istore        23
+       215: aload_1
+       216: getfield      #31                 // Field e.f:S
+       219: aload_0
+       220: getfield      #31                 // Field e.f:S
+       223: isub
+       224: aload         8
+       226: aload_1
+       227: getfield      #30                 // Field e.e:S
+       230: aload_0
+       231: getfield      #30                 // Field e.e:S
+       234: isub
+       235: iaload
+       236: imul
+       237: istore        24
+       239: aload_2
+       240: getfield      #31                 // Field e.f:S
+       243: aload_1
+       244: getfield      #31                 // Field e.f:S
+       247: isub
+       248: aload         8
+       250: aload_2
+       251: getfield      #30                 // Field e.e:S
+       254: aload_1
+       255: getfield      #30                 // Field e.e:S
+       258: isub
+       259: iaload
+       260: imul
+       261: istore        25
+       263: aload_2
+       264: getfield      #33                 // Field e.h:S
+       267: aload_0
+       268: getfield      #33                 // Field e.h:S
+       271: isub
+       272: aload         8
+       274: aload_2
+       275: getfield      #30                 // Field e.e:S
+       278: aload_0
+       279: getfield      #30                 // Field e.e:S
+       282: isub
+       283: iaload
+       284: imul
+       285: istore        26
+       287: aload_1
+       288: getfield      #33                 // Field e.h:S
+       291: aload_0
+       292: getfield      #33                 // Field e.h:S
+       295: isub
+       296: aload         8
+       298: aload_1
+       299: getfield      #30                 // Field e.e:S
+       302: aload_0
+       303: getfield      #30                 // Field e.e:S
+       306: isub
+       307: iaload
+       308: imul
+       309: istore        27
+       311: aload_2
+       312: getfield      #33                 // Field e.h:S
+       315: aload_1
+       316: getfield      #33                 // Field e.h:S
+       319: isub
+       320: aload         8
+       322: aload_2
+       323: getfield      #30                 // Field e.e:S
+       326: aload_1
+       327: getfield      #30                 // Field e.e:S
+       330: isub
+       331: iaload
+       332: imul
+       333: istore        28
+       335: iload         20
+       337: iload         21
+       339: if_icmpge     479
+       342: aload_0
+       343: getfield      #30                 // Field e.e:S
+       346: istore        10
+       348: goto          467
+       351: iload         14
+       353: istore        16
+       355: iload         17
+       357: istore        19
+       359: iload         9
+       361: iload         11
+       363: bipush        16
+       365: ishr
+       366: iadd
+       367: istore        8
+       369: iload         13
+       371: iload         11
+       373: isub
+       374: invokestatic  #60                 // Method a:(I)I
+       377: istore_0
+       378: goto          423
+       381: aload         7
+       383: iload         8
+       385: iinc          8, 1
+       388: aload         6
+       390: aload         5
+       392: iload         19
+       394: iload         4
+       396: iadd
+       397: dup
+       398: istore        19
+       400: bipush        16
+       402: ishr
+       403: bipush        8
+       405: ishl
+       406: iload         16
+       408: iload_3
+       409: iadd
+       410: dup
+       411: istore        16
+       413: bipush        16
+       415: ishr
+       416: iadd
+       417: ldc           #3                  // int 65535
+       419: iand
+       420: baload
+       421: iaload
+       422: iastore
+       423: iinc          0, -1
+       426: iload_0
+       427: ifge          381
+       430: iload         11
+       432: iload         20
+       434: iadd
+       435: istore        11
+       437: iload         13
+       439: iload         21
+       441: iadd
+       442: istore        13
+       444: iload         14
+       446: iload         23
+       448: iadd
+       449: istore        14
+       451: iload         17
+       453: iload         26
+       455: iadd
+       456: istore        17
+       458: iinc_w        9, 240
+       464: iinc          10, 1
+       467: iload         10
+       469: aload_1
+       470: getfield      #30                 // Field e.e:S
+       473: if_icmple     351
+       476: goto          613
+       479: aload_0
+       480: getfield      #30                 // Field e.e:S
+       483: istore        10
+       485: goto          604
+       488: iload         16
+       490: istore        29
+       492: iload         19
+       494: istore        30
+       496: iload         9
+       498: iload         13
+       500: bipush        16
+       502: ishr
+       503: iadd
+       504: istore        8
+       506: iload         11
+       508: iload         13
+       510: isub
+       511: invokestatic  #60                 // Method a:(I)I
+       514: istore_0
+       515: goto          560
+       518: aload         7
+       520: iload         8
+       522: iinc          8, 1
+       525: aload         6
+       527: aload         5
+       529: iload         30
+       531: iload         4
+       533: iadd
+       534: dup
+       535: istore        30
+       537: bipush        16
+       539: ishr
+       540: bipush        8
+       542: ishl
+       543: iload         29
+       545: iload_3
+       546: iadd
+       547: dup
+       548: istore        29
+       550: bipush        16
+       552: ishr
+       553: iadd
+       554: ldc           #3                  // int 65535
+       556: iand
+       557: baload
+       558: iaload
+       559: iastore
+       560: iinc          0, -1
+       563: iload_0
+       564: ifge          518
+       567: iload         11
+       569: iload         20
+       571: iadd
+       572: istore        11
+       574: iload         13
+       576: iload         21
+       578: iadd
+       579: istore        13
+       581: iload         16
+       583: iload         24
+       585: iadd
+       586: istore        16
+       588: iload         19
+       590: iload         27
+       592: iadd
+       593: istore        19
+       595: iinc_w        9, 240
+       601: iinc          10, 1
+       604: iload         10
+       606: aload_1
+       607: getfield      #30                 // Field e.e:S
+       610: if_icmple     488
+       613: iload         20
+       615: iload         11
+       617: iadd
+       618: iload         22
+       620: iload         12
+       622: iadd
+       623: if_icmpge     871
+       626: goto          745
+       629: iload         14
+       631: istore        16
+       633: iload         17
+       635: istore        19
+       637: iload         9
+       639: iload         11
+       641: bipush        16
+       643: ishr
+       644: iadd
+       645: istore        8
+       647: iload         12
+       649: iload         11
+       651: isub
+       652: invokestatic  #60                 // Method a:(I)I
+       655: istore_0
+       656: goto          701
+       659: aload         7
+       661: iload         8
+       663: iinc          8, 1
+       666: aload         6
+       668: aload         5
+       670: iload         19
+       672: iload         4
+       674: iadd
+       675: dup
+       676: istore        19
+       678: bipush        16
+       680: ishr
+       681: bipush        8
+       683: ishl
+       684: iload         16
+       686: iload_3
+       687: iadd
+       688: dup
+       689: istore        16
+       691: bipush        16
+       693: ishr
+       694: iadd
+       695: ldc           #3                  // int 65535
+       697: iand
+       698: baload
+       699: iaload
+       700: iastore
+       701: iinc          0, -1
+       704: iload_0
+       705: ifge          659
+       708: iload         11
+       710: iload         20
+       712: iadd
+       713: istore        11
+       715: iload         12
+       717: iload         22
+       719: iadd
+       720: istore        12
+       722: iload         14
+       724: iload         23
+       726: iadd
+       727: istore        14
+       729: iload         17
+       731: iload         26
+       733: iadd
+       734: istore        17
+       736: iinc_w        9, 240
+       742: iinc          10, 1
+       745: iload         10
+       747: aload_2
+       748: getfield      #30                 // Field e.e:S
+       751: if_icmplt     629
+       754: return
+       755: iload         15
+       757: istore        29
+       759: iload         18
+       761: istore        30
+       763: iload         9
+       765: iload         12
+       767: bipush        16
+       769: ishr
+       770: iadd
+       771: istore        8
+       773: iload         11
+       775: iload         12
+       777: isub
+       778: invokestatic  #60                 // Method a:(I)I
+       781: istore_0
+       782: goto          827
+       785: aload         7
+       787: iload         8
+       789: iinc          8, 1
+       792: aload         6
+       794: aload         5
+       796: iload         30
+       798: iload         4
+       800: iadd
+       801: dup
+       802: istore        30
+       804: bipush        16
+       806: ishr
+       807: bipush        8
+       809: ishl
+       810: iload         29
+       812: iload_3
+       813: iadd
+       814: dup
+       815: istore        29
+       817: bipush        16
+       819: ishr
+       820: iadd
+       821: ldc           #3                  // int 65535
+       823: iand
+       824: baload
+       825: iaload
+       826: iastore
+       827: iinc          0, -1
+       830: iload_0
+       831: ifge          785
+       834: iload         11
+       836: iload         20
+       838: iadd
+       839: istore        11
+       841: iload         12
+       843: iload         22
+       845: iadd
+       846: istore        12
+       848: iload         15
+       850: iload         25
+       852: iadd
+       853: istore        15
+       855: iload         18
+       857: iload         28
+       859: iadd
+       860: istore        18
+       862: iinc_w        9, 240
+       868: iinc          10, 1
+       871: iload         10
+       873: aload_2
+       874: getfield      #30                 // Field e.e:S
+       877: if_icmplt     755
+       880: return
+      StackMap: number_of_entries = 18
+        frame_type = 255 offset = 351
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 381
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 423
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 467
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 479
+          locals = [ class e, class e, class e, int, int, class "[B", class "[I", class "[I", class "[I", int, top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 488
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 518
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 560
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 604
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 613
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 629
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 659
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 701
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 745
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 755
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 785
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 827
+          locals = [ int, class e, class e, int, int, class "[B", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 871
+          locals = [ top, class e, class e, int, int, class "[B", class "[I", class "[I", top, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+
+  public static final void a(e, e, e);
+    descriptor: (Le;Le;Le;)V
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=7, locals=37, args_size=3
+         0: getstatic     #48                 // Field f.o:[I
+         3: astore_3
+         4: getstatic     #51                 // Field f.t:[I
+         7: astore        4
+         9: aload_0
+        10: ldc2_w        #20                 // long 7864320l
+        13: aload_0
+        14: getfield      #26                 // Field e.a:I
+        17: i2l
+        18: ldc2_w        #24                 // long 15728640l
+        21: lmul
+        22: aload_0
+        23: getfield      #28                 // Field e.c:I
+        26: i2l
+        27: ldiv
+        28: ladd
+        29: bipush        16
+        31: lshr
+        32: l2i
+        33: i2s
+        34: putfield      #29                 // Field e.d:S
+        37: aload_0
+        38: ldc2_w        #22                 // long 8257536l
+        41: aload_0
+        42: getfield      #27                 // Field e.b:I
+        45: i2l
+        46: ldc2_w        #24                 // long 15728640l
+        49: lmul
+        50: aload_0
+        51: getfield      #28                 // Field e.c:I
+        54: i2l
+        55: ldiv
+        56: lsub
+        57: bipush        16
+        59: lshr
+        60: l2i
+        61: i2s
+        62: putfield      #30                 // Field e.e:S
+        65: aload_1
+        66: ldc2_w        #20                 // long 7864320l
+        69: aload_1
+        70: getfield      #26                 // Field e.a:I
+        73: i2l
+        74: ldc2_w        #24                 // long 15728640l
+        77: lmul
+        78: aload_1
+        79: getfield      #28                 // Field e.c:I
+        82: i2l
+        83: ldiv
+        84: ladd
+        85: bipush        16
+        87: lshr
+        88: l2i
+        89: i2s
+        90: putfield      #29                 // Field e.d:S
+        93: aload_1
+        94: ldc2_w        #22                 // long 8257536l
+        97: aload_1
+        98: getfield      #27                 // Field e.b:I
+       101: i2l
+       102: ldc2_w        #24                 // long 15728640l
+       105: lmul
+       106: aload_1
+       107: getfield      #28                 // Field e.c:I
+       110: i2l
+       111: ldiv
+       112: lsub
+       113: bipush        16
+       115: lshr
+       116: l2i
+       117: i2s
+       118: putfield      #30                 // Field e.e:S
+       121: aload_2
+       122: ldc2_w        #20                 // long 7864320l
+       125: aload_2
+       126: getfield      #26                 // Field e.a:I
+       129: i2l
+       130: ldc2_w        #24                 // long 15728640l
+       133: lmul
+       134: aload_2
+       135: getfield      #28                 // Field e.c:I
+       138: i2l
+       139: ldiv
+       140: ladd
+       141: bipush        16
+       143: lshr
+       144: l2i
+       145: i2s
+       146: putfield      #29                 // Field e.d:S
+       149: aload_2
+       150: ldc2_w        #22                 // long 8257536l
+       153: aload_2
+       154: getfield      #27                 // Field e.b:I
+       157: i2l
+       158: ldc2_w        #24                 // long 15728640l
+       161: lmul
+       162: aload_2
+       163: getfield      #28                 // Field e.c:I
+       166: i2l
+       167: ldiv
+       168: lsub
+       169: bipush        16
+       171: lshr
+       172: l2i
+       173: i2s
+       174: putfield      #30                 // Field e.e:S
+       177: aload_0
+       178: getfield      #30                 // Field e.e:S
+       181: aload_1
+       182: getfield      #30                 // Field e.e:S
+       185: if_icmple     196
+       188: aload_0
+       189: astore        5
+       191: aload_1
+       192: astore_0
+       193: aload         5
+       195: astore_1
+       196: aload_0
+       197: getfield      #30                 // Field e.e:S
+       200: aload_2
+       201: getfield      #30                 // Field e.e:S
+       204: if_icmple     215
+       207: aload_0
+       208: astore        5
+       210: aload_2
+       211: astore_0
+       212: aload         5
+       214: astore_2
+       215: aload_1
+       216: getfield      #30                 // Field e.e:S
+       219: aload_2
+       220: getfield      #30                 // Field e.e:S
+       223: if_icmple     234
+       226: aload_1
+       227: astore        5
+       229: aload_2
+       230: astore_1
+       231: aload         5
+       233: astore_2
+       234: aload_0
+       235: getfield      #28                 // Field e.c:I
+       238: bipush        16
+       240: ishr
+       241: dup
+       242: istore        5
+       244: ifge          261
+       247: aload_0
+       248: aload         4
+       250: iload         5
+       252: ineg
+       253: iaload
+       254: ineg
+       255: putfield      #38                 // Field e.m:I
+       258: goto          270
+       261: aload_0
+       262: aload         4
+       264: iload         5
+       266: iaload
+       267: putfield      #38                 // Field e.m:I
+       270: aload_0
+       271: aload_0
+       272: getfield      #31                 // Field e.f:S
+       275: aload_0
+       276: getfield      #38                 // Field e.m:I
+       279: imul
+       280: putfield      #32                 // Field e.g:I
+       283: aload_0
+       284: aload_0
+       285: getfield      #33                 // Field e.h:S
+       288: aload_0
+       289: getfield      #38                 // Field e.m:I
+       292: imul
+       293: putfield      #34                 // Field e.i:I
+       296: aload_1
+       297: getfield      #28                 // Field e.c:I
+       300: bipush        16
+       302: ishr
+       303: dup
+       304: istore        5
+       306: ifge          323
+       309: aload_1
+       310: aload         4
+       312: iload         5
+       314: ineg
+       315: iaload
+       316: ineg
+       317: putfield      #38                 // Field e.m:I
+       320: goto          332
+       323: aload_1
+       324: aload         4
+       326: iload         5
+       328: iaload
+       329: putfield      #38                 // Field e.m:I
+       332: aload_1
+       333: aload_1
+       334: getfield      #31                 // Field e.f:S
+       337: aload_1
+       338: getfield      #38                 // Field e.m:I
+       341: imul
+       342: putfield      #32                 // Field e.g:I
+       345: aload_1
+       346: aload_1
+       347: getfield      #33                 // Field e.h:S
+       350: aload_1
+       351: getfield      #38                 // Field e.m:I
+       354: imul
+       355: putfield      #34                 // Field e.i:I
+       358: aload_2
+       359: getfield      #28                 // Field e.c:I
+       362: bipush        16
+       364: ishr
+       365: dup
+       366: istore        5
+       368: ifge          385
+       371: aload_2
+       372: aload         4
+       374: iload         5
+       376: ineg
+       377: iaload
+       378: ineg
+       379: putfield      #38                 // Field e.m:I
+       382: goto          394
+       385: aload_2
+       386: aload         4
+       388: iload         5
+       390: iaload
+       391: putfield      #38                 // Field e.m:I
+       394: aload_2
+       395: aload_2
+       396: getfield      #31                 // Field e.f:S
+       399: aload_2
+       400: getfield      #38                 // Field e.m:I
+       403: imul
+       404: putfield      #32                 // Field e.g:I
+       407: aload_2
+       408: aload_2
+       409: getfield      #33                 // Field e.h:S
+       412: aload_2
+       413: getfield      #38                 // Field e.m:I
+       416: imul
+       417: putfield      #34                 // Field e.i:I
+       420: aload_1
+       421: getfield      #30                 // Field e.e:S
+       424: aload_0
+       425: getfield      #30                 // Field e.e:S
+       428: isub
+       429: aload_3
+       430: aload_2
+       431: getfield      #30                 // Field e.e:S
+       434: aload_0
+       435: getfield      #30                 // Field e.e:S
+       438: isub
+       439: iaload
+       440: imul
+       441: istore        6
+       443: aload_0
+       444: getfield      #29                 // Field e.d:S
+       447: aload_2
+       448: getfield      #29                 // Field e.d:S
+       451: aload_0
+       452: getfield      #29                 // Field e.d:S
+       455: isub
+       456: i2l
+       457: iload         6
+       459: i2l
+       460: lmul
+       461: bipush        16
+       463: lshr
+       464: l2i
+       465: iadd
+       466: aload_1
+       467: getfield      #29                 // Field e.d:S
+       470: isub
+       471: dup
+       472: istore        5
+       474: ifge          606
+       477: aload_3
+       478: iload         5
+       480: ineg
+       481: iaload
+       482: istore        5
+       484: aload_0
+       485: getfield      #32                 // Field e.g:I
+       488: aload_2
+       489: getfield      #32                 // Field e.g:I
+       492: aload_0
+       493: getfield      #32                 // Field e.g:I
+       496: isub
+       497: i2l
+       498: iload         6
+       500: i2l
+       501: lmul
+       502: bipush        16
+       504: lshr
+       505: l2i
+       506: iadd
+       507: aload_1
+       508: getfield      #32                 // Field e.g:I
+       511: isub
+       512: i2l
+       513: iload         5
+       515: i2l
+       516: lmul
+       517: bipush        12
+       519: lshr
+       520: l2i
+       521: ineg
+       522: istore_3
+       523: aload_0
+       524: getfield      #34                 // Field e.i:I
+       527: aload_2
+       528: getfield      #34                 // Field e.i:I
+       531: aload_0
+       532: getfield      #34                 // Field e.i:I
+       535: isub
+       536: i2l
+       537: iload         6
+       539: i2l
+       540: lmul
+       541: bipush        16
+       543: lshr
+       544: l2i
+       545: iadd
+       546: aload_1
+       547: getfield      #34                 // Field e.i:I
+       550: isub
+       551: i2l
+       552: iload         5
+       554: i2l
+       555: lmul
+       556: bipush        12
+       558: lshr
+       559: l2i
+       560: ineg
+       561: istore        7
+       563: aload_0
+       564: getfield      #38                 // Field e.m:I
+       567: aload_2
+       568: getfield      #38                 // Field e.m:I
+       571: aload_0
+       572: getfield      #38                 // Field e.m:I
+       575: isub
+       576: i2l
+       577: iload         6
+       579: i2l
+       580: lmul
+       581: bipush        16
+       583: lshr
+       584: l2i
+       585: iadd
+       586: aload_1
+       587: getfield      #38                 // Field e.m:I
+       590: isub
+       591: i2l
+       592: iload         5
+       594: i2l
+       595: lmul
+       596: bipush        12
+       598: lshr
+       599: l2i
+       600: ineg
+       601: istore        6
+       603: goto          728
+       606: aload_3
+       607: iload         5
+       609: iaload
+       610: istore        5
+       612: aload_0
+       613: getfield      #32                 // Field e.g:I
+       616: aload_2
+       617: getfield      #32                 // Field e.g:I
+       620: aload_0
+       621: getfield      #32                 // Field e.g:I
+       624: isub
+       625: i2l
+       626: iload         6
+       628: i2l
+       629: lmul
+       630: bipush        16
+       632: lshr
+       633: l2i
+       634: iadd
+       635: aload_1
+       636: getfield      #32                 // Field e.g:I
+       639: isub
+       640: i2l
+       641: iload         5
+       643: i2l
+       644: lmul
+       645: bipush        12
+       647: lshr
+       648: l2i
+       649: istore_3
+       650: aload_0
+       651: getfield      #34                 // Field e.i:I
+       654: aload_2
+       655: getfield      #34                 // Field e.i:I
+       658: aload_0
+       659: getfield      #34                 // Field e.i:I
+       662: isub
+       663: i2l
+       664: iload         6
+       666: i2l
+       667: lmul
+       668: bipush        16
+       670: lshr
+       671: l2i
+       672: iadd
+       673: aload_1
+       674: getfield      #34                 // Field e.i:I
+       677: isub
+       678: i2l
+       679: iload         5
+       681: i2l
+       682: lmul
+       683: bipush        12
+       685: lshr
+       686: l2i
+       687: istore        7
+       689: aload_0
+       690: getfield      #38                 // Field e.m:I
+       693: aload_2
+       694: getfield      #38                 // Field e.m:I
+       697: aload_0
+       698: getfield      #38                 // Field e.m:I
+       701: isub
+       702: i2l
+       703: iload         6
+       705: i2l
+       706: lmul
+       707: bipush        16
+       709: lshr
+       710: l2i
+       711: iadd
+       712: aload_1
+       713: getfield      #38                 // Field e.m:I
+       716: isub
+       717: i2l
+       718: iload         5
+       720: i2l
+       721: lmul
+       722: bipush        12
+       724: lshr
+       725: l2i
+       726: istore        6
+       728: aload_2
+       729: getfield      #29                 // Field e.d:S
+       732: aload_0
+       733: getfield      #29                 // Field e.d:S
+       736: isub
+       737: aload         4
+       739: aload_2
+       740: getfield      #30                 // Field e.e:S
+       743: aload_0
+       744: getfield      #30                 // Field e.e:S
+       747: isub
+       748: iaload
+       749: imul
+       750: aload_1
+       751: getfield      #29                 // Field e.d:S
+       754: aload_0
+       755: getfield      #29                 // Field e.d:S
+       758: isub
+       759: aload         4
+       761: aload_1
+       762: getfield      #30                 // Field e.e:S
+       765: aload_0
+       766: getfield      #30                 // Field e.e:S
+       769: isub
+       770: iaload
+       771: imul
+       772: if_icmpge     1532
+       775: aload_0
+       776: aload_1
+       777: aload_2
+       778: iload_3
+       779: iload         7
+       781: iload         6
+       783: istore        12
+       785: istore        11
+       787: istore        10
+       789: astore        9
+       791: astore        8
+       793: astore        5
+       795: getstatic     #45                 // Field f.af:[[B
+       798: getstatic     #39                 // Field f.A:I
+       801: aaload
+       802: astore        13
+       804: getstatic     #40                 // Field f.R:[[I
+       807: getstatic     #39                 // Field f.A:I
+       810: aaload
+       811: astore        14
+       813: getstatic     #51                 // Field f.t:[I
+       816: astore        15
+       818: getstatic     #48                 // Field f.o:[I
+       821: astore        16
+       823: getstatic     #50                 // Field f.s:[I
+       826: astore        17
+       828: getstatic     #47                 // Field f.j:I
+       831: istore        34
+       833: aload         16
+       835: aload         9
+       837: getfield      #30                 // Field e.e:S
+       840: aload         5
+       842: getfield      #30                 // Field e.e:S
+       845: isub
+       846: iaload
+       847: istore        35
+       849: aload         16
+       851: aload         8
+       853: getfield      #30                 // Field e.e:S
+       856: aload         5
+       858: getfield      #30                 // Field e.e:S
+       861: isub
+       862: iaload
+       863: istore        36
+       865: aload         5
+       867: getfield      #30                 // Field e.e:S
+       870: istore        19
+       872: goto          1519
+       875: iload         19
+       877: aload         5
+       879: getfield      #30                 // Field e.e:S
+       882: isub
+       883: iload         35
+       885: imul
+       886: istore        22
+       888: aload         5
+       890: getfield      #29                 // Field e.d:S
+       893: aload         9
+       895: getfield      #29                 // Field e.d:S
+       898: aload         5
+       900: getfield      #29                 // Field e.d:S
+       903: isub
+       904: i2l
+       905: iload         22
+       907: i2l
+       908: lmul
+       909: bipush        16
+       911: lshr
+       912: l2i
+       913: iadd
+       914: istore        23
+       916: aload         5
+       918: getfield      #32                 // Field e.g:I
+       921: aload         9
+       923: getfield      #32                 // Field e.g:I
+       926: aload         5
+       928: getfield      #32                 // Field e.g:I
+       931: isub
+       932: i2l
+       933: iload         22
+       935: i2l
+       936: lmul
+       937: bipush        16
+       939: lshr
+       940: l2i
+       941: iadd
+       942: istore        24
+       944: aload         5
+       946: getfield      #34                 // Field e.i:I
+       949: aload         9
+       951: getfield      #34                 // Field e.i:I
+       954: aload         5
+       956: getfield      #34                 // Field e.i:I
+       959: isub
+       960: i2l
+       961: iload         22
+       963: i2l
+       964: lmul
+       965: bipush        16
+       967: lshr
+       968: l2i
+       969: iadd
+       970: istore        25
+       972: aload         5
+       974: getfield      #38                 // Field e.m:I
+       977: aload         9
+       979: getfield      #38                 // Field e.m:I
+       982: aload         5
+       984: getfield      #38                 // Field e.m:I
+       987: isub
+       988: i2l
+       989: iload         22
+       991: i2l
+       992: lmul
+       993: bipush        16
+       995: lshr
+       996: l2i
+       997: iadd
+       998: istore        26
+      1000: iload         19
+      1002: aload         5
+      1004: getfield      #30                 // Field e.e:S
+      1007: isub
+      1008: iload         36
+      1010: imul
+      1011: istore        22
+      1013: aload         5
+      1015: getfield      #38                 // Field e.m:I
+      1018: aload         8
+      1020: getfield      #38                 // Field e.m:I
+      1023: aload         5
+      1025: getfield      #38                 // Field e.m:I
+      1028: isub
+      1029: i2l
+      1030: iload         22
+      1032: i2l
+      1033: lmul
+      1034: bipush        16
+      1036: lshr
+      1037: l2i
+      1038: iadd
+      1039: istore        27
+      1041: iload         19
+      1043: sipush        240
+      1046: imul
+      1047: iload         23
+      1049: iadd
+      1050: istore        18
+      1052: aload         5
+      1054: getfield      #29                 // Field e.d:S
+      1057: aload         8
+      1059: getfield      #29                 // Field e.d:S
+      1062: aload         5
+      1064: getfield      #29                 // Field e.d:S
+      1067: isub
+      1068: i2l
+      1069: iload         22
+      1071: i2l
+      1072: lmul
+      1073: bipush        16
+      1075: lshr
+      1076: l2i
+      1077: iadd
+      1078: iload         23
+      1080: isub
+      1081: istore        20
+      1083: aload         15
+      1085: iload         26
+      1087: iaload
+      1088: istore        23
+      1090: iload         24
+      1092: iload         23
+      1094: imul
+      1095: istore        28
+      1097: iload         25
+      1099: iload         23
+      1101: imul
+      1102: istore        29
+      1104: goto          1293
+      1107: iload         24
+      1109: iload         10
+      1111: iadd
+      1112: istore        24
+      1114: iload         25
+      1116: iload         11
+      1118: iadd
+      1119: istore        25
+      1121: iload         26
+      1123: iload         12
+      1125: iadd
+      1126: istore        26
+      1128: aload         15
+      1130: iload         26
+      1132: iaload
+      1133: istore        23
+      1135: iload         24
+      1137: iload         23
+      1139: imul
+      1140: istore        30
+      1142: iload         25
+      1144: iload         23
+      1146: imul
+      1147: istore        31
+      1149: iload         30
+      1151: iload         28
+      1153: isub
+      1154: iconst_4
+      1155: ishr
+      1156: istore        32
+      1158: iload         31
+      1160: iload         29
+      1162: isub
+      1163: iconst_4
+      1164: ishr
+      1165: istore        33
+      1167: bipush        16
+      1169: istore        21
+      1171: goto          1272
+      1174: aload         14
+      1176: aload         13
+      1178: iload         29
+      1180: bipush        18
+      1182: ishr
+      1183: bipush        7
+      1185: ishl
+      1186: iload         28
+      1188: bipush        18
+      1190: ishr
+      1191: iadd
+      1192: sipush        16383
+      1195: iand
+      1196: baload
+      1197: iaload
+      1198: istore        23
+      1200: aload         17
+      1202: iload         18
+      1204: iinc          18, 1
+      1207: iload         23
+      1209: bipush        16
+      1211: ishr
+      1212: sipush        255
+      1215: iand
+      1216: iload         34
+      1218: imul
+      1219: bipush        8
+      1221: ishr
+      1222: bipush        16
+      1224: ishl
+      1225: iload         23
+      1227: bipush        8
+      1229: ishr
+      1230: sipush        255
+      1233: iand
+      1234: iload         34
+      1236: imul
+      1237: bipush        8
+      1239: ishr
+      1240: bipush        8
+      1242: ishl
+      1243: iadd
+      1244: iload         23
+      1246: sipush        255
+      1249: iand
+      1250: iload         34
+      1252: imul
+      1253: bipush        8
+      1255: ishr
+      1256: iadd
+      1257: iastore
+      1258: iload         28
+      1260: iload         32
+      1262: iadd
+      1263: istore        28
+      1265: iload         29
+      1267: iload         33
+      1269: iadd
+      1270: istore        29
+      1272: iload         21
+      1274: dup
+      1275: iconst_1
+      1276: isub
+      1277: istore        21
+      1279: ifgt          1174
+      1282: iinc          20, -16
+      1285: iload         30
+      1287: istore        28
+      1289: iload         31
+      1291: istore        29
+      1293: iload         20
+      1295: bipush        16
+      1297: if_icmpge     1107
+      1300: iload         20
+      1302: ifle          1516
+      1305: aload         15
+      1307: iload         27
+      1309: iaload
+      1310: istore        23
+      1312: aload         16
+      1314: iload         20
+      1316: iaload
+      1317: istore        21
+      1319: aload         5
+      1321: getfield      #32                 // Field e.g:I
+      1324: aload         8
+      1326: getfield      #32                 // Field e.g:I
+      1329: aload         5
+      1331: getfield      #32                 // Field e.g:I
+      1334: isub
+      1335: i2l
+      1336: iload         22
+      1338: i2l
+      1339: lmul
+      1340: bipush        16
+      1342: lshr
+      1343: l2i
+      1344: iadd
+      1345: iload         23
+      1347: imul
+      1348: iload         28
+      1350: isub
+      1351: i2l
+      1352: iload         21
+      1354: i2l
+      1355: lmul
+      1356: bipush        16
+      1358: lshr
+      1359: l2i
+      1360: istore        32
+      1362: aload         5
+      1364: getfield      #34                 // Field e.i:I
+      1367: aload         8
+      1369: getfield      #34                 // Field e.i:I
+      1372: aload         5
+      1374: getfield      #34                 // Field e.i:I
+      1377: isub
+      1378: i2l
+      1379: iload         22
+      1381: i2l
+      1382: lmul
+      1383: bipush        16
+      1385: lshr
+      1386: l2i
+      1387: iadd
+      1388: iload         23
+      1390: imul
+      1391: iload         29
+      1393: isub
+      1394: i2l
+      1395: iload         21
+      1397: i2l
+      1398: lmul
+      1399: bipush        16
+      1401: lshr
+      1402: l2i
+      1403: istore        33
+      1405: goto          1506
+      1408: aload         14
+      1410: aload         13
+      1412: iload         29
+      1414: bipush        18
+      1416: ishr
+      1417: bipush        7
+      1419: ishl
+      1420: iload         28
+      1422: bipush        18
+      1424: ishr
+      1425: iadd
+      1426: sipush        16383
+      1429: iand
+      1430: baload
+      1431: iaload
+      1432: istore        23
+      1434: aload         17
+      1436: iload         18
+      1438: iinc          18, 1
+      1441: iload         23
+      1443: bipush        16
+      1445: ishr
+      1446: sipush        255
+      1449: iand
+      1450: iload         34
+      1452: imul
+      1453: bipush        8
+      1455: ishr
+      1456: bipush        16
+      1458: ishl
+      1459: iload         23
+      1461: bipush        8
+      1463: ishr
+      1464: sipush        255
+      1467: iand
+      1468: iload         34
+      1470: imul
+      1471: bipush        8
+      1473: ishr
+      1474: bipush        8
+      1476: ishl
+      1477: iadd
+      1478: iload         23
+      1480: sipush        255
+      1483: iand
+      1484: iload         34
+      1486: imul
+      1487: bipush        8
+      1489: ishr
+      1490: iadd
+      1491: iastore
+      1492: iload         28
+      1494: iload         32
+      1496: iadd
+      1497: istore        28
+      1499: iload         29
+      1501: iload         33
+      1503: iadd
+      1504: istore        29
+      1506: iload         20
+      1508: dup
+      1509: iconst_1
+      1510: isub
+      1511: istore        20
+      1513: ifgt          1408
+      1516: iinc          19, 1
+      1519: iload         19
+      1521: aload         8
+      1523: getfield      #30                 // Field e.e:S
+      1526: if_icmplt     875
+      1529: goto          2286
+      1532: aload_0
+      1533: aload_1
+      1534: aload_2
+      1535: iload_3
+      1536: iload         7
+      1538: iload         6
+      1540: istore        12
+      1542: istore        11
+      1544: istore        10
+      1546: astore        9
+      1548: astore        8
+      1550: astore        5
+      1552: getstatic     #45                 // Field f.af:[[B
+      1555: getstatic     #39                 // Field f.A:I
+      1558: aaload
+      1559: astore        13
+      1561: getstatic     #40                 // Field f.R:[[I
+      1564: getstatic     #39                 // Field f.A:I
+      1567: aaload
+      1568: astore        14
+      1570: getstatic     #51                 // Field f.t:[I
+      1573: astore        15
+      1575: getstatic     #48                 // Field f.o:[I
+      1578: astore        16
+      1580: getstatic     #50                 // Field f.s:[I
+      1583: astore        17
+      1585: getstatic     #47                 // Field f.j:I
+      1588: istore        34
+      1590: aload         16
+      1592: aload         8
+      1594: getfield      #30                 // Field e.e:S
+      1597: aload         5
+      1599: getfield      #30                 // Field e.e:S
+      1602: isub
+      1603: iaload
+      1604: istore        35
+      1606: aload         16
+      1608: aload         9
+      1610: getfield      #30                 // Field e.e:S
+      1613: aload         5
+      1615: getfield      #30                 // Field e.e:S
+      1618: isub
+      1619: iaload
+      1620: istore        36
+      1622: aload         5
+      1624: getfield      #30                 // Field e.e:S
+      1627: istore        19
+      1629: goto          2276
+      1632: iload         19
+      1634: aload         5
+      1636: getfield      #30                 // Field e.e:S
+      1639: isub
+      1640: iload         35
+      1642: imul
+      1643: istore        22
+      1645: aload         5
+      1647: getfield      #29                 // Field e.d:S
+      1650: aload         8
+      1652: getfield      #29                 // Field e.d:S
+      1655: aload         5
+      1657: getfield      #29                 // Field e.d:S
+      1660: isub
+      1661: i2l
+      1662: iload         22
+      1664: i2l
+      1665: lmul
+      1666: bipush        16
+      1668: lshr
+      1669: l2i
+      1670: iadd
+      1671: istore        23
+      1673: aload         5
+      1675: getfield      #32                 // Field e.g:I
+      1678: aload         8
+      1680: getfield      #32                 // Field e.g:I
+      1683: aload         5
+      1685: getfield      #32                 // Field e.g:I
+      1688: isub
+      1689: i2l
+      1690: iload         22
+      1692: i2l
+      1693: lmul
+      1694: bipush        16
+      1696: lshr
+      1697: l2i
+      1698: iadd
+      1699: istore        24
+      1701: aload         5
+      1703: getfield      #34                 // Field e.i:I
+      1706: aload         8
+      1708: getfield      #34                 // Field e.i:I
+      1711: aload         5
+      1713: getfield      #34                 // Field e.i:I
+      1716: isub
+      1717: i2l
+      1718: iload         22
+      1720: i2l
+      1721: lmul
+      1722: bipush        16
+      1724: lshr
+      1725: l2i
+      1726: iadd
+      1727: istore        25
+      1729: aload         5
+      1731: getfield      #38                 // Field e.m:I
+      1734: aload         8
+      1736: getfield      #38                 // Field e.m:I
+      1739: aload         5
+      1741: getfield      #38                 // Field e.m:I
+      1744: isub
+      1745: i2l
+      1746: iload         22
+      1748: i2l
+      1749: lmul
+      1750: bipush        16
+      1752: lshr
+      1753: l2i
+      1754: iadd
+      1755: istore        27
+      1757: iload         19
+      1759: aload         5
+      1761: getfield      #30                 // Field e.e:S
+      1764: isub
+      1765: iload         36
+      1767: imul
+      1768: istore        22
+      1770: aload         5
+      1772: getfield      #38                 // Field e.m:I
+      1775: aload         9
+      1777: getfield      #38                 // Field e.m:I
+      1780: aload         5
+      1782: getfield      #38                 // Field e.m:I
+      1785: isub
+      1786: i2l
+      1787: iload         22
+      1789: i2l
+      1790: lmul
+      1791: bipush        16
+      1793: lshr
+      1794: l2i
+      1795: iadd
+      1796: istore        26
+      1798: iload         19
+      1800: sipush        240
+      1803: imul
+      1804: iload         23
+      1806: iadd
+      1807: istore        18
+      1809: aload         5
+      1811: getfield      #29                 // Field e.d:S
+      1814: aload         9
+      1816: getfield      #29                 // Field e.d:S
+      1819: aload         5
+      1821: getfield      #29                 // Field e.d:S
+      1824: isub
+      1825: i2l
+      1826: iload         22
+      1828: i2l
+      1829: lmul
+      1830: bipush        16
+      1832: lshr
+      1833: l2i
+      1834: iadd
+      1835: iload         23
+      1837: isub
+      1838: istore        20
+      1840: aload         15
+      1842: iload         27
+      1844: iaload
+      1845: istore        23
+      1847: iload         24
+      1849: iload         23
+      1851: imul
+      1852: istore        28
+      1854: iload         25
+      1856: iload         23
+      1858: imul
+      1859: istore        29
+      1861: goto          2050
+      1864: iload         24
+      1866: iload         10
+      1868: iadd
+      1869: istore        24
+      1871: iload         25
+      1873: iload         11
+      1875: iadd
+      1876: istore        25
+      1878: iload         27
+      1880: iload         12
+      1882: iadd
+      1883: istore        27
+      1885: aload         15
+      1887: iload         27
+      1889: iaload
+      1890: istore        23
+      1892: iload         24
+      1894: iload         23
+      1896: imul
+      1897: istore        30
+      1899: iload         25
+      1901: iload         23
+      1903: imul
+      1904: istore        31
+      1906: iload         30
+      1908: iload         28
+      1910: isub
+      1911: iconst_4
+      1912: ishr
+      1913: istore        32
+      1915: iload         31
+      1917: iload         29
+      1919: isub
+      1920: iconst_4
+      1921: ishr
+      1922: istore        33
+      1924: bipush        16
+      1926: istore        21
+      1928: goto          2029
+      1931: aload         14
+      1933: aload         13
+      1935: iload         29
+      1937: bipush        18
+      1939: ishr
+      1940: bipush        7
+      1942: ishl
+      1943: iload         28
+      1945: bipush        18
+      1947: ishr
+      1948: iadd
+      1949: sipush        16383
+      1952: iand
+      1953: baload
+      1954: iaload
+      1955: istore        23
+      1957: aload         17
+      1959: iload         18
+      1961: iinc          18, 1
+      1964: iload         23
+      1966: bipush        16
+      1968: ishr
+      1969: sipush        255
+      1972: iand
+      1973: iload         34
+      1975: imul
+      1976: bipush        8
+      1978: ishr
+      1979: bipush        16
+      1981: ishl
+      1982: iload         23
+      1984: bipush        8
+      1986: ishr
+      1987: sipush        255
+      1990: iand
+      1991: iload         34
+      1993: imul
+      1994: bipush        8
+      1996: ishr
+      1997: bipush        8
+      1999: ishl
+      2000: iadd
+      2001: iload         23
+      2003: sipush        255
+      2006: iand
+      2007: iload         34
+      2009: imul
+      2010: bipush        8
+      2012: ishr
+      2013: iadd
+      2014: iastore
+      2015: iload         28
+      2017: iload         32
+      2019: iadd
+      2020: istore        28
+      2022: iload         29
+      2024: iload         33
+      2026: iadd
+      2027: istore        29
+      2029: iload         21
+      2031: dup
+      2032: iconst_1
+      2033: isub
+      2034: istore        21
+      2036: ifgt          1931
+      2039: iinc          20, -16
+      2042: iload         30
+      2044: istore        28
+      2046: iload         31
+      2048: istore        29
+      2050: iload         20
+      2052: bipush        16
+      2054: if_icmpge     1864
+      2057: iload         20
+      2059: ifle          2273
+      2062: aload         15
+      2064: iload         26
+      2066: iaload
+      2067: istore        23
+      2069: aload         16
+      2071: iload         20
+      2073: iaload
+      2074: istore        21
+      2076: aload         5
+      2078: getfield      #32                 // Field e.g:I
+      2081: aload         9
+      2083: getfield      #32                 // Field e.g:I
+      2086: aload         5
+      2088: getfield      #32                 // Field e.g:I
+      2091: isub
+      2092: i2l
+      2093: iload         22
+      2095: i2l
+      2096: lmul
+      2097: bipush        16
+      2099: lshr
+      2100: l2i
+      2101: iadd
+      2102: iload         23
+      2104: imul
+      2105: iload         28
+      2107: isub
+      2108: i2l
+      2109: iload         21
+      2111: i2l
+      2112: lmul
+      2113: bipush        16
+      2115: lshr
+      2116: l2i
+      2117: istore        32
+      2119: aload         5
+      2121: getfield      #34                 // Field e.i:I
+      2124: aload         9
+      2126: getfield      #34                 // Field e.i:I
+      2129: aload         5
+      2131: getfield      #34                 // Field e.i:I
+      2134: isub
+      2135: i2l
+      2136: iload         22
+      2138: i2l
+      2139: lmul
+      2140: bipush        16
+      2142: lshr
+      2143: l2i
+      2144: iadd
+      2145: iload         23
+      2147: imul
+      2148: iload         29
+      2150: isub
+      2151: i2l
+      2152: iload         21
+      2154: i2l
+      2155: lmul
+      2156: bipush        16
+      2158: lshr
+      2159: l2i
+      2160: istore        33
+      2162: goto          2263
+      2165: aload         14
+      2167: aload         13
+      2169: iload         29
+      2171: bipush        18
+      2173: ishr
+      2174: bipush        7
+      2176: ishl
+      2177: iload         28
+      2179: bipush        18
+      2181: ishr
+      2182: iadd
+      2183: sipush        16383
+      2186: iand
+      2187: baload
+      2188: iaload
+      2189: istore        23
+      2191: aload         17
+      2193: iload         18
+      2195: iinc          18, 1
+      2198: iload         23
+      2200: bipush        16
+      2202: ishr
+      2203: sipush        255
+      2206: iand
+      2207: iload         34
+      2209: imul
+      2210: bipush        8
+      2212: ishr
+      2213: bipush        16
+      2215: ishl
+      2216: iload         23
+      2218: bipush        8
+      2220: ishr
+      2221: sipush        255
+      2224: iand
+      2225: iload         34
+      2227: imul
+      2228: bipush        8
+      2230: ishr
+      2231: bipush        8
+      2233: ishl
+      2234: iadd
+      2235: iload         23
+      2237: sipush        255
+      2240: iand
+      2241: iload         34
+      2243: imul
+      2244: bipush        8
+      2246: ishr
+      2247: iadd
+      2248: iastore
+      2249: iload         28
+      2251: iload         32
+      2253: iadd
+      2254: istore        28
+      2256: iload         29
+      2258: iload         33
+      2260: iadd
+      2261: istore        29
+      2263: iload         20
+      2265: dup
+      2266: iconst_1
+      2267: isub
+      2268: istore        20
+      2270: ifgt          2165
+      2273: iinc          19, 1
+      2276: iload         19
+      2278: aload         8
+      2280: getfield      #30                 // Field e.e:S
+      2283: if_icmplt     1632
+      2286: aload_2
+      2287: getfield      #29                 // Field e.d:S
+      2290: aload_0
+      2291: getfield      #29                 // Field e.d:S
+      2294: isub
+      2295: aload         4
+      2297: aload_2
+      2298: getfield      #30                 // Field e.e:S
+      2301: aload_0
+      2302: getfield      #30                 // Field e.e:S
+      2305: isub
+      2306: iaload
+      2307: imul
+      2308: aload_2
+      2309: getfield      #29                 // Field e.d:S
+      2312: aload_1
+      2313: getfield      #29                 // Field e.d:S
+      2316: isub
+      2317: aload         4
+      2319: aload_2
+      2320: getfield      #30                 // Field e.e:S
+      2323: aload_1
+      2324: getfield      #30                 // Field e.e:S
+      2327: isub
+      2328: iaload
+      2329: imul
+      2330: if_icmple     3088
+      2333: aload_0
+      2334: aload_1
+      2335: aload_2
+      2336: iload_3
+      2337: iload         7
+      2339: iload         6
+      2341: istore        12
+      2343: istore        11
+      2345: istore        10
+      2347: astore        9
+      2349: astore        8
+      2351: astore        5
+      2353: getstatic     #45                 // Field f.af:[[B
+      2356: getstatic     #39                 // Field f.A:I
+      2359: aaload
+      2360: astore        13
+      2362: getstatic     #40                 // Field f.R:[[I
+      2365: getstatic     #39                 // Field f.A:I
+      2368: aaload
+      2369: astore        14
+      2371: getstatic     #51                 // Field f.t:[I
+      2374: astore        15
+      2376: getstatic     #48                 // Field f.o:[I
+      2379: astore        16
+      2381: getstatic     #50                 // Field f.s:[I
+      2384: astore        17
+      2386: getstatic     #47                 // Field f.j:I
+      2389: istore        34
+      2391: aload         16
+      2393: aload         9
+      2395: getfield      #30                 // Field e.e:S
+      2398: aload         5
+      2400: getfield      #30                 // Field e.e:S
+      2403: isub
+      2404: iaload
+      2405: istore        35
+      2407: aload         16
+      2409: aload         9
+      2411: getfield      #30                 // Field e.e:S
+      2414: aload         8
+      2416: getfield      #30                 // Field e.e:S
+      2419: isub
+      2420: iaload
+      2421: istore        36
+      2423: aload         8
+      2425: getfield      #30                 // Field e.e:S
+      2428: istore        19
+      2430: goto          3077
+      2433: iload         19
+      2435: aload         5
+      2437: getfield      #30                 // Field e.e:S
+      2440: isub
+      2441: iload         35
+      2443: imul
+      2444: istore        22
+      2446: aload         5
+      2448: getfield      #29                 // Field e.d:S
+      2451: aload         9
+      2453: getfield      #29                 // Field e.d:S
+      2456: aload         5
+      2458: getfield      #29                 // Field e.d:S
+      2461: isub
+      2462: i2l
+      2463: iload         22
+      2465: i2l
+      2466: lmul
+      2467: bipush        16
+      2469: lshr
+      2470: l2i
+      2471: iadd
+      2472: istore        23
+      2474: aload         5
+      2476: getfield      #32                 // Field e.g:I
+      2479: aload         9
+      2481: getfield      #32                 // Field e.g:I
+      2484: aload         5
+      2486: getfield      #32                 // Field e.g:I
+      2489: isub
+      2490: i2l
+      2491: iload         22
+      2493: i2l
+      2494: lmul
+      2495: bipush        16
+      2497: lshr
+      2498: l2i
+      2499: iadd
+      2500: istore        24
+      2502: aload         5
+      2504: getfield      #34                 // Field e.i:I
+      2507: aload         9
+      2509: getfield      #34                 // Field e.i:I
+      2512: aload         5
+      2514: getfield      #34                 // Field e.i:I
+      2517: isub
+      2518: i2l
+      2519: iload         22
+      2521: i2l
+      2522: lmul
+      2523: bipush        16
+      2525: lshr
+      2526: l2i
+      2527: iadd
+      2528: istore        25
+      2530: aload         5
+      2532: getfield      #38                 // Field e.m:I
+      2535: aload         9
+      2537: getfield      #38                 // Field e.m:I
+      2540: aload         5
+      2542: getfield      #38                 // Field e.m:I
+      2545: isub
+      2546: i2l
+      2547: iload         22
+      2549: i2l
+      2550: lmul
+      2551: bipush        16
+      2553: lshr
+      2554: l2i
+      2555: iadd
+      2556: istore        26
+      2558: iload         19
+      2560: aload         8
+      2562: getfield      #30                 // Field e.e:S
+      2565: isub
+      2566: iload         36
+      2568: imul
+      2569: istore        22
+      2571: aload         8
+      2573: getfield      #38                 // Field e.m:I
+      2576: aload         9
+      2578: getfield      #38                 // Field e.m:I
+      2581: aload         8
+      2583: getfield      #38                 // Field e.m:I
+      2586: isub
+      2587: i2l
+      2588: iload         22
+      2590: i2l
+      2591: lmul
+      2592: bipush        16
+      2594: lshr
+      2595: l2i
+      2596: iadd
+      2597: istore        27
+      2599: iload         19
+      2601: sipush        240
+      2604: imul
+      2605: iload         23
+      2607: iadd
+      2608: istore        18
+      2610: aload         8
+      2612: getfield      #29                 // Field e.d:S
+      2615: aload         9
+      2617: getfield      #29                 // Field e.d:S
+      2620: aload         8
+      2622: getfield      #29                 // Field e.d:S
+      2625: isub
+      2626: i2l
+      2627: iload         22
+      2629: i2l
+      2630: lmul
+      2631: bipush        16
+      2633: lshr
+      2634: l2i
+      2635: iadd
+      2636: iload         23
+      2638: isub
+      2639: istore        20
+      2641: aload         15
+      2643: iload         26
+      2645: iaload
+      2646: istore        23
+      2648: iload         24
+      2650: iload         23
+      2652: imul
+      2653: istore        28
+      2655: iload         25
+      2657: iload         23
+      2659: imul
+      2660: istore        29
+      2662: goto          2851
+      2665: iload         24
+      2667: iload         10
+      2669: iadd
+      2670: istore        24
+      2672: iload         25
+      2674: iload         11
+      2676: iadd
+      2677: istore        25
+      2679: iload         26
+      2681: iload         12
+      2683: iadd
+      2684: istore        26
+      2686: aload         15
+      2688: iload         26
+      2690: iaload
+      2691: istore        23
+      2693: iload         24
+      2695: iload         23
+      2697: imul
+      2698: istore        30
+      2700: iload         25
+      2702: iload         23
+      2704: imul
+      2705: istore        31
+      2707: iload         30
+      2709: iload         28
+      2711: isub
+      2712: iconst_4
+      2713: ishr
+      2714: istore        32
+      2716: iload         31
+      2718: iload         29
+      2720: isub
+      2721: iconst_4
+      2722: ishr
+      2723: istore        33
+      2725: bipush        16
+      2727: istore        21
+      2729: goto          2830
+      2732: aload         14
+      2734: aload         13
+      2736: iload         29
+      2738: bipush        18
+      2740: ishr
+      2741: bipush        7
+      2743: ishl
+      2744: iload         28
+      2746: bipush        18
+      2748: ishr
+      2749: iadd
+      2750: sipush        16383
+      2753: iand
+      2754: baload
+      2755: iaload
+      2756: istore        23
+      2758: aload         17
+      2760: iload         18
+      2762: iinc          18, 1
+      2765: iload         23
+      2767: bipush        16
+      2769: ishr
+      2770: sipush        255
+      2773: iand
+      2774: iload         34
+      2776: imul
+      2777: bipush        8
+      2779: ishr
+      2780: bipush        16
+      2782: ishl
+      2783: iload         23
+      2785: bipush        8
+      2787: ishr
+      2788: sipush        255
+      2791: iand
+      2792: iload         34
+      2794: imul
+      2795: bipush        8
+      2797: ishr
+      2798: bipush        8
+      2800: ishl
+      2801: iadd
+      2802: iload         23
+      2804: sipush        255
+      2807: iand
+      2808: iload         34
+      2810: imul
+      2811: bipush        8
+      2813: ishr
+      2814: iadd
+      2815: iastore
+      2816: iload         28
+      2818: iload         32
+      2820: iadd
+      2821: istore        28
+      2823: iload         29
+      2825: iload         33
+      2827: iadd
+      2828: istore        29
+      2830: iload         21
+      2832: dup
+      2833: iconst_1
+      2834: isub
+      2835: istore        21
+      2837: ifgt          2732
+      2840: iinc          20, -16
+      2843: iload         30
+      2845: istore        28
+      2847: iload         31
+      2849: istore        29
+      2851: iload         20
+      2853: bipush        16
+      2855: if_icmpge     2665
+      2858: iload         20
+      2860: ifle          3074
+      2863: aload         15
+      2865: iload         27
+      2867: iaload
+      2868: istore        23
+      2870: aload         16
+      2872: iload         20
+      2874: iaload
+      2875: istore        21
+      2877: aload         8
+      2879: getfield      #32                 // Field e.g:I
+      2882: aload         9
+      2884: getfield      #32                 // Field e.g:I
+      2887: aload         8
+      2889: getfield      #32                 // Field e.g:I
+      2892: isub
+      2893: i2l
+      2894: iload         22
+      2896: i2l
+      2897: lmul
+      2898: bipush        16
+      2900: lshr
+      2901: l2i
+      2902: iadd
+      2903: iload         23
+      2905: imul
+      2906: iload         28
+      2908: isub
+      2909: i2l
+      2910: iload         21
+      2912: i2l
+      2913: lmul
+      2914: bipush        16
+      2916: lshr
+      2917: l2i
+      2918: istore        32
+      2920: aload         8
+      2922: getfield      #34                 // Field e.i:I
+      2925: aload         9
+      2927: getfield      #34                 // Field e.i:I
+      2930: aload         8
+      2932: getfield      #34                 // Field e.i:I
+      2935: isub
+      2936: i2l
+      2937: iload         22
+      2939: i2l
+      2940: lmul
+      2941: bipush        16
+      2943: lshr
+      2944: l2i
+      2945: iadd
+      2946: iload         23
+      2948: imul
+      2949: iload         29
+      2951: isub
+      2952: i2l
+      2953: iload         21
+      2955: i2l
+      2956: lmul
+      2957: bipush        16
+      2959: lshr
+      2960: l2i
+      2961: istore        33
+      2963: goto          3064
+      2966: aload         14
+      2968: aload         13
+      2970: iload         29
+      2972: bipush        18
+      2974: ishr
+      2975: bipush        7
+      2977: ishl
+      2978: iload         28
+      2980: bipush        18
+      2982: ishr
+      2983: iadd
+      2984: sipush        16383
+      2987: iand
+      2988: baload
+      2989: iaload
+      2990: istore        23
+      2992: aload         17
+      2994: iload         18
+      2996: iinc          18, 1
+      2999: iload         23
+      3001: bipush        16
+      3003: ishr
+      3004: sipush        255
+      3007: iand
+      3008: iload         34
+      3010: imul
+      3011: bipush        8
+      3013: ishr
+      3014: bipush        16
+      3016: ishl
+      3017: iload         23
+      3019: bipush        8
+      3021: ishr
+      3022: sipush        255
+      3025: iand
+      3026: iload         34
+      3028: imul
+      3029: bipush        8
+      3031: ishr
+      3032: bipush        8
+      3034: ishl
+      3035: iadd
+      3036: iload         23
+      3038: sipush        255
+      3041: iand
+      3042: iload         34
+      3044: imul
+      3045: bipush        8
+      3047: ishr
+      3048: iadd
+      3049: iastore
+      3050: iload         28
+      3052: iload         32
+      3054: iadd
+      3055: istore        28
+      3057: iload         29
+      3059: iload         33
+      3061: iadd
+      3062: istore        29
+      3064: iload         20
+      3066: dup
+      3067: iconst_1
+      3068: isub
+      3069: istore        20
+      3071: ifgt          2966
+      3074: iinc          19, 1
+      3077: iload         19
+      3079: aload         9
+      3081: getfield      #30                 // Field e.e:S
+      3084: if_icmplt     2433
+      3087: return
+      3088: aload_0
+      3089: aload_1
+      3090: aload_2
+      3091: iload_3
+      3092: iload         7
+      3094: iload         6
+      3096: istore        12
+      3098: istore        11
+      3100: istore        10
+      3102: astore        9
+      3104: astore        8
+      3106: astore        5
+      3108: getstatic     #45                 // Field f.af:[[B
+      3111: getstatic     #39                 // Field f.A:I
+      3114: aaload
+      3115: astore        13
+      3117: getstatic     #40                 // Field f.R:[[I
+      3120: getstatic     #39                 // Field f.A:I
+      3123: aaload
+      3124: astore        14
+      3126: getstatic     #51                 // Field f.t:[I
+      3129: astore        15
+      3131: getstatic     #48                 // Field f.o:[I
+      3134: astore        16
+      3136: getstatic     #50                 // Field f.s:[I
+      3139: astore        17
+      3141: getstatic     #47                 // Field f.j:I
+      3144: istore        18
+      3146: aload         16
+      3148: aload         9
+      3150: getfield      #30                 // Field e.e:S
+      3153: aload         8
+      3155: getfield      #30                 // Field e.e:S
+      3158: isub
+      3159: iaload
+      3160: istore        35
+      3162: aload         16
+      3164: aload         9
+      3166: getfield      #30                 // Field e.e:S
+      3169: aload         5
+      3171: getfield      #30                 // Field e.e:S
+      3174: isub
+      3175: iaload
+      3176: istore        36
+      3178: aload         8
+      3180: getfield      #30                 // Field e.e:S
+      3183: istore        20
+      3185: goto          3832
+      3188: iload         20
+      3190: aload         8
+      3192: getfield      #30                 // Field e.e:S
+      3195: isub
+      3196: iload         35
+      3198: imul
+      3199: istore        23
+      3201: aload         8
+      3203: getfield      #29                 // Field e.d:S
+      3206: aload         9
+      3208: getfield      #29                 // Field e.d:S
+      3211: aload         8
+      3213: getfield      #29                 // Field e.d:S
+      3216: isub
+      3217: i2l
+      3218: iload         23
+      3220: i2l
+      3221: lmul
+      3222: bipush        16
+      3224: lshr
+      3225: l2i
+      3226: iadd
+      3227: istore        24
+      3229: aload         8
+      3231: getfield      #32                 // Field e.g:I
+      3234: aload         9
+      3236: getfield      #32                 // Field e.g:I
+      3239: aload         8
+      3241: getfield      #32                 // Field e.g:I
+      3244: isub
+      3245: i2l
+      3246: iload         23
+      3248: i2l
+      3249: lmul
+      3250: bipush        16
+      3252: lshr
+      3253: l2i
+      3254: iadd
+      3255: istore        25
+      3257: aload         8
+      3259: getfield      #34                 // Field e.i:I
+      3262: aload         9
+      3264: getfield      #34                 // Field e.i:I
+      3267: aload         8
+      3269: getfield      #34                 // Field e.i:I
+      3272: isub
+      3273: i2l
+      3274: iload         23
+      3276: i2l
+      3277: lmul
+      3278: bipush        16
+      3280: lshr
+      3281: l2i
+      3282: iadd
+      3283: istore        26
+      3285: aload         8
+      3287: getfield      #38                 // Field e.m:I
+      3290: aload         9
+      3292: getfield      #38                 // Field e.m:I
+      3295: aload         8
+      3297: getfield      #38                 // Field e.m:I
+      3300: isub
+      3301: i2l
+      3302: iload         23
+      3304: i2l
+      3305: lmul
+      3306: bipush        16
+      3308: lshr
+      3309: l2i
+      3310: iadd
+      3311: istore        28
+      3313: iload         20
+      3315: aload         5
+      3317: getfield      #30                 // Field e.e:S
+      3320: isub
+      3321: iload         36
+      3323: imul
+      3324: istore        23
+      3326: aload         5
+      3328: getfield      #38                 // Field e.m:I
+      3331: aload         9
+      3333: getfield      #38                 // Field e.m:I
+      3336: aload         5
+      3338: getfield      #38                 // Field e.m:I
+      3341: isub
+      3342: i2l
+      3343: iload         23
+      3345: i2l
+      3346: lmul
+      3347: bipush        16
+      3349: lshr
+      3350: l2i
+      3351: iadd
+      3352: istore        27
+      3354: iload         20
+      3356: sipush        240
+      3359: imul
+      3360: iload         24
+      3362: iadd
+      3363: istore        19
+      3365: aload         5
+      3367: getfield      #29                 // Field e.d:S
+      3370: aload         9
+      3372: getfield      #29                 // Field e.d:S
+      3375: aload         5
+      3377: getfield      #29                 // Field e.d:S
+      3380: isub
+      3381: i2l
+      3382: iload         23
+      3384: i2l
+      3385: lmul
+      3386: bipush        16
+      3388: lshr
+      3389: l2i
+      3390: iadd
+      3391: iload         24
+      3393: isub
+      3394: istore        21
+      3396: aload         15
+      3398: iload         28
+      3400: iaload
+      3401: istore        24
+      3403: iload         25
+      3405: iload         24
+      3407: imul
+      3408: istore        29
+      3410: iload         26
+      3412: iload         24
+      3414: imul
+      3415: istore        30
+      3417: goto          3606
+      3420: iload         25
+      3422: iload         10
+      3424: iadd
+      3425: istore        25
+      3427: iload         26
+      3429: iload         11
+      3431: iadd
+      3432: istore        26
+      3434: iload         28
+      3436: iload         12
+      3438: iadd
+      3439: istore        28
+      3441: aload         15
+      3443: iload         28
+      3445: iaload
+      3446: istore        24
+      3448: iload         25
+      3450: iload         24
+      3452: imul
+      3453: istore        31
+      3455: iload         26
+      3457: iload         24
+      3459: imul
+      3460: istore        32
+      3462: iload         31
+      3464: iload         29
+      3466: isub
+      3467: iconst_4
+      3468: ishr
+      3469: istore        33
+      3471: iload         32
+      3473: iload         30
+      3475: isub
+      3476: iconst_4
+      3477: ishr
+      3478: istore        34
+      3480: bipush        16
+      3482: istore        22
+      3484: goto          3585
+      3487: aload         14
+      3489: aload         13
+      3491: iload         30
+      3493: bipush        18
+      3495: ishr
+      3496: bipush        7
+      3498: ishl
+      3499: iload         29
+      3501: bipush        18
+      3503: ishr
+      3504: iadd
+      3505: sipush        16383
+      3508: iand
+      3509: baload
+      3510: iaload
+      3511: istore        24
+      3513: aload         17
+      3515: iload         19
+      3517: iinc          19, 1
+      3520: iload         24
+      3522: bipush        16
+      3524: ishr
+      3525: sipush        255
+      3528: iand
+      3529: iload         18
+      3531: imul
+      3532: bipush        8
+      3534: ishr
+      3535: bipush        16
+      3537: ishl
+      3538: iload         24
+      3540: bipush        8
+      3542: ishr
+      3543: sipush        255
+      3546: iand
+      3547: iload         18
+      3549: imul
+      3550: bipush        8
+      3552: ishr
+      3553: bipush        8
+      3555: ishl
+      3556: iadd
+      3557: iload         24
+      3559: sipush        255
+      3562: iand
+      3563: iload         18
+      3565: imul
+      3566: bipush        8
+      3568: ishr
+      3569: iadd
+      3570: iastore
+      3571: iload         29
+      3573: iload         33
+      3575: iadd
+      3576: istore        29
+      3578: iload         30
+      3580: iload         34
+      3582: iadd
+      3583: istore        30
+      3585: iload         22
+      3587: dup
+      3588: iconst_1
+      3589: isub
+      3590: istore        22
+      3592: ifgt          3487
+      3595: iinc          21, -16
+      3598: iload         31
+      3600: istore        29
+      3602: iload         32
+      3604: istore        30
+      3606: iload         21
+      3608: bipush        16
+      3610: if_icmpge     3420
+      3613: iload         21
+      3615: ifle          3829
+      3618: aload         15
+      3620: iload         27
+      3622: iaload
+      3623: istore        24
+      3625: aload         16
+      3627: iload         21
+      3629: iaload
+      3630: istore        22
+      3632: aload         5
+      3634: getfield      #32                 // Field e.g:I
+      3637: aload         9
+      3639: getfield      #32                 // Field e.g:I
+      3642: aload         5
+      3644: getfield      #32                 // Field e.g:I
+      3647: isub
+      3648: i2l
+      3649: iload         23
+      3651: i2l
+      3652: lmul
+      3653: bipush        16
+      3655: lshr
+      3656: l2i
+      3657: iadd
+      3658: iload         24
+      3660: imul
+      3661: iload         29
+      3663: isub
+      3664: i2l
+      3665: iload         22
+      3667: i2l
+      3668: lmul
+      3669: bipush        16
+      3671: lshr
+      3672: l2i
+      3673: istore        33
+      3675: aload         5
+      3677: getfield      #34                 // Field e.i:I
+      3680: aload         9
+      3682: getfield      #34                 // Field e.i:I
+      3685: aload         5
+      3687: getfield      #34                 // Field e.i:I
+      3690: isub
+      3691: i2l
+      3692: iload         23
+      3694: i2l
+      3695: lmul
+      3696: bipush        16
+      3698: lshr
+      3699: l2i
+      3700: iadd
+      3701: iload         24
+      3703: imul
+      3704: iload         30
+      3706: isub
+      3707: i2l
+      3708: iload         22
+      3710: i2l
+      3711: lmul
+      3712: bipush        16
+      3714: lshr
+      3715: l2i
+      3716: istore        34
+      3718: goto          3819
+      3721: aload         14
+      3723: aload         13
+      3725: iload         30
+      3727: bipush        18
+      3729: ishr
+      3730: bipush        7
+      3732: ishl
+      3733: iload         29
+      3735: bipush        18
+      3737: ishr
+      3738: iadd
+      3739: sipush        16383
+      3742: iand
+      3743: baload
+      3744: iaload
+      3745: istore        24
+      3747: aload         17
+      3749: iload         19
+      3751: iinc          19, 1
+      3754: iload         24
+      3756: bipush        16
+      3758: ishr
+      3759: sipush        255
+      3762: iand
+      3763: iload         18
+      3765: imul
+      3766: bipush        8
+      3768: ishr
+      3769: bipush        16
+      3771: ishl
+      3772: iload         24
+      3774: bipush        8
+      3776: ishr
+      3777: sipush        255
+      3780: iand
+      3781: iload         18
+      3783: imul
+      3784: bipush        8
+      3786: ishr
+      3787: bipush        8
+      3789: ishl
+      3790: iadd
+      3791: iload         24
+      3793: sipush        255
+      3796: iand
+      3797: iload         18
+      3799: imul
+      3800: bipush        8
+      3802: ishr
+      3803: iadd
+      3804: iastore
+      3805: iload         29
+      3807: iload         33
+      3809: iadd
+      3810: istore        29
+      3812: iload         30
+      3814: iload         34
+      3816: iadd
+      3817: istore        30
+      3819: iload         21
+      3821: dup
+      3822: iconst_1
+      3823: isub
+      3824: istore        21
+      3826: ifgt          3721
+      3829: iinc          20, 1
+      3832: iload         20
+      3834: aload         9
+      3836: getfield      #30                 // Field e.e:S
+      3839: if_icmplt     3188
+      3842: return
+      StackMap: number_of_entries = 50
+        frame_type = 255 offset = 196
+          locals = [ class e, class e, class e, class "[I", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 215
+          locals = [ class e, class e, class e, class "[I", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 234
+          locals = [ class e, class e, class e, class "[I", class "[I" ]
+          stack = []
+        frame_type = 255 offset = 261
+          locals = [ class e, class e, class e, class "[I", class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 270
+          locals = [ class e, class e, class e, class "[I", class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 323
+          locals = [ class e, class e, class e, class "[I", class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 332
+          locals = [ class e, class e, class e, class "[I", class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 385
+          locals = [ class e, class e, class e, class "[I", class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 394
+          locals = [ class e, class e, class e, class "[I", class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 606
+          locals = [ class e, class e, class e, class "[I", class "[I", int, int ]
+          stack = []
+        frame_type = 255 offset = 728
+          locals = [ class e, class e, class e, int, class "[I", int, int, int ]
+          stack = []
+        frame_type = 255 offset = 875
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", top, int, top, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1107
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1174
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1272
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1293
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1408
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1506
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1516
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1519
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", top, int, top, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1532
+          locals = [ class e, class e, class e, int, class "[I", int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1632
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", top, int, top, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1864
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1931
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2029
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2050
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2165
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2263
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2273
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2276
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", top, int, top, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2286
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", top, int, top, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2433
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", top, int, top, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2665
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2732
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2830
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2851
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 2966
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3064
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3074
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3077
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", top, int, top, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3088
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", top, int, top, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3188
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3420
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3487
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3585
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3606
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3721
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, top, top, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3819
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, top, top, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3829
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, int, top, int, int, int, int, int, int, int, int, top, top, top, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 3832
+          locals = [ class e, class e, class e, int, class "[I", class e, int, int, class e, class e, int, int, int, class "[B", class "[I", class "[I", class "[I", class "[I", int, int, int, top, top, top, top, top, top, top, top, top, top, top, top, top, int, int, int ]
+          stack = []
+
+  static final void b(e, e, e);
+    descriptor: (Le;Le;Le;)V
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=7, locals=6, args_size=3
+         0: getstatic     #48                 // Field f.o:[I
+         3: astore_3
+         4: aload_0
+         5: ldc2_w        #20                 // long 7864320l
+         8: aload_0
+         9: getfield      #26                 // Field e.a:I
+        12: i2l
+        13: ldc2_w        #24                 // long 15728640l
+        16: lmul
+        17: aload_0
+        18: getfield      #28                 // Field e.c:I
+        21: i2l
+        22: ldiv
+        23: ladd
+        24: bipush        16
+        26: lshr
+        27: l2i
+        28: i2s
+        29: putfield      #29                 // Field e.d:S
+        32: aload_0
+        33: ldc2_w        #22                 // long 8257536l
+        36: aload_0
+        37: getfield      #27                 // Field e.b:I
+        40: i2l
+        41: ldc2_w        #24                 // long 15728640l
+        44: lmul
+        45: aload_0
+        46: getfield      #28                 // Field e.c:I
+        49: i2l
+        50: ldiv
+        51: lsub
+        52: bipush        16
+        54: lshr
+        55: l2i
+        56: i2s
+        57: putfield      #30                 // Field e.e:S
+        60: aload_1
+        61: ldc2_w        #20                 // long 7864320l
+        64: aload_1
+        65: getfield      #26                 // Field e.a:I
+        68: i2l
+        69: ldc2_w        #24                 // long 15728640l
+        72: lmul
+        73: aload_1
+        74: getfield      #28                 // Field e.c:I
+        77: i2l
+        78: ldiv
+        79: ladd
+        80: bipush        16
+        82: lshr
+        83: l2i
+        84: i2s
+        85: putfield      #29                 // Field e.d:S
+        88: aload_1
+        89: ldc2_w        #22                 // long 8257536l
+        92: aload_1
+        93: getfield      #27                 // Field e.b:I
+        96: i2l
+        97: ldc2_w        #24                 // long 15728640l
+       100: lmul
+       101: aload_1
+       102: getfield      #28                 // Field e.c:I
+       105: i2l
+       106: ldiv
+       107: lsub
+       108: bipush        16
+       110: lshr
+       111: l2i
+       112: i2s
+       113: putfield      #30                 // Field e.e:S
+       116: aload_2
+       117: ldc2_w        #20                 // long 7864320l
+       120: aload_2
+       121: getfield      #26                 // Field e.a:I
+       124: i2l
+       125: ldc2_w        #24                 // long 15728640l
+       128: lmul
+       129: aload_2
+       130: getfield      #28                 // Field e.c:I
+       133: i2l
+       134: ldiv
+       135: ladd
+       136: bipush        16
+       138: lshr
+       139: l2i
+       140: i2s
+       141: putfield      #29                 // Field e.d:S
+       144: aload_2
+       145: ldc2_w        #22                 // long 8257536l
+       148: aload_2
+       149: getfield      #27                 // Field e.b:I
+       152: i2l
+       153: ldc2_w        #24                 // long 15728640l
+       156: lmul
+       157: aload_2
+       158: getfield      #28                 // Field e.c:I
+       161: i2l
+       162: ldiv
+       163: lsub
+       164: bipush        16
+       166: lshr
+       167: l2i
+       168: i2s
+       169: putfield      #30                 // Field e.e:S
+       172: aload_0
+       173: getfield      #30                 // Field e.e:S
+       176: aload_1
+       177: getfield      #30                 // Field e.e:S
+       180: if_icmple     191
+       183: aload_0
+       184: astore        4
+       186: aload_1
+       187: astore_0
+       188: aload         4
+       190: astore_1
+       191: aload_0
+       192: getfield      #30                 // Field e.e:S
+       195: aload_2
+       196: getfield      #30                 // Field e.e:S
+       199: if_icmple     210
+       202: aload_0
+       203: astore        4
+       205: aload_2
+       206: astore_0
+       207: aload         4
+       209: astore_2
+       210: aload_1
+       211: getfield      #30                 // Field e.e:S
+       214: aload_2
+       215: getfield      #30                 // Field e.e:S
+       218: if_icmple     229
+       221: aload_1
+       222: astore        4
+       224: aload_2
+       225: astore_1
+       226: aload         4
+       228: astore_2
+       229: aload_1
+       230: getfield      #30                 // Field e.e:S
+       233: aload_0
+       234: getfield      #30                 // Field e.e:S
+       237: isub
+       238: aload_3
+       239: aload_2
+       240: getfield      #30                 // Field e.e:S
+       243: aload_0
+       244: getfield      #30                 // Field e.e:S
+       247: isub
+       248: iaload
+       249: imul
+       250: istore        4
+       252: aload_0
+       253: getfield      #29                 // Field e.d:S
+       256: aload_2
+       257: getfield      #29                 // Field e.d:S
+       260: aload_0
+       261: getfield      #29                 // Field e.d:S
+       264: isub
+       265: iload         4
+       267: imul
+       268: bipush        16
+       270: ishr
+       271: iadd
+       272: aload_1
+       273: getfield      #29                 // Field e.d:S
+       276: isub
+       277: dup
+       278: istore        5
+       280: ifge          354
+       283: aload_0
+       284: aload_1
+       285: aload_2
+       286: aload_0
+       287: getfield      #31                 // Field e.f:S
+       290: aload_2
+       291: getfield      #31                 // Field e.f:S
+       294: aload_0
+       295: getfield      #31                 // Field e.f:S
+       298: isub
+       299: iload         4
+       301: imul
+       302: bipush        16
+       304: ishr
+       305: iadd
+       306: aload_1
+       307: getfield      #31                 // Field e.f:S
+       310: isub
+       311: ineg
+       312: aload_3
+       313: iload         5
+       315: ineg
+       316: iaload
+       317: imul
+       318: aload_0
+       319: getfield      #33                 // Field e.h:S
+       322: aload_2
+       323: getfield      #33                 // Field e.h:S
+       326: aload_0
+       327: getfield      #33                 // Field e.h:S
+       330: isub
+       331: iload         4
+       333: imul
+       334: bipush        16
+       336: ishr
+       337: iadd
+       338: aload_1
+       339: getfield      #33                 // Field e.h:S
+       342: isub
+       343: ineg
+       344: aload_3
+       345: iload         5
+       347: ineg
+       348: iaload
+       349: imul
+       350: invokestatic  #61                 // Method a:(Le;Le;Le;II)V
+       353: return
+       354: aload_0
+       355: aload_1
+       356: aload_2
+       357: aload_0
+       358: getfield      #31                 // Field e.f:S
+       361: aload_2
+       362: getfield      #31                 // Field e.f:S
+       365: aload_0
+       366: getfield      #31                 // Field e.f:S
+       369: isub
+       370: iload         4
+       372: imul
+       373: bipush        16
+       375: ishr
+       376: iadd
+       377: aload_1
+       378: getfield      #31                 // Field e.f:S
+       381: isub
+       382: aload_3
+       383: iload         5
+       385: iaload
+       386: imul
+       387: aload_0
+       388: getfield      #33                 // Field e.h:S
+       391: aload_2
+       392: getfield      #33                 // Field e.h:S
+       395: aload_0
+       396: getfield      #33                 // Field e.h:S
+       399: isub
+       400: iload         4
+       402: imul
+       403: bipush        16
+       405: ishr
+       406: iadd
+       407: aload_1
+       408: getfield      #33                 // Field e.h:S
+       411: isub
+       412: aload_3
+       413: iload         5
+       415: iaload
+       416: imul
+       417: invokestatic  #61                 // Method a:(Le;Le;Le;II)V
+       420: return
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 191
+          locals = [ class e, class e, class e, class "[I" ]
+          stack = []
+        frame_type = 255 offset = 210
+          locals = [ class e, class e, class e, class "[I" ]
+          stack = []
+        frame_type = 255 offset = 229
+          locals = [ class e, class e, class e, class "[I" ]
+          stack = []
+        frame_type = 255 offset = 354
+          locals = [ class e, class e, class e, class "[I", int, int ]
+          stack = []
+
+  static final void c(e, e, e);
+    descriptor: (Le;Le;Le;)V
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=7, locals=6, args_size=3
+         0: getstatic     #54                 // Field a:I
+         3: iconst_1
+         4: iadd
+         5: putstatic     #54                 // Field a:I
+         8: getstatic     #48                 // Field f.o:[I
+        11: astore_3
+        12: aload_0
+        13: ldc2_w        #20                 // long 7864320l
+        16: aload_0
+        17: getfield      #26                 // Field e.a:I
+        20: i2l
+        21: ldc2_w        #24                 // long 15728640l
+        24: lmul
+        25: aload_0
+        26: getfield      #28                 // Field e.c:I
+        29: i2l
+        30: ldiv
+        31: ladd
+        32: bipush        16
+        34: lshr
+        35: l2i
+        36: i2s
+        37: putfield      #29                 // Field e.d:S
+        40: aload_0
+        41: ldc2_w        #22                 // long 8257536l
+        44: aload_0
+        45: getfield      #27                 // Field e.b:I
+        48: i2l
+        49: ldc2_w        #24                 // long 15728640l
+        52: lmul
+        53: aload_0
+        54: getfield      #28                 // Field e.c:I
+        57: i2l
+        58: ldiv
+        59: lsub
+        60: bipush        16
+        62: lshr
+        63: l2i
+        64: i2s
+        65: putfield      #30                 // Field e.e:S
+        68: aload_1
+        69: ldc2_w        #20                 // long 7864320l
+        72: aload_1
+        73: getfield      #26                 // Field e.a:I
+        76: i2l
+        77: ldc2_w        #24                 // long 15728640l
+        80: lmul
+        81: aload_1
+        82: getfield      #28                 // Field e.c:I
+        85: i2l
+        86: ldiv
+        87: ladd
+        88: bipush        16
+        90: lshr
+        91: l2i
+        92: i2s
+        93: putfield      #29                 // Field e.d:S
+        96: aload_1
+        97: ldc2_w        #22                 // long 8257536l
+       100: aload_1
+       101: getfield      #27                 // Field e.b:I
+       104: i2l
+       105: ldc2_w        #24                 // long 15728640l
+       108: lmul
+       109: aload_1
+       110: getfield      #28                 // Field e.c:I
+       113: i2l
+       114: ldiv
+       115: lsub
+       116: bipush        16
+       118: lshr
+       119: l2i
+       120: i2s
+       121: putfield      #30                 // Field e.e:S
+       124: aload_2
+       125: ldc2_w        #20                 // long 7864320l
+       128: aload_2
+       129: getfield      #26                 // Field e.a:I
+       132: i2l
+       133: ldc2_w        #24                 // long 15728640l
+       136: lmul
+       137: aload_2
+       138: getfield      #28                 // Field e.c:I
+       141: i2l
+       142: ldiv
+       143: ladd
+       144: bipush        16
+       146: lshr
+       147: l2i
+       148: i2s
+       149: putfield      #29                 // Field e.d:S
+       152: aload_2
+       153: ldc2_w        #22                 // long 8257536l
+       156: aload_2
+       157: getfield      #27                 // Field e.b:I
+       160: i2l
+       161: ldc2_w        #24                 // long 15728640l
+       164: lmul
+       165: aload_2
+       166: getfield      #28                 // Field e.c:I
+       169: i2l
+       170: ldiv
+       171: lsub
+       172: bipush        16
+       174: lshr
+       175: l2i
+       176: i2s
+       177: putfield      #30                 // Field e.e:S
+       180: aload_0
+       181: getfield      #30                 // Field e.e:S
+       184: aload_1
+       185: getfield      #30                 // Field e.e:S
+       188: if_icmple     199
+       191: aload_0
+       192: astore        4
+       194: aload_1
+       195: astore_0
+       196: aload         4
+       198: astore_1
+       199: aload_0
+       200: getfield      #30                 // Field e.e:S
+       203: aload_2
+       204: getfield      #30                 // Field e.e:S
+       207: if_icmple     218
+       210: aload_0
+       211: astore        4
+       213: aload_2
+       214: astore_0
+       215: aload         4
+       217: astore_2
+       218: aload_1
+       219: getfield      #30                 // Field e.e:S
+       222: aload_2
+       223: getfield      #30                 // Field e.e:S
+       226: if_icmple     237
+       229: aload_1
+       230: astore        4
+       232: aload_2
+       233: astore_1
+       234: aload         4
+       236: astore_2
+       237: aload_1
+       238: getfield      #30                 // Field e.e:S
+       241: aload_0
+       242: getfield      #30                 // Field e.e:S
+       245: isub
+       246: aload_3
+       247: aload_2
+       248: getfield      #30                 // Field e.e:S
+       251: aload_0
+       252: getfield      #30                 // Field e.e:S
+       255: isub
+       256: iaload
+       257: imul
+       258: istore        4
+       260: aload_0
+       261: getfield      #29                 // Field e.d:S
+       264: aload_2
+       265: getfield      #29                 // Field e.d:S
+       268: aload_0
+       269: getfield      #29                 // Field e.d:S
+       272: isub
+       273: iload         4
+       275: imul
+       276: bipush        16
+       278: ishr
+       279: iadd
+       280: aload_1
+       281: getfield      #29                 // Field e.d:S
+       284: isub
+       285: dup
+       286: istore        5
+       288: ifge          362
+       291: aload_0
+       292: aload_1
+       293: aload_2
+       294: aload_0
+       295: getfield      #31                 // Field e.f:S
+       298: aload_2
+       299: getfield      #31                 // Field e.f:S
+       302: aload_0
+       303: getfield      #31                 // Field e.f:S
+       306: isub
+       307: iload         4
+       309: imul
+       310: bipush        16
+       312: ishr
+       313: iadd
+       314: aload_1
+       315: getfield      #31                 // Field e.f:S
+       318: isub
+       319: ineg
+       320: aload_3
+       321: iload         5
+       323: ineg
+       324: iaload
+       325: imul
+       326: aload_0
+       327: getfield      #33                 // Field e.h:S
+       330: aload_2
+       331: getfield      #33                 // Field e.h:S
+       334: aload_0
+       335: getfield      #33                 // Field e.h:S
+       338: isub
+       339: iload         4
+       341: imul
+       342: bipush        16
+       344: ishr
+       345: iadd
+       346: aload_1
+       347: getfield      #33                 // Field e.h:S
+       350: isub
+       351: ineg
+       352: aload_3
+       353: iload         5
+       355: ineg
+       356: iaload
+       357: imul
+       358: invokestatic  #62                 // Method b:(Le;Le;Le;II)V
+       361: return
+       362: aload_0
+       363: aload_1
+       364: aload_2
+       365: aload_0
+       366: getfield      #31                 // Field e.f:S
+       369: aload_2
+       370: getfield      #31                 // Field e.f:S
+       373: aload_0
+       374: getfield      #31                 // Field e.f:S
+       377: isub
+       378: iload         4
+       380: imul
+       381: bipush        16
+       383: ishr
+       384: iadd
+       385: aload_1
+       386: getfield      #31                 // Field e.f:S
+       389: isub
+       390: aload_3
+       391: iload         5
+       393: iaload
+       394: imul
+       395: aload_0
+       396: getfield      #33                 // Field e.h:S
+       399: aload_2
+       400: getfield      #33                 // Field e.h:S
+       403: aload_0
+       404: getfield      #33                 // Field e.h:S
+       407: isub
+       408: iload         4
+       410: imul
+       411: bipush        16
+       413: ishr
+       414: iadd
+       415: aload_1
+       416: getfield      #33                 // Field e.h:S
+       419: isub
+       420: aload_3
+       421: iload         5
+       423: iaload
+       424: imul
+       425: invokestatic  #62                 // Method b:(Le;Le;Le;II)V
+       428: return
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 199
+          locals = [ class e, class e, class e, class "[I" ]
+          stack = []
+        frame_type = 255 offset = 218
+          locals = [ class e, class e, class e, class "[I" ]
+          stack = []
+        frame_type = 255 offset = 237
+          locals = [ class e, class e, class e, class "[I" ]
+          stack = []
+        frame_type = 255 offset = 362
+          locals = [ class e, class e, class e, class "[I", int, int ]
+          stack = []
+
+  static final void a(int[], int[][]);
+    descriptor: ([I[[I)V
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=6, locals=8, args_size=2
+         0: aload_0
+         1: bipush        11
+         3: iaload
+         4: istore_2
+         5: getstatic     #44                 // Field f.ab:[I
+         8: iconst_0
+         9: iaload
+        10: aload_0
+        11: iconst_0
+        12: iaload
+        13: isub
+        14: i2l
+        15: getstatic     #52                 // Field g.a:[I
+        18: getstatic     #43                 // Field f.aa:I
+        21: iaload
+        22: i2l
+        23: lmul
+        24: getstatic     #44                 // Field f.ab:[I
+        27: iconst_1
+        28: iaload
+        29: aload_0
+        30: iconst_1
+        31: iaload
+        32: isub
+        33: i2l
+        34: getstatic     #53                 // Field g.d:[I
+        37: getstatic     #43                 // Field f.aa:I
+        40: iaload
+        41: i2l
+        42: lmul
+        43: lsub
+        44: bipush        16
+        46: lshr
+        47: l2i
+        48: istore_3
+        49: getstatic     #44                 // Field f.ab:[I
+        52: iconst_0
+        53: iaload
+        54: aload_0
+        55: iconst_0
+        56: iaload
+        57: isub
+        58: i2l
+        59: getstatic     #53                 // Field g.d:[I
+        62: getstatic     #43                 // Field f.aa:I
+        65: iaload
+        66: i2l
+        67: lmul
+        68: getstatic     #44                 // Field f.ab:[I
+        71: iconst_1
+        72: iaload
+        73: aload_0
+        74: iconst_1
+        75: iaload
+        76: isub
+        77: i2l
+        78: getstatic     #52                 // Field g.a:[I
+        81: getstatic     #43                 // Field f.aa:I
+        84: iaload
+        85: i2l
+        86: lmul
+        87: ladd
+        88: bipush        16
+        90: lshr
+        91: l2i
+        92: istore        4
+        94: getstatic     #44                 // Field f.ab:[I
+        97: iconst_2
+        98: iaload
+        99: aload_0
+       100: iconst_2
+       101: iaload
+       102: isub
+       103: i2l
+       104: getstatic     #52                 // Field g.a:[I
+       107: getstatic     #42                 // Field f.Z:I
+       110: iaload
+       111: i2l
+       112: lmul
+       113: iload         4
+       115: i2l
+       116: getstatic     #53                 // Field g.d:[I
+       119: getstatic     #42                 // Field f.Z:I
+       122: iaload
+       123: i2l
+       124: lmul
+       125: lsub
+       126: bipush        16
+       128: lshr
+       129: l2i
+       130: dup
+       131: istore        5
+       133: ifgt          137
+       136: return
+       137: getstatic     #44                 // Field f.ab:[I
+       140: iconst_2
+       141: iaload
+       142: aload_0
+       143: iconst_2
+       144: iaload
+       145: isub
+       146: i2l
+       147: getstatic     #53                 // Field g.d:[I
+       150: getstatic     #42                 // Field f.Z:I
+       153: iaload
+       154: i2l
+       155: lmul
+       156: iload         4
+       158: i2l
+       159: getstatic     #52                 // Field g.a:[I
+       162: getstatic     #42                 // Field f.Z:I
+       165: iaload
+       166: i2l
+       167: lmul
+       168: ladd
+       169: bipush        16
+       171: lshr
+       172: l2i
+       173: istore        4
+       175: getstatic     #50                 // Field f.s:[I
+       178: astore        6
+       180: ldc2_w        #14                 // long 120l
+       183: iload_3
+       184: i2l
+       185: ldc2_w        #18                 // long 240l
+       188: lmul
+       189: iload         5
+       191: i2l
+       192: ldiv
+       193: ladd
+       194: l2i
+       195: i2s
+       196: istore        7
+       198: ldc2_w        #16                 // long 126l
+       201: iload         4
+       203: i2l
+       204: ldc2_w        #18                 // long 240l
+       207: lmul
+       208: iload         5
+       210: i2l
+       211: ldiv
+       212: lsub
+       213: l2i
+       214: i2s
+       215: istore        4
+       217: aload_0
+       218: bipush        10
+       220: iaload
+       221: sipush        255
+       224: iand
+       225: istore_3
+       226: aload_0
+       227: bipush        10
+       229: iaload
+       230: sipush        255
+       233: iand
+       234: istore_0
+       235: iload         7
+       237: iload_0
+       238: iconst_1
+       239: ishr
+       240: isub
+       241: istore        5
+       243: iload         4
+       245: iload_3
+       246: iconst_1
+       247: ishr
+       248: isub
+       249: istore        4
+       251: iload         5
+       253: iload_0
+       254: iadd
+       255: istore_0
+       256: iload         4
+       258: iload_3
+       259: iadd
+       260: istore_3
+       261: iload         5
+       263: aload_1
+       264: iconst_4
+       265: aaload
+       266: iconst_2
+       267: iaload
+       268: bipush        120
+       270: iadd
+       271: if_icmpgt     311
+       274: iload         4
+       276: aload_1
+       277: iconst_2
+       278: aaload
+       279: iconst_2
+       280: iaload
+       281: bipush        126
+       283: iadd
+       284: if_icmpgt     311
+       287: iload_0
+       288: bipush        120
+       290: aload_1
+       291: iconst_3
+       292: aaload
+       293: iconst_2
+       294: iaload
+       295: isub
+       296: if_icmplt     311
+       299: iload_3
+       300: bipush        126
+       302: aload_1
+       303: iconst_1
+       304: aaload
+       305: iconst_2
+       306: iaload
+       307: isub
+       308: if_icmpge     312
+       311: return
+       312: iload         5
+       314: bipush        120
+       316: aload_1
+       317: iconst_3
+       318: aaload
+       319: iconst_2
+       320: iaload
+       321: isub
+       322: if_icmpgt     335
+       325: bipush        120
+       327: aload_1
+       328: iconst_3
+       329: aaload
+       330: iconst_2
+       331: iaload
+       332: isub
+       333: istore        5
+       335: iload         4
+       337: bipush        126
+       339: aload_1
+       340: iconst_1
+       341: aaload
+       342: iconst_2
+       343: iaload
+       344: isub
+       345: if_icmpgt     358
+       348: bipush        126
+       350: aload_1
+       351: iconst_1
+       352: aaload
+       353: iconst_2
+       354: iaload
+       355: isub
+       356: istore        4
+       358: iload_0
+       359: aload_1
+       360: iconst_4
+       361: aaload
+       362: iconst_2
+       363: iaload
+       364: bipush        120
+       366: iadd
+       367: if_icmplt     381
+       370: aload_1
+       371: iconst_4
+       372: aaload
+       373: iconst_2
+       374: iaload
+       375: bipush        120
+       377: iadd
+       378: iconst_2
+       379: isub
+       380: istore_0
+       381: iload_3
+       382: aload_1
+       383: iconst_2
+       384: aaload
+       385: iconst_2
+       386: iaload
+       387: bipush        126
+       389: iadd
+       390: if_icmplt     404
+       393: aload_1
+       394: iconst_2
+       395: aaload
+       396: iconst_2
+       397: iaload
+       398: bipush        126
+       400: iadd
+       401: iconst_3
+       402: isub
+       403: istore_3
+       404: iload_3
+       405: iload         4
+       407: isub
+       408: istore        7
+       410: iload_0
+       411: iload         5
+       413: isub
+       414: istore_3
+       415: iload         4
+       417: sipush        240
+       420: imul
+       421: iload         5
+       423: iadd
+       424: istore_1
+       425: goto          460
+       428: iinc_w        1, 240
+       434: iload_3
+       435: istore        4
+       437: iload_1
+       438: istore_0
+       439: goto          450
+       442: aload         6
+       444: iload_0
+       445: iinc          0, 1
+       448: iload_2
+       449: iastore
+       450: iload         4
+       452: dup
+       453: iconst_1
+       454: isub
+       455: istore        4
+       457: ifgt          442
+       460: iload         7
+       462: dup
+       463: iconst_1
+       464: isub
+       465: istore        7
+       467: ifgt          428
+       470: return
+      StackMap: number_of_entries = 11
+        frame_type = 255 offset = 137
+          locals = [ class "[I", class "[[I", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 311
+          locals = [ int, class "[[I", int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 312
+          locals = [ int, class "[[I", int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 335
+          locals = [ int, class "[[I", int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 358
+          locals = [ int, class "[[I", int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 381
+          locals = [ int, class "[[I", int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 404
+          locals = [ int, class "[[I", int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 428
+          locals = [ int, int, int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 442
+          locals = [ int, int, int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 450
+          locals = [ int, int, int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 460
+          locals = [ int, int, int, int, int, int, class "[I", int ]
+          stack = []
+
+  static final void a(int, int, int, int, int[][]);
+    descriptor: (IIII[[I)V
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=7, locals=16, args_size=5
+         0: getstatic     #50                 // Field f.s:[I
+         3: astore        5
+         5: getstatic     #46                 // Field f.ag:[[B
+         8: iload_0
+         9: aaload
+        10: astore        6
+        12: getstatic     #41                 // Field f.S:[I
+        15: astore        7
+        17: getstatic     #51                 // Field f.t:[I
+        20: astore        8
+        22: new           #8                  // class e
+        25: dup
+        26: invokespecial #56                 // Method e."<init>":()V
+        29: astore        9
+        31: new           #8                  // class e
+        34: dup
+        35: invokespecial #56                 // Method e."<init>":()V
+        38: astore        10
+        40: aload         9
+        42: iload_1
+        43: putfield      #35                 // Field e.j:I
+        46: aload         9
+        48: iload_2
+        49: putfield      #36                 // Field e.k:I
+        52: aload         9
+        54: iload_3
+        55: putfield      #37                 // Field e.l:I
+        58: aload         9
+        60: invokestatic  #57                 // Method g.b:(Le;)V
+        63: aload         9
+        65: getfield      #28                 // Field e.c:I
+        68: ifgt          72
+        71: return
+        72: getstatic     #49                 // Field f.q:[[S
+        75: iload_0
+        76: aaload
+        77: iconst_2
+        78: saload
+        79: istore_1
+        80: getstatic     #49                 // Field f.q:[[S
+        83: iload_0
+        84: aaload
+        85: iconst_3
+        86: saload
+        87: istore_2
+        88: aload         10
+        90: aload         9
+        92: getfield      #26                 // Field e.a:I
+        95: getstatic     #49                 // Field f.q:[[S
+        98: iload_0
+        99: aaload
+       100: iconst_4
+       101: saload
+       102: bipush        16
+       104: ishl
+       105: iadd
+       106: putfield      #26                 // Field e.a:I
+       109: aload         10
+       111: aload         9
+       113: getfield      #27                 // Field e.b:I
+       116: getstatic     #49                 // Field f.q:[[S
+       119: iload_0
+       120: aaload
+       121: iconst_5
+       122: saload
+       123: bipush        16
+       125: ishl
+       126: iadd
+       127: putfield      #27                 // Field e.b:I
+       130: aload         10
+       132: aload         9
+       134: getfield      #28                 // Field e.c:I
+       137: putfield      #28                 // Field e.c:I
+       140: aload         9
+       142: ldc2_w        #14                 // long 120l
+       145: aload         9
+       147: getfield      #26                 // Field e.a:I
+       150: i2l
+       151: ldc2_w        #18                 // long 240l
+       154: lmul
+       155: aload         9
+       157: getfield      #28                 // Field e.c:I
+       160: i2l
+       161: ldiv
+       162: ladd
+       163: l2i
+       164: i2s
+       165: putfield      #29                 // Field e.d:S
+       168: aload         9
+       170: ldc2_w        #16                 // long 126l
+       173: aload         9
+       175: getfield      #27                 // Field e.b:I
+       178: i2l
+       179: ldc2_w        #18                 // long 240l
+       182: lmul
+       183: aload         9
+       185: getfield      #28                 // Field e.c:I
+       188: i2l
+       189: ldiv
+       190: lsub
+       191: l2i
+       192: i2s
+       193: putfield      #30                 // Field e.e:S
+       196: aload         10
+       198: ldc2_w        #14                 // long 120l
+       201: aload         10
+       203: getfield      #26                 // Field e.a:I
+       206: i2l
+       207: ldc2_w        #18                 // long 240l
+       210: lmul
+       211: aload         9
+       213: getfield      #28                 // Field e.c:I
+       216: i2l
+       217: ldiv
+       218: ladd
+       219: l2i
+       220: i2s
+       221: putfield      #29                 // Field e.d:S
+       224: aload         10
+       226: ldc2_w        #16                 // long 126l
+       229: aload         10
+       231: getfield      #27                 // Field e.b:I
+       234: i2l
+       235: ldc2_w        #18                 // long 240l
+       238: lmul
+       239: aload         9
+       241: getfield      #28                 // Field e.c:I
+       244: i2l
+       245: ldiv
+       246: lsub
+       247: l2i
+       248: i2s
+       249: putfield      #30                 // Field e.e:S
+       252: iconst_0
+       253: istore_3
+       254: iconst_0
+       255: istore_0
+       256: aload         9
+       258: getfield      #30                 // Field e.e:S
+       261: aload         10
+       263: getfield      #30                 // Field e.e:S
+       266: isub
+       267: iconst_1
+       268: ishl
+       269: invokestatic  #58                 // Method java/lang/Math.abs:(I)I
+       272: istore        11
+       274: aload         9
+       276: getfield      #29                 // Field e.d:S
+       279: aload         10
+       281: getfield      #29                 // Field e.d:S
+       284: isub
+       285: iconst_1
+       286: ishl
+       287: invokestatic  #58                 // Method java/lang/Math.abs:(I)I
+       290: istore        12
+       292: ldc           #1                  // int 33600
+       294: iload         12
+       296: if_icmple     306
+       299: ldc           #1                  // int 33600
+       301: iload         11
+       303: if_icmpgt     307
+       306: return
+       307: iload_1
+       308: aload         8
+       310: iload         12
+       312: iaload
+       313: imul
+       314: istore        13
+       316: iload_2
+       317: aload         8
+       319: iload         11
+       321: iaload
+       322: imul
+       323: istore_2
+       324: aload         10
+       326: getfield      #29                 // Field e.d:S
+       329: iload         12
+       331: isub
+       332: istore        8
+       334: aload         9
+       336: getfield      #30                 // Field e.e:S
+       339: iload         11
+       341: iconst_1
+       342: ishr
+       343: isub
+       344: istore        9
+       346: iload         8
+       348: iload         12
+       350: iadd
+       351: istore        10
+       353: iload         9
+       355: iload         11
+       357: iadd
+       358: istore        11
+       360: iload         8
+       362: aload         4
+       364: iconst_4
+       365: aaload
+       366: iconst_2
+       367: iaload
+       368: bipush        120
+       370: iadd
+       371: if_icmpgt     416
+       374: iload         9
+       376: aload         4
+       378: iconst_2
+       379: aaload
+       380: iconst_2
+       381: iaload
+       382: bipush        126
+       384: iadd
+       385: if_icmpgt     416
+       388: iload         10
+       390: bipush        120
+       392: aload         4
+       394: iconst_3
+       395: aaload
+       396: iconst_2
+       397: iaload
+       398: isub
+       399: if_icmplt     416
+       402: iload         11
+       404: bipush        126
+       406: aload         4
+       408: iconst_1
+       409: aaload
+       410: iconst_2
+       411: iaload
+       412: isub
+       413: if_icmpge     417
+       416: return
+       417: iload         8
+       419: bipush        120
+       421: aload         4
+       423: iconst_3
+       424: aaload
+       425: iconst_2
+       426: iaload
+       427: isub
+       428: if_icmpgt     458
+       431: iload         13
+       433: bipush        120
+       435: aload         4
+       437: iconst_3
+       438: aaload
+       439: iconst_2
+       440: iaload
+       441: isub
+       442: iload         8
+       444: isub
+       445: imul
+       446: istore_3
+       447: bipush        120
+       449: aload         4
+       451: iconst_3
+       452: aaload
+       453: iconst_2
+       454: iaload
+       455: isub
+       456: istore        8
+       458: iload         9
+       460: bipush        126
+       462: aload         4
+       464: iconst_1
+       465: aaload
+       466: iconst_2
+       467: iaload
+       468: isub
+       469: if_icmpgt     498
+       472: iload_2
+       473: bipush        126
+       475: aload         4
+       477: iconst_1
+       478: aaload
+       479: iconst_2
+       480: iaload
+       481: isub
+       482: iload         9
+       484: isub
+       485: imul
+       486: istore_0
+       487: bipush        126
+       489: aload         4
+       491: iconst_1
+       492: aaload
+       493: iconst_2
+       494: iaload
+       495: isub
+       496: istore        9
+       498: iload         10
+       500: aload         4
+       502: iconst_4
+       503: aaload
+       504: iconst_2
+       505: iaload
+       506: bipush        120
+       508: iadd
+       509: if_icmplt     525
+       512: aload         4
+       514: iconst_4
+       515: aaload
+       516: iconst_2
+       517: iaload
+       518: bipush        120
+       520: iadd
+       521: iconst_2
+       522: isub
+       523: istore        10
+       525: iload         11
+       527: aload         4
+       529: iconst_2
+       530: aaload
+       531: iconst_2
+       532: iaload
+       533: bipush        126
+       535: iadd
+       536: if_icmplt     552
+       539: aload         4
+       541: iconst_2
+       542: aaload
+       543: iconst_2
+       544: iaload
+       545: bipush        126
+       547: iadd
+       548: iconst_3
+       549: isub
+       550: istore        11
+       552: iload_0
+       553: istore        12
+       555: iload         9
+       557: sipush        240
+       560: imul
+       561: iload         8
+       563: iadd
+       564: istore        14
+       566: iload         11
+       568: iload         9
+       570: isub
+       571: istore        9
+       573: iload         10
+       575: iload         8
+       577: isub
+       578: istore        10
+       580: goto          717
+       583: iinc_w        14, 240
+       589: iload         10
+       591: istore        8
+       593: iload         14
+       595: istore        11
+       597: iload_3
+       598: iload         12
+       600: bipush        18
+       602: ishr
+       603: iload_1
+       604: imul
+       605: bipush        18
+       607: ishl
+       608: iadd
+       609: istore        4
+       611: goto          701
+       614: aload         7
+       616: aload         6
+       618: iload         4
+       620: bipush        18
+       622: ishr
+       623: baload
+       624: iaload
+       625: istore        15
+       627: iinc          11, 1
+       630: iload         15
+       632: ifeq          694
+       635: aload         5
+       637: iload         11
+       639: iaload
+       640: istore_0
+       641: aload         5
+       643: iload         11
+       645: iload_0
+       646: ldc           #4                  // int 16711680
+       648: iand
+       649: iload         15
+       651: ldc           #4                  // int 16711680
+       653: iand
+       654: iadd
+       655: bipush        17
+       657: ishr
+       658: bipush        16
+       660: ishl
+       661: iload_0
+       662: ldc           #2                  // int 65280
+       664: iand
+       665: iload         15
+       667: ldc           #2                  // int 65280
+       669: iand
+       670: iadd
+       671: bipush        9
+       673: ishr
+       674: bipush        8
+       676: ishl
+       677: iadd
+       678: iload_0
+       679: sipush        255
+       682: iand
+       683: iload         15
+       685: sipush        255
+       688: iand
+       689: iadd
+       690: iconst_1
+       691: ishr
+       692: iadd
+       693: iastore
+       694: iload         4
+       696: iload         13
+       698: iadd
+       699: istore        4
+       701: iload         8
+       703: dup
+       704: iconst_1
+       705: isub
+       706: istore        8
+       708: ifgt          614
+       711: iload         12
+       713: iload_2
+       714: iadd
+       715: istore        12
+       717: iload         9
+       719: dup
+       720: iconst_1
+       721: isub
+       722: istore        9
+       724: ifgt          583
+       727: return
+      StackMap: number_of_entries = 14
+        frame_type = 255 offset = 72
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", class "[I", class e, class e ]
+          stack = []
+        frame_type = 255 offset = 306
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", class "[I", class e, class e, int, int ]
+          stack = []
+        frame_type = 255 offset = 307
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", class "[I", class e, class e, int, int ]
+          stack = []
+        frame_type = 255 offset = 416
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 417
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 458
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 498
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 525
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 552
+          locals = [ int, int, int, int, class "[[I", class "[I", class "[B", class "[I", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 583
+          locals = [ int, int, int, int, top, class "[I", class "[B", class "[I", int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 614
+          locals = [ int, int, int, int, int, class "[I", class "[B", class "[I", int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 694
+          locals = [ int, int, int, int, int, class "[I", class "[B", class "[I", int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 701
+          locals = [ int, int, int, int, int, class "[I", class "[B", class "[I", int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 717
+          locals = [ int, int, int, int, top, class "[I", class "[B", class "[I", int, int, int, int, int, int, int ]
+          stack = []
+}

@@ -1,0 +1,309 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/GlomoReg/GlomoInfoObject.class
+  Last modified Dec 4, 2026; size 1770 bytes
+  SHA-256 checksum 4d020c3020924a63ea1f07e5aa2cdb341d7834ed44c478e6d9fc1ef2bb6f4e35
+public class GlomoReg.GlomoInfoObject implements GlomoReg.GlomoConstants
+  minor version: 0
+  major version: 47
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #19                         // GlomoReg/GlomoInfoObject
+  super_class: #20                        // java/lang/Object
+  interfaces: 1, fields: 2, methods: 10, attributes: 0
+Constant pool:
+   #1 = Methodref          #20.#43        // java/lang/Object."<init>":()V
+   #2 = Class              #44            // java/util/Hashtable
+   #3 = Methodref          #2.#45         // java/util/Hashtable."<init>":(I)V
+   #4 = Fieldref           #19.#46        // GlomoReg/GlomoInfoObject.infoHash:Ljava/util/Hashtable;
+   #5 = Methodref          #2.#47         // java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #6 = Class              #48            // java/lang/String
+   #7 = Methodref          #2.#49         // java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #8 = Methodref          #19.#50        // GlomoReg/GlomoInfoObject.info:(Ljava/lang/String;)Ljava/lang/String;
+   #9 = String             #51            // 0
+  #10 = Methodref          #6.#52         // java/lang/String.compareTo:(Ljava/lang/String;)I
+  #11 = String             #53            //
+  #12 = String             #54            // 1
+  #13 = Methodref          #55.#56        // java/lang/Integer.parseInt:(Ljava/lang/String;)I
+  #14 = Class              #57            // java/lang/Exception
+  #15 = Methodref          #6.#58         // java/lang/String.valueOf:(I)Ljava/lang/String;
+  #16 = Fieldref           #19.#59        // GlomoReg/GlomoInfoObject.mid:Ljavax/microedition/midlet/MIDlet;
+  #17 = Methodref          #60.#61        // GlomoReg/GlomoUtil.JAD:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+  #18 = Methodref          #19.#62        // GlomoReg/GlomoInfoObject.info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #19 = Class              #64            // GlomoReg/GlomoInfoObject
+  #20 = Class              #65            // java/lang/Object
+  #21 = Class              #66            // GlomoReg/GlomoConstants
+  #22 = Utf8               infoHash
+  #23 = Utf8               Ljava/util/Hashtable;
+  #24 = Utf8               mid
+  #25 = Utf8               Ljavax/microedition/midlet/MIDlet;
+  #26 = Utf8               <init>
+  #27 = Utf8               ()V
+  #28 = Utf8               Code
+  #29 = Utf8               info
+  #30 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #31 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #32 = Utf8               flag
+  #33 = Utf8               (Ljava/lang/String;)Z
+  #34 = Utf8               (Ljava/lang/String;Z)Z
+  #35 = Utf8               infoInt
+  #36 = Utf8               (Ljava/lang/String;)I
+  #37 = Utf8               (Ljava/lang/String;I)I
+  #38 = Utf8               init
+  #39 = Utf8               (Ljavax/microedition/midlet/MIDlet;)V
+  #40 = Utf8               JAD
+  #41 = Utf8               readFieldsFromArray
+  #42 = Utf8               ([Ljava/lang/String;[Ljava/lang/String;)V
+  #43 = NameAndType        #26:#27        // "<init>":()V
+  #44 = Utf8               java/util/Hashtable
+  #45 = NameAndType        #26:#67        // "<init>":(I)V
+  #46 = NameAndType        #22:#23        // infoHash:Ljava/util/Hashtable;
+  #47 = NameAndType        #68:#69        // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #48 = Utf8               java/lang/String
+  #49 = NameAndType        #70:#71        // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #50 = NameAndType        #29:#30        // info:(Ljava/lang/String;)Ljava/lang/String;
+  #51 = Utf8               0
+  #52 = NameAndType        #72:#36        // compareTo:(Ljava/lang/String;)I
+  #53 = Utf8
+  #54 = Utf8               1
+  #55 = Class              #73            // java/lang/Integer
+  #56 = NameAndType        #74:#36        // parseInt:(Ljava/lang/String;)I
+  #57 = Utf8               java/lang/Exception
+  #58 = NameAndType        #75:#76        // valueOf:(I)Ljava/lang/String;
+  #59 = NameAndType        #24:#25        // mid:Ljavax/microedition/midlet/MIDlet;
+  #60 = Class              #77            // GlomoReg/GlomoUtil
+  #61 = NameAndType        #40:#78        // JAD:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+  #62 = NameAndType        #29:#31        // info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #63 = Class              #80            // "[Ljava/lang/String;"
+  #64 = Utf8               GlomoReg/GlomoInfoObject
+  #65 = Utf8               java/lang/Object
+  #66 = Utf8               GlomoReg/GlomoConstants
+  #67 = Utf8               (I)V
+  #68 = Utf8               get
+  #69 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #70 = Utf8               put
+  #71 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #72 = Utf8               compareTo
+  #73 = Utf8               java/lang/Integer
+  #74 = Utf8               parseInt
+  #75 = Utf8               valueOf
+  #76 = Utf8               (I)Ljava/lang/String;
+  #77 = Utf8               GlomoReg/GlomoUtil
+  #78 = Utf8               (Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+  #79 = Utf8               StackMap
+  #80 = Utf8               [Ljava/lang/String;
+{
+  public final java.util.Hashtable infoHash;
+    descriptor: Ljava/util/Hashtable;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+
+  protected javax.microedition.midlet.MIDlet mid;
+    descriptor: Ljavax/microedition/midlet/MIDlet;
+    flags: (0x0004) ACC_PROTECTED
+
+  public GlomoReg.GlomoInfoObject();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #2                  // class java/util/Hashtable
+         8: dup
+         9: bipush        12
+        11: invokespecial #3                  // Method java/util/Hashtable."<init>":(I)V
+        14: putfield      #4                  // Field infoHash:Ljava/util/Hashtable;
+        17: return
+
+  public final java.lang.String info(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #4                  // Field infoHash:Ljava/util/Hashtable;
+         4: aload_1
+         5: invokevirtual #5                  // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         8: checkcast     #6                  // class java/lang/String
+        11: areturn
+
+  public final java.lang.String info(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #4                  // Field infoHash:Ljava/util/Hashtable;
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #7                  // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+         9: pop
+        10: aload_2
+        11: areturn
+
+  public final boolean flag(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #8                  // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         5: astore_2
+         6: aload_2
+         7: ldc           #9                  // String 0
+         9: invokevirtual #10                 // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        12: ifeq          28
+        15: aload_2
+        16: ldc           #11                 // String
+        18: invokevirtual #10                 // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        21: ifeq          28
+        24: iconst_1
+        25: goto          29
+        28: iconst_0
+        29: ireturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 28
+          locals = [ class GlomoReg/GlomoInfoObject, class java/lang/String, class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoInfoObject, class java/lang/String, class java/lang/String ]
+          stack = [ int ]
+
+  public final boolean flag(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #4                  // Field infoHash:Ljava/util/Hashtable;
+         4: aload_1
+         5: iload_2
+         6: ifeq          14
+         9: ldc           #12                 // String 1
+        11: goto          16
+        14: ldc           #9                  // String 0
+        16: invokevirtual #7                  // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        19: pop
+        20: iload_2
+        21: ireturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoInfoObject, class java/lang/String, int ]
+          stack = [ class java/util/Hashtable, class java/lang/String ]
+        frame_type = 255 offset = 16
+          locals = [ class GlomoReg/GlomoInfoObject, class java/lang/String, int ]
+          stack = [ class java/util/Hashtable, class java/lang/String, class java/lang/String ]
+
+  public final int infoInt(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=4, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #8                  // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         5: astore_2
+         6: aload_2
+         7: ldc           #11                 // String
+         9: if_acmpne     16
+        12: iconst_0
+        13: goto          20
+        16: aload_2
+        17: invokestatic  #13                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        20: ireturn
+        21: astore_3
+        22: iconst_0
+        23: ireturn
+      Exception table:
+         from    to  target type
+             6    20    21   Class java/lang/Exception
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 16
+          locals = [ class GlomoReg/GlomoInfoObject, class java/lang/String, class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 20
+          locals = [ class GlomoReg/GlomoInfoObject, class java/lang/String, class java/lang/String ]
+          stack = [ int ]
+        frame_type = 255 offset = 21
+          locals = [ class GlomoReg/GlomoInfoObject, class java/lang/String, class java/lang/String ]
+          stack = [ class java/lang/Exception ]
+
+  public final int infoInt(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #4                  // Field infoHash:Ljava/util/Hashtable;
+         4: aload_1
+         5: iload_2
+         6: invokestatic  #15                 // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+         9: invokevirtual #7                  // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        12: pop
+        13: iload_2
+        14: ireturn
+
+  public final void init(javax.microedition.midlet.MIDlet);
+    descriptor: (Ljavax/microedition/midlet/MIDlet;)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #16                 // Field mid:Ljavax/microedition/midlet/MIDlet;
+         5: return
+
+  public final java.lang.String JAD(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #16                 // Field mid:Ljavax/microedition/midlet/MIDlet;
+         4: aload_1
+         5: invokestatic  #17                 // Method GlomoReg/GlomoUtil.JAD:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+         8: areturn
+
+  public final void readFieldsFromArray(java.lang.String[], java.lang.String[]);
+    descriptor: ([Ljava/lang/String;[Ljava/lang/String;)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=4, locals=4, args_size=3
+         0: iconst_0
+         1: istore_3
+         2: iload_3
+         3: aload_2
+         4: arraylength
+         5: if_icmpge     42
+         8: iload_3
+         9: aload_1
+        10: arraylength
+        11: if_icmpge     42
+        14: aload_1
+        15: iload_3
+        16: aaload
+        17: ldc           #11                 // String
+        19: invokevirtual #10                 // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        22: ifeq          36
+        25: aload_0
+        26: aload_1
+        27: iload_3
+        28: aaload
+        29: aload_2
+        30: iload_3
+        31: aaload
+        32: invokevirtual #18                 // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        35: pop
+        36: iinc          3, 1
+        39: goto          2
+        42: return
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 2
+          locals = [ class GlomoReg/GlomoInfoObject, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 255 offset = 36
+          locals = [ class GlomoReg/GlomoInfoObject, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 255 offset = 42
+          locals = [ class GlomoReg/GlomoInfoObject, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int ]
+          stack = []
+}

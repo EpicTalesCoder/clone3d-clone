@@ -1,0 +1,87 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/w.class
+  Last modified Dec 4, 2026; size 257 bytes
+  SHA-256 checksum a5f952e4f94300942a36f0cb2e140f6cc890da521fdc217e08e8173082887e86
+public final class w
+  minor version: 0
+  major version: 48
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // w
+  super_class: #1                         // java/lang/Object
+  interfaces: 0, fields: 11, methods: 1, attributes: 0
+Constant pool:
+   #1 = Class              #20            // java/lang/Object
+   #2 = Class              #22            // w
+   #3 = Methodref          #1.#4          // java/lang/Object."<init>":()V
+   #4 = NameAndType        #6:#5          // "<init>":()V
+   #5 = Utf8               ()V
+   #6 = Utf8               <init>
+   #7 = Utf8               Code
+   #8 = Utf8               I
+   #9 = Utf8               [S
+  #10 = Utf8               a
+  #11 = Utf8               b
+  #12 = Utf8               c
+  #13 = Utf8               d
+  #14 = Utf8               e
+  #15 = Utf8               f
+  #16 = Utf8               g
+  #17 = Utf8               h
+  #18 = Utf8               i
+  #19 = Utf8               j
+  #20 = Utf8               java/lang/Object
+  #21 = Utf8               k
+  #22 = Utf8               w
+{
+  short[] a;
+    descriptor: [S
+    flags: (0x0000)
+
+  short[] b;
+    descriptor: [S
+    flags: (0x0000)
+
+  int c;
+    descriptor: I
+    flags: (0x0000)
+
+  int d;
+    descriptor: I
+    flags: (0x0000)
+
+  int e;
+    descriptor: I
+    flags: (0x0000)
+
+  int f;
+    descriptor: I
+    flags: (0x0000)
+
+  int g;
+    descriptor: I
+    flags: (0x0000)
+
+  int h;
+    descriptor: I
+    flags: (0x0000)
+
+  int i;
+    descriptor: I
+    flags: (0x0000)
+
+  int j;
+    descriptor: I
+    flags: (0x0000)
+
+  int k;
+    descriptor: I
+    flags: (0x0000)
+
+  public w();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+         4: return
+}

@@ -1,0 +1,760 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/GlomoReg/GlomoConstants.class
+  Last modified Dec 4, 2026; size 5736 bytes
+  SHA-256 checksum 21a98be3164bc1871143f0cba383d475b4bd768120f6ee19a790211e40504bb2
+public interface GlomoReg.GlomoConstants
+  minor version: 0
+  major version: 47
+  flags: (0x0601) ACC_PUBLIC, ACC_INTERFACE, ACC_ABSTRACT
+  this_class: #1                          // GlomoReg/GlomoConstants
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 97, methods: 0, attributes: 0
+Constant pool:
+    #1 = Class              #189          // GlomoReg/GlomoConstants
+    #2 = Class              #190          // java/lang/Object
+    #3 = Utf8               RMS_store_name_generalInfo
+    #4 = Utf8               Ljava/lang/String;
+    #5 = Utf8               ConstantValue
+    #6 = String             #191          // generalInfo
+    #7 = Utf8               RMS_store_name_bonuses
+    #8 = String             #192          // bonuses
+    #9 = Utf8               RMS_store_recordID_CurrentCountry
+   #10 = Utf8               I
+   #11 = Integer            1
+   #12 = Utf8               RMS_store_recordID_LastModified
+   #13 = Integer            2
+   #14 = Utf8               RMS_store_recordID_RunsCount
+   #15 = Integer            3
+   #16 = Utf8               RMS_store_recordID_Platform
+   #17 = Integer            4
+   #18 = Utf8               RMS_store_recordID_EnteredKey
+   #19 = Integer            6
+   #20 = Utf8               RMS_store_recordID_ActivationKey
+   #21 = Integer            7
+   #22 = Utf8               RMS_store_recordID_SendFriendCounter
+   #23 = Integer            8
+   #24 = Utf8               RMS_store_recordID_ExpirationDate
+   #25 = Integer            9
+   #26 = Utf8               RMS_store_recordID_RegistrationType
+   #27 = Integer            10
+   #28 = Utf8               RMS_store_recordID_SubscribtionKey
+   #29 = Integer            12
+   #30 = Utf8               RMS_store_recordID_SubscribtionMode
+   #31 = Integer            13
+   #32 = Utf8               RMS_store_recordID_DemoModeElapsed
+   #33 = Integer            14
+   #34 = Utf8               glomo_cfgDistrFileName
+   #35 = String             #193          // /parnum.dat
+   #36 = Utf8               glomo_cfgPhonesFileName
+   #37 = String             #194          // /numbers.dat
+   #38 = Utf8               glomo_cfgFileName
+   #39 = String             #195          // /glomo.cfg
+   #40 = Utf8               glomo_cfgScheme_oneFile
+   #41 = Utf8               glomo_cfgScheme_twoFiles
+   #42 = Utf8               glomo_cfgSeparator
+   #43 = String             #196          // ;
+   #44 = Utf8               glomo_DistID
+   #45 = String             #197          // DistID
+   #46 = Utf8               glomo_DistChannelID
+   #47 = String             #198          // SubDistID
+   #48 = Utf8               glomo_DistName
+   #49 = String             #199          // DistName
+   #50 = Utf8               glomo_DistWWW
+   #51 = String             #200          // DistWWW
+   #52 = Utf8               glomo_DistWWWTitle
+   #53 = String             #201          // DistWWWTitle
+   #54 = Utf8               glomo_DistMoreGamesLink
+   #55 = String             #202          // DistMoreGamesLink
+   #56 = Utf8               glomo_DistMoreGamesTitle
+   #57 = String             #203          // DistMoreGamesTitle
+   #58 = Utf8               glomo_DistPartnerFlags
+   #59 = String             #204          // DistLetter
+   #60 = Utf8               glomo_DistGameFlags
+   #61 = String             #205          // DistFlags
+   #62 = Utf8               glomo_DistKeySizeRegister
+   #63 = String             #206          // RegisterSizeKey
+   #64 = Utf8               glomo_DistKeySizeBonus
+   #65 = String             #207          // BonusSizeKey
+   #66 = Utf8               glomo_DistKeySizeSubscribtionType1
+   #67 = String             #208          // RegisterSizeKeyType1
+   #68 = Utf8               glomo_DistKeySizeSubscribtionType2
+   #69 = String             #209          // RegisterSizeKeyType2
+   #70 = Utf8               glomo_DistKeySizeSubscribtionType3
+   #71 = String             #210          // RegisterSizeKeyType3
+   #72 = Utf8               glomo_DistKeySizeSubscribtionType4
+   #73 = String             #211          // RegisterSizeKeyType4
+   #74 = Utf8               glomo_DistTailSeparator
+   #75 = String             #212          // TailSeparator
+   #76 = Utf8               glomo_DistSmsKeyVersion
+   #77 = String             #213          // SmsKeyVersion
+   #78 = Utf8               glomo_FlagNOREG
+   #79 = String             #214          // FlagNOREG
+   #80 = Utf8               glomo_FlagNOBONUS
+   #81 = String             #215          // FlagNOBONUS
+   #82 = Utf8               glomo_CtryId
+   #83 = String             #216          // id
+   #84 = Utf8               glomo_CtryName
+   #85 = String             #217          // name
+   #86 = Utf8               glomo_CtryCode
+   #87 = String             #218          // code
+   #88 = Utf8               glomo_CtryPrefix
+   #89 = String             #219          // prefix
+   #90 = Utf8               glomo_CtryPrefixSpec
+   #91 = String             #220          // prefix_spec
+   #92 = Utf8               glomo_CtryPrefixBonus1
+   #93 = String             #221          // prefix_bonus1
+   #94 = Utf8               glomo_CtryPrefixBonus2
+   #95 = String             #222          // prefix_bonus2
+   #96 = Utf8               glomo_CtryPrefixBonus3
+   #97 = String             #223          // prefix_bonus3
+   #98 = Utf8               glomo_CtryPrefixBonus4
+   #99 = String             #224          // prefix_bonus4
+  #100 = Utf8               glomo_CtryPrefixSubscribeType1
+  #101 = String             #225          // prefix_subscribe_type1
+  #102 = Utf8               glomo_CtryPrefixSubscribeType2
+  #103 = String             #226          // prefix_subscribe_type2
+  #104 = Utf8               glomo_CtryPrefixSubscribeType3
+  #105 = String             #227          // prefix_subscribe_type3
+  #106 = Utf8               glomo_CtryPrefixSubscribeType4
+  #107 = String             #228          // prefix_subscribe_type4
+  #108 = Utf8               glomo_CtryNumReg
+  #109 = String             #229          // numReg
+  #110 = Utf8               glomo_CtryNumBonus1
+  #111 = String             #230          // numBonus1
+  #112 = Utf8               glomo_CtryNumBonus2
+  #113 = String             #231          // numBonus2
+  #114 = Utf8               glomo_CtryNumBonus3
+  #115 = String             #232          // numBonus3
+  #116 = Utf8               glomo_CtryNumBonus4
+  #117 = String             #233          // numBonus4
+  #118 = Utf8               glomo_CtryNumSubscribeType1
+  #119 = String             #234          // numSubscribeType1
+  #120 = Utf8               glomo_CtryNumSubscribeType2
+  #121 = String             #235          // numSubscribeType2
+  #122 = Utf8               glomo_CtryNumSubscribeType3
+  #123 = String             #236          // numSubscribeType3
+  #124 = Utf8               glomo_CtryNumSubscribeType4
+  #125 = String             #237          // numSubscribeType4
+  #126 = Utf8               glomo_CtryNumSpec
+  #127 = String             #238          // numSpec
+  #128 = Utf8               glomo_CtryPriceReg
+  #129 = String             #239          // priceReg
+  #130 = Utf8               glomo_CtryPriceBonus1
+  #131 = String             #240          // priceBonus1
+  #132 = Utf8               glomo_CtryPriceBonus2
+  #133 = String             #241          // priceBonus2
+  #134 = Utf8               glomo_CtryPriceBonus3
+  #135 = String             #242          // priceBonus3
+  #136 = Utf8               glomo_CtryPriceBonus4
+  #137 = String             #243          // priceBonus4
+  #138 = Utf8               glomo_CtryPriceSpec
+  #139 = String             #244          // priceSpec
+  #140 = Utf8               glomo_CtryPriceSubscribeType1
+  #141 = String             #245          // priceSubscribeType1
+  #142 = Utf8               glomo_CtryPriceSubscribeType2
+  #143 = String             #246          // priceSubscribeType2
+  #144 = Utf8               glomo_CtryPriceSubscribeType3
+  #145 = String             #247          // priceSubscribeType3
+  #146 = Utf8               glomo_CtryPriceSubscribeType4
+  #147 = String             #248          // priceSubscribeType4
+  #148 = Utf8               glomo_CtryParamReg
+  #149 = String             #249          // paramReg
+  #150 = Utf8               glomo_CtryParamBonus1
+  #151 = String             #250          // paramBonus1
+  #152 = Utf8               glomo_CtryParamBonus2
+  #153 = String             #251          // paramBonus2
+  #154 = Utf8               glomo_CtryParamBonus3
+  #155 = String             #252          // paramBonus3
+  #156 = Utf8               glomo_CtryParamBonus4
+  #157 = String             #253          // paramBonus4
+  #158 = Utf8               glomo_CtryParamSpec
+  #159 = String             #254          // paramSpec
+  #160 = Utf8               glomo_CtryDurationSubscribeType1
+  #161 = String             #255          // durationSubscribeType1
+  #162 = Utf8               glomo_CtryDurationSubscribeType2
+  #163 = String             #256          // durationSubscribeType2
+  #164 = Utf8               glomo_CtryDurationSubscribeType3
+  #165 = String             #257          // durationSubscribeType3
+  #166 = Utf8               glomo_CtryDurationSubscribeType4
+  #167 = String             #258          // durationSubscribeType4
+  #168 = Utf8               glomo_CtrySpecParam1
+  #169 = String             #259          // specParam1
+  #170 = Utf8               glomo_CtrySpecParam2
+  #171 = String             #260          // specParam2
+  #172 = Utf8               glomo_CtrySpecParam3
+  #173 = String             #261          // specParam3
+  #174 = Utf8               glomo_CtrySpecParam4
+  #175 = String             #262          // specParam4
+  #176 = Utf8               glomo_BonusType1
+  #177 = Utf8               glomo_BonusType2
+  #178 = Utf8               glomo_BonusType3
+  #179 = Utf8               glomo_BonusType4
+  #180 = Utf8               glomo_RegistrationType_Normal
+  #181 = Integer            0
+  #182 = Utf8               glomo_RegistrationType_SubscribtionType1
+  #183 = Integer            5
+  #184 = Utf8               glomo_RegistrationType_SubscribtionType2
+  #185 = Utf8               glomo_RegistrationType_SubscribtionType3
+  #186 = Utf8               glomo_RegistrationType_SubscribtionType4
+  #187 = Utf8               glomo_SubscribtionMode_Normal
+  #188 = Utf8               glomo_SubscribtionMode_Level
+  #189 = Utf8               GlomoReg/GlomoConstants
+  #190 = Utf8               java/lang/Object
+  #191 = Utf8               generalInfo
+  #192 = Utf8               bonuses
+  #193 = Utf8               /parnum.dat
+  #194 = Utf8               /numbers.dat
+  #195 = Utf8               /glomo.cfg
+  #196 = Utf8               ;
+  #197 = Utf8               DistID
+  #198 = Utf8               SubDistID
+  #199 = Utf8               DistName
+  #200 = Utf8               DistWWW
+  #201 = Utf8               DistWWWTitle
+  #202 = Utf8               DistMoreGamesLink
+  #203 = Utf8               DistMoreGamesTitle
+  #204 = Utf8               DistLetter
+  #205 = Utf8               DistFlags
+  #206 = Utf8               RegisterSizeKey
+  #207 = Utf8               BonusSizeKey
+  #208 = Utf8               RegisterSizeKeyType1
+  #209 = Utf8               RegisterSizeKeyType2
+  #210 = Utf8               RegisterSizeKeyType3
+  #211 = Utf8               RegisterSizeKeyType4
+  #212 = Utf8               TailSeparator
+  #213 = Utf8               SmsKeyVersion
+  #214 = Utf8               FlagNOREG
+  #215 = Utf8               FlagNOBONUS
+  #216 = Utf8               id
+  #217 = Utf8               name
+  #218 = Utf8               code
+  #219 = Utf8               prefix
+  #220 = Utf8               prefix_spec
+  #221 = Utf8               prefix_bonus1
+  #222 = Utf8               prefix_bonus2
+  #223 = Utf8               prefix_bonus3
+  #224 = Utf8               prefix_bonus4
+  #225 = Utf8               prefix_subscribe_type1
+  #226 = Utf8               prefix_subscribe_type2
+  #227 = Utf8               prefix_subscribe_type3
+  #228 = Utf8               prefix_subscribe_type4
+  #229 = Utf8               numReg
+  #230 = Utf8               numBonus1
+  #231 = Utf8               numBonus2
+  #232 = Utf8               numBonus3
+  #233 = Utf8               numBonus4
+  #234 = Utf8               numSubscribeType1
+  #235 = Utf8               numSubscribeType2
+  #236 = Utf8               numSubscribeType3
+  #237 = Utf8               numSubscribeType4
+  #238 = Utf8               numSpec
+  #239 = Utf8               priceReg
+  #240 = Utf8               priceBonus1
+  #241 = Utf8               priceBonus2
+  #242 = Utf8               priceBonus3
+  #243 = Utf8               priceBonus4
+  #244 = Utf8               priceSpec
+  #245 = Utf8               priceSubscribeType1
+  #246 = Utf8               priceSubscribeType2
+  #247 = Utf8               priceSubscribeType3
+  #248 = Utf8               priceSubscribeType4
+  #249 = Utf8               paramReg
+  #250 = Utf8               paramBonus1
+  #251 = Utf8               paramBonus2
+  #252 = Utf8               paramBonus3
+  #253 = Utf8               paramBonus4
+  #254 = Utf8               paramSpec
+  #255 = Utf8               durationSubscribeType1
+  #256 = Utf8               durationSubscribeType2
+  #257 = Utf8               durationSubscribeType3
+  #258 = Utf8               durationSubscribeType4
+  #259 = Utf8               specParam1
+  #260 = Utf8               specParam2
+  #261 = Utf8               specParam3
+  #262 = Utf8               specParam4
+{
+  public static final java.lang.String RMS_store_name_generalInfo;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String generalInfo
+
+  public static final java.lang.String RMS_store_name_bonuses;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String bonuses
+
+  public static final int RMS_store_recordID_CurrentCountry;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 1
+
+  public static final int RMS_store_recordID_LastModified;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 2
+
+  public static final int RMS_store_recordID_RunsCount;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 3
+
+  public static final int RMS_store_recordID_Platform;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 4
+
+  public static final int RMS_store_recordID_EnteredKey;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 6
+
+  public static final int RMS_store_recordID_ActivationKey;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 7
+
+  public static final int RMS_store_recordID_SendFriendCounter;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 8
+
+  public static final int RMS_store_recordID_ExpirationDate;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 9
+
+  public static final int RMS_store_recordID_RegistrationType;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 10
+
+  public static final int RMS_store_recordID_SubscribtionKey;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 12
+
+  public static final int RMS_store_recordID_SubscribtionMode;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 13
+
+  public static final int RMS_store_recordID_DemoModeElapsed;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 14
+
+  public static final java.lang.String glomo_cfgDistrFileName;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String /parnum.dat
+
+  public static final java.lang.String glomo_cfgPhonesFileName;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String /numbers.dat
+
+  public static final java.lang.String glomo_cfgFileName;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String /glomo.cfg
+
+  public static final int glomo_cfgScheme_oneFile;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 1
+
+  public static final int glomo_cfgScheme_twoFiles;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 2
+
+  public static final java.lang.String glomo_cfgSeparator;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String ;
+
+  public static final java.lang.String glomo_DistID;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String DistID
+
+  public static final java.lang.String glomo_DistChannelID;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String SubDistID
+
+  public static final java.lang.String glomo_DistName;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String DistName
+
+  public static final java.lang.String glomo_DistWWW;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String DistWWW
+
+  public static final java.lang.String glomo_DistWWWTitle;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String DistWWWTitle
+
+  public static final java.lang.String glomo_DistMoreGamesLink;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String DistMoreGamesLink
+
+  public static final java.lang.String glomo_DistMoreGamesTitle;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String DistMoreGamesTitle
+
+  public static final java.lang.String glomo_DistPartnerFlags;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String DistLetter
+
+  public static final java.lang.String glomo_DistGameFlags;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String DistFlags
+
+  public static final java.lang.String glomo_DistKeySizeRegister;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String RegisterSizeKey
+
+  public static final java.lang.String glomo_DistKeySizeBonus;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String BonusSizeKey
+
+  public static final java.lang.String glomo_DistKeySizeSubscribtionType1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String RegisterSizeKeyType1
+
+  public static final java.lang.String glomo_DistKeySizeSubscribtionType2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String RegisterSizeKeyType2
+
+  public static final java.lang.String glomo_DistKeySizeSubscribtionType3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String RegisterSizeKeyType3
+
+  public static final java.lang.String glomo_DistKeySizeSubscribtionType4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String RegisterSizeKeyType4
+
+  public static final java.lang.String glomo_DistTailSeparator;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String TailSeparator
+
+  public static final java.lang.String glomo_DistSmsKeyVersion;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String SmsKeyVersion
+
+  public static final java.lang.String glomo_FlagNOREG;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String FlagNOREG
+
+  public static final java.lang.String glomo_FlagNOBONUS;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String FlagNOBONUS
+
+  public static final java.lang.String glomo_CtryId;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String id
+
+  public static final java.lang.String glomo_CtryName;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String name
+
+  public static final java.lang.String glomo_CtryCode;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String code
+
+  public static final java.lang.String glomo_CtryPrefix;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix
+
+  public static final java.lang.String glomo_CtryPrefixSpec;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_spec
+
+  public static final java.lang.String glomo_CtryPrefixBonus1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_bonus1
+
+  public static final java.lang.String glomo_CtryPrefixBonus2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_bonus2
+
+  public static final java.lang.String glomo_CtryPrefixBonus3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_bonus3
+
+  public static final java.lang.String glomo_CtryPrefixBonus4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_bonus4
+
+  public static final java.lang.String glomo_CtryPrefixSubscribeType1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_subscribe_type1
+
+  public static final java.lang.String glomo_CtryPrefixSubscribeType2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_subscribe_type2
+
+  public static final java.lang.String glomo_CtryPrefixSubscribeType3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_subscribe_type3
+
+  public static final java.lang.String glomo_CtryPrefixSubscribeType4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String prefix_subscribe_type4
+
+  public static final java.lang.String glomo_CtryNumReg;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numReg
+
+  public static final java.lang.String glomo_CtryNumBonus1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numBonus1
+
+  public static final java.lang.String glomo_CtryNumBonus2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numBonus2
+
+  public static final java.lang.String glomo_CtryNumBonus3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numBonus3
+
+  public static final java.lang.String glomo_CtryNumBonus4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numBonus4
+
+  public static final java.lang.String glomo_CtryNumSubscribeType1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numSubscribeType1
+
+  public static final java.lang.String glomo_CtryNumSubscribeType2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numSubscribeType2
+
+  public static final java.lang.String glomo_CtryNumSubscribeType3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numSubscribeType3
+
+  public static final java.lang.String glomo_CtryNumSubscribeType4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numSubscribeType4
+
+  public static final java.lang.String glomo_CtryNumSpec;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String numSpec
+
+  public static final java.lang.String glomo_CtryPriceReg;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceReg
+
+  public static final java.lang.String glomo_CtryPriceBonus1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceBonus1
+
+  public static final java.lang.String glomo_CtryPriceBonus2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceBonus2
+
+  public static final java.lang.String glomo_CtryPriceBonus3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceBonus3
+
+  public static final java.lang.String glomo_CtryPriceBonus4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceBonus4
+
+  public static final java.lang.String glomo_CtryPriceSpec;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceSpec
+
+  public static final java.lang.String glomo_CtryPriceSubscribeType1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceSubscribeType1
+
+  public static final java.lang.String glomo_CtryPriceSubscribeType2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceSubscribeType2
+
+  public static final java.lang.String glomo_CtryPriceSubscribeType3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceSubscribeType3
+
+  public static final java.lang.String glomo_CtryPriceSubscribeType4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String priceSubscribeType4
+
+  public static final java.lang.String glomo_CtryParamReg;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String paramReg
+
+  public static final java.lang.String glomo_CtryParamBonus1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String paramBonus1
+
+  public static final java.lang.String glomo_CtryParamBonus2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String paramBonus2
+
+  public static final java.lang.String glomo_CtryParamBonus3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String paramBonus3
+
+  public static final java.lang.String glomo_CtryParamBonus4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String paramBonus4
+
+  public static final java.lang.String glomo_CtryParamSpec;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String paramSpec
+
+  public static final java.lang.String glomo_CtryDurationSubscribeType1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String durationSubscribeType1
+
+  public static final java.lang.String glomo_CtryDurationSubscribeType2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String durationSubscribeType2
+
+  public static final java.lang.String glomo_CtryDurationSubscribeType3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String durationSubscribeType3
+
+  public static final java.lang.String glomo_CtryDurationSubscribeType4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String durationSubscribeType4
+
+  public static final java.lang.String glomo_CtrySpecParam1;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String specParam1
+
+  public static final java.lang.String glomo_CtrySpecParam2;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String specParam2
+
+  public static final java.lang.String glomo_CtrySpecParam3;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String specParam3
+
+  public static final java.lang.String glomo_CtrySpecParam4;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String specParam4
+
+  public static final int glomo_BonusType1;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 1
+
+  public static final int glomo_BonusType2;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 2
+
+  public static final int glomo_BonusType3;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 3
+
+  public static final int glomo_BonusType4;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 4
+
+  public static final int glomo_RegistrationType_Normal;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 0
+
+  public static final int glomo_RegistrationType_SubscribtionType1;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 5
+
+  public static final int glomo_RegistrationType_SubscribtionType2;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 6
+
+  public static final int glomo_RegistrationType_SubscribtionType3;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 7
+
+  public static final int glomo_RegistrationType_SubscribtionType4;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 8
+
+  public static final int glomo_SubscribtionMode_Normal;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 0
+
+  public static final int glomo_SubscribtionMode_Level;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 1
+
+}

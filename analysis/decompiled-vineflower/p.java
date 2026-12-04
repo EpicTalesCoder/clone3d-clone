@@ -1,0 +1,66 @@
+public final class p {
+   byte a;
+   int[] b;
+   boolean c;
+   byte d = 20;
+   short[][] e;
+   short[] f;
+   int[] g;
+   short h;
+   boolean i;
+   byte j;
+   boolean k = false;
+   byte l;
+   byte m;
+   byte n;
+   int o;
+   int p;
+   int q;
+   int r;
+   short s = 100;
+   short t;
+   byte u;
+   byte[][] v;
+   int w;
+   int x;
+   int y;
+   byte z;
+   byte A;
+   short B;
+   short C;
+   short D;
+   int[] E;
+   byte F;
+   byte G;
+   int H;
+   int I;
+   int J;
+   byte K;
+   byte L;
+   byte M;
+   boolean N;
+   byte O;
+   boolean P;
+
+   public p() {
+      this.h = 0;
+      this.i = true;
+      this.A = 0;
+      this.m = -1;
+      this.D = 0;
+      this.C = 270;
+      this.F = 0;
+      this.O = 1;
+      this.P = false;
+      this.a = 0;
+      this.K = 1;
+      this.l = -1;
+      this.u = 0;
+      this.z = 0;
+      this.N = true;
+      this.c = false;
+      this.b = new int[3];
+      this.g = new int[3];
+      this.E = new int[3];
+   }
+}

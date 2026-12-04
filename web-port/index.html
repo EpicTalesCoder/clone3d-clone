@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Clone 3D — NET Lizard 1:1 Web Port</title>
+  <link rel="icon" href="assets/icons/i1.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="viewport-stage" class="viewport-stage">
+    <canvas id="game" width="240" height="320" tabindex="0" aria-label="Clone 3D Canvas"></canvas>
+
+    <div class="floating-toolbar" role="toolbar" aria-label="Game controls">
+      <div class="runtime-badge" title="Runtime FPS">
+        <span aria-hidden="true"></span>
+        <strong id="fps-counter">60 FPS</strong>
+      </div>
+      <button type="button" id="btn-mp-lobby">Chơi Mạng</button>
+      <button type="button" id="btn-lang">VI</button>
+      <button type="button" id="btn-sound">Âm thanh</button>
+      <button type="button" id="btn-fullscreen">Toàn màn hình</button>
+    </div>
+  </main>
+
+  <div id="mp-lobby" class="mp-lobby-overlay" role="dialog" aria-modal="true" aria-labelledby="mp-title" hidden>
+    <div class="mp-card">
+      <header class="mp-head">
+        <div>
+          <h2 id="mp-title">ĐẤU TRƯỜNG CLONE 3D</h2>
+          <p id="mp-subtitle" class="mp-sub">2–4 người chơi · Đồng đội Co-op hoặc Đối kháng PvP</p>
+        </div>
+        <button type="button" id="btn-mp-close" class="mp-icon-btn" aria-label="Đóng">✕</button>
+      </header>
+
+      <div id="mp-home-view" class="mp-section">
+        <label class="mp-field">
+          <span id="mp-name-label">TÊN CHIẾN BINH</span>
+          <input type="text" id="mp-name-input" maxlength="12" value="Clone 01" autocomplete="off" />
+        </label>
+        <button type="button" id="btn-mp-create" class="mp-btn mp-btn-primary">TẠO PHÒNG MỚI</button>
+        <div class="mp-divider"><span id="mp-or-label">HOẶC VÀO PHÒNG</span></div>
+        <div class="mp-join-row">
+          <input type="text" id="mp-code-input" maxlength="8" placeholder="MÃ PHÒNG (VD: C31234)" autocomplete="off" />
+          <button type="button" id="btn-mp-join" class="mp-btn mp-btn-accent">VÀO PHÒNG</button>
+        </div>
+        <p id="mp-home-error" class="mp-error" hidden></p>
+      </div>
+
+      <div id="mp-room-view" class="mp-section" hidden>
+        <div class="mp-room-bar">
+          <div class="mp-code-group">
+            <span id="mp-code-label" class="mp-muted">MÃ PHÒNG:</span>
+            <strong id="mp-room-code" class="mp-code-badge">C30000</strong>
+            <span id="mp-transport-badge" class="mp-transport-pill">Local Tab</span>
+          </div>
+          <div class="mp-code-actions">
+            <button type="button" id="btn-mp-copy" class="mp-btn mp-btn-sm">Sao chép Link</button>
+            <button type="button" id="btn-mp-tab2" class="mp-btn mp-btn-sm">Mở Tab 2</button>
+          </div>
+        </div>
+
+        <div class="mp-config-grid">
+          <label class="mp-field">
+            <span id="mp-mode-label">CHẾ ĐỘ CHƠI</span>
+            <select id="mp-mode-select">
+              <option value="0">Co-op Chiến dịch</option>
+              <option value="1">PvP Tử chiến</option>
+            </select>
+          </label>
+          <label class="mp-field">
+            <span id="mp-level-label">BẢN ĐỒ</span>
+            <select id="mp-level-select"></select>
+          </label>
+          <label class="mp-field">
+            <span id="mp-limit-label">MỤC TIÊU (KILLS)</span>
+            <input type="number" id="mp-limit-input" min="1" max="50" value="10" />
+          </label>
+        </div>
+
+        <div class="mp-factions-grid">
+          <button type="button" id="mp-char-0" class="mp-faction-card active" data-char="0">
+            <strong id="mp-char0-name">NHÂN BẢN (CLONE)</strong>
+            <small id="mp-char0-team">Phe Nổi Dậy</small>
+          </button>
+          <button type="button" id="mp-char-1" class="mp-faction-card" data-char="1">
+            <strong id="mp-char1-name">BẢO VỆ (GUARD)</strong>
+            <small id="mp-char1-team">An Ninh Tập Đoàn</small>
+          </button>
+        </div>
+
+        <div id="mp-players-list" class="mp-players-list"></div>
+
+        <div id="mp-countdown" class="mp-countdown" hidden>Bắt đầu sau 3s...</div>
+
+        <footer class="mp-footer">
+          <button type="button" id="btn-mp-leave" class="mp-btn mp-btn-danger">RỜI PHÒNG</button>
+          <button type="button" id="btn-mp-ready" class="mp-btn mp-btn-primary">SẴN SÀNG</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

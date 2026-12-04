@@ -1,0 +1,2886 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/GlomoReg/GlomoCountry.class
+  Last modified Dec 4, 2026; size 12133 bytes
+  SHA-256 checksum 3c716af4dd952cf8108f70aee959ac3dbf0522949ceade3253167db44e920819
+public class GlomoReg.GlomoCountry extends GlomoReg.GlomoInfoObject
+  minor version: 0
+  major version: 47
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #156                        // GlomoReg/GlomoCountry
+  super_class: #179                       // GlomoReg/GlomoInfoObject
+  interfaces: 0, fields: 5, methods: 68, attributes: 1
+Constant pool:
+    #1 = Methodref          #179.#245     // GlomoReg/GlomoInfoObject."<init>":()V
+    #2 = Class              #246          // java/lang/String
+    #3 = String             #196          // name
+    #4 = String             #198          // prefix
+    #5 = String             #247          // numReg
+    #6 = String             #207          // priceReg
+    #7 = String             #248          // prefix_bonus1
+    #8 = String             #249          // numBonus1
+    #9 = String             #250          // priceBonus1
+   #10 = String             #201          // prefix_spec
+   #11 = String             #251          // numSpec
+   #12 = String             #210          // priceSpec
+   #13 = String             #252          // prefix_subscribe_type1
+   #14 = String             #253          // numSubscribeType1
+   #15 = String             #254          // priceSubscribeType1
+   #16 = String             #255          // durationSubscribeType1
+   #17 = String             #256          // prefix_subscribe_type2
+   #18 = String             #257          // numSubscribeType2
+   #19 = String             #258          // priceSubscribeType2
+   #20 = String             #259          // durationSubscribeType2
+   #21 = String             #260          // prefix_subscribe_type3
+   #22 = String             #261          // numSubscribeType3
+   #23 = String             #262          // priceSubscribeType3
+   #24 = String             #263          // durationSubscribeType3
+   #25 = String             #264          // prefix_subscribe_type4
+   #26 = String             #265          // numSubscribeType4
+   #27 = String             #266          // priceSubscribeType4
+   #28 = String             #267          // durationSubscribeType4
+   #29 = String             #215          // specParam1
+   #30 = String             #216          // specParam2
+   #31 = String             #217          // specParam3
+   #32 = String             #218          // specParam4
+   #33 = String             #268          // name,pfxReg,snReg,priceReg,pfxBns1,snBns1,priceBns1,pfxSpec,snSpec,priceSpec,pfxSub1,snSub1,priceSub1,prmSub1,pfxSub2,snSub2,priceSub2,prmSub2,pfxSub3,snSub3,priceSub3,prmSub3,pfxSub4,snSub4,priceSub4,prmSub4,param1,param2,param3,param4
+   #34 = String             #197          // code
+   #35 = String             #212          // paramReg
+   #36 = String             #269          // paramBonus1
+   #37 = String             #270          // prefix_bonus2
+   #38 = String             #271          // numBonus2
+   #39 = String             #272          // priceBonus2
+   #40 = String             #273          // paramBonus2
+   #41 = String             #274          // prefix_bonus3
+   #42 = String             #275          // numBonus3
+   #43 = String             #276          // priceBonus3
+   #44 = String             #277          // paramBonus3
+   #45 = String             #278          // prefix_bonus4
+   #46 = String             #279          // numBonus4
+   #47 = String             #280          // priceBonus4
+   #48 = String             #281          // paramBonus4
+   #49 = String             #214          // paramSpec
+   #50 = String             #282          // name,code,pfxReg,snReg,priceReg,prmReg,pfxBns1,snBns1,priceBns1,prmBns1,pfxBns2,snBns2,priceBns2,prmBns2,pfxBns3,snBns3,priceBns3,prmBns3,pfxBns4,snBns4,priceBns4,prmBns4,pfxSub1,snSub1,priceSub1,prmSub1,pfxSub2,snSub2,priceSub2,prmSub2,pfxSub3,snSub3,priceSub3,prmSub3,pfxSub4,snSub4,priceSub4,prmSub4,pfxSpec,snSpec,priceSpec,prmSpec,param1,param2,param3,param4
+   #51 = Fieldref           #156.#283     // GlomoReg/GlomoCountry.CntryFieldsOrder:Ljava/util/Hashtable;
+   #52 = String             #284          // CFG_1
+   #53 = Methodref          #177.#285     // java/util/Hashtable.contains:(Ljava/lang/Object;)Z
+   #54 = Methodref          #177.#286     // java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #55 = String             #287          // JAD_1
+   #56 = String             #288          // ,
+   #57 = Methodref          #289.#290     // GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+   #58 = String             #291          // CFG_2
+   #59 = String             #292          // JAD_2
+   #60 = String             #293          // -1
+   #61 = Methodref          #156.#294     // GlomoReg/GlomoCountry.id:(Ljava/lang/String;)Ljava/lang/String;
+   #62 = String             #295          // Russia
+   #63 = Methodref          #156.#296     // GlomoReg/GlomoCountry.name:(Ljava/lang/String;)Ljava/lang/String;
+   #64 = String             #297          //
+   #65 = Methodref          #156.#298     // GlomoReg/GlomoCountry.code:(Ljava/lang/String;)Ljava/lang/String;
+   #66 = String             #299          // BOMB
+   #67 = Methodref          #156.#300     // GlomoReg/GlomoCountry.prefix:(Ljava/lang/String;)Ljava/lang/String;
+   #68 = String             #301          // 1132
+   #69 = Methodref          #156.#302     // GlomoReg/GlomoCountry.srvNumReg:(Ljava/lang/String;)Ljava/lang/String;
+   #70 = String             #303          // 94.00 RUR ex. VAT
+   #71 = Methodref          #156.#304     // GlomoReg/GlomoCountry.priceReg:(Ljava/lang/String;)Ljava/lang/String;
+   #72 = Methodref          #156.#305     // GlomoReg/GlomoCountry.paramReg:(Ljava/lang/String;)Ljava/lang/String;
+   #73 = Methodref          #156.#306     // GlomoReg/GlomoCountry.prefix_bonus:(ILjava/lang/String;)Ljava/lang/String;
+   #74 = Methodref          #156.#307     // GlomoReg/GlomoCountry.srvNumBonus:(ILjava/lang/String;)Ljava/lang/String;
+   #75 = String             #308          // 7.50 RUR ex. VAT
+   #76 = Methodref          #156.#309     // GlomoReg/GlomoCountry.priceBonus:(ILjava/lang/String;)Ljava/lang/String;
+   #77 = Methodref          #156.#310     // GlomoReg/GlomoCountry.paramBonus:(ILjava/lang/String;)Ljava/lang/String;
+   #78 = String             #311          // SPEC
+   #79 = Methodref          #156.#312     // GlomoReg/GlomoCountry.prefix_spec:(Ljava/lang/String;)Ljava/lang/String;
+   #80 = String             #313          // 1136
+   #81 = Methodref          #156.#314     // GlomoReg/GlomoCountry.srvNumSpec:(Ljava/lang/String;)Ljava/lang/String;
+   #82 = String             #315          // 50 RUR ex.VAT
+   #83 = Methodref          #156.#316     // GlomoReg/GlomoCountry.priceSpec:(Ljava/lang/String;)Ljava/lang/String;
+   #84 = Methodref          #156.#317     // GlomoReg/GlomoCountry.paramSpec:(Ljava/lang/String;)Ljava/lang/String;
+   #85 = String             #318          // SUB1
+   #86 = Methodref          #156.#319     // GlomoReg/GlomoCountry.prefix_subscribe:(ILjava/lang/String;)Ljava/lang/String;
+   #87 = String             #320          // 1133
+   #88 = Methodref          #156.#321     // GlomoReg/GlomoCountry.srvNumSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+   #89 = String             #322          // 5.00 RUR ex. VAT
+   #90 = Methodref          #156.#323     // GlomoReg/GlomoCountry.priceSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+   #91 = String             #324          // 1
+   #92 = Methodref          #156.#325     // GlomoReg/GlomoCountry.durationSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+   #93 = String             #326          // SUB2
+   #94 = String             #327          // 1134
+   #95 = String             #328          // 25.00 RUR ex. VAT
+   #96 = String             #329          // 7
+   #97 = String             #330          // SUB3
+   #98 = String             #331          // 1135
+   #99 = String             #332          // 50.00 RUR ex. VAT
+  #100 = String             #333          // 14
+  #101 = String             #334          // SUB4
+  #102 = String             #335          // 1137
+  #103 = String             #336          // 100.00 RUR ex. VAT
+  #104 = String             #337          // 30
+  #105 = Methodref          #156.#338     // GlomoReg/GlomoCountry.specParam1:(Ljava/lang/String;)Ljava/lang/String;
+  #106 = Methodref          #156.#339     // GlomoReg/GlomoCountry.specParam2:(Ljava/lang/String;)Ljava/lang/String;
+  #107 = Methodref          #156.#340     // GlomoReg/GlomoCountry.specParam3:(Ljava/lang/String;)Ljava/lang/String;
+  #108 = Methodref          #156.#341     // GlomoReg/GlomoCountry.specParam4:(Ljava/lang/String;)Ljava/lang/String;
+  #109 = String             #192          // id
+  #110 = Methodref          #156.#342     // GlomoReg/GlomoCountry.info:(Ljava/lang/String;)Ljava/lang/String;
+  #111 = Methodref          #156.#343     // GlomoReg/GlomoCountry.infoInt:(Ljava/lang/String;)I
+  #112 = Methodref          #156.#344     // GlomoReg/GlomoCountry.prefix_bonus:(I)Ljava/lang/String;
+  #113 = Methodref          #345.#346     // GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+  #114 = Methodref          #156.#347     // GlomoReg/GlomoCountry.srvNumBonus:(I)Ljava/lang/String;
+  #115 = Methodref          #156.#348     // GlomoReg/GlomoCountry.priceBonus:(I)Ljava/lang/String;
+  #116 = Methodref          #156.#349     // GlomoReg/GlomoCountry.info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #117 = Methodref          #156.#350     // GlomoReg/GlomoCountry.id_int:()I
+  #118 = Methodref          #156.#351     // GlomoReg/GlomoCountry.name:()Ljava/lang/String;
+  #119 = Methodref          #156.#352     // GlomoReg/GlomoCountry.code:()Ljava/lang/String;
+  #120 = Methodref          #156.#353     // GlomoReg/GlomoCountry.addCountry:(IILjava/lang/String;Ljava/lang/String;)I
+  #121 = Fieldref           #156.#354     // GlomoReg/GlomoCountry.countriesList:Ljava/util/Vector;
+  #122 = Methodref          #175.#355     // java/util/Vector.size:()I
+  #123 = Methodref          #175.#356     // java/util/Vector.setSize:(I)V
+  #124 = Class              #357          // GlomoReg/GlomoCountry$GlomoCountryShort
+  #125 = Methodref          #124.#358     // GlomoReg/GlomoCountry$GlomoCountryShort."<init>":(LGlomoReg/GlomoCountry;ILjava/lang/String;Ljava/lang/String;)V
+  #126 = Methodref          #175.#359     // java/util/Vector.setElementAt:(Ljava/lang/Object;I)V
+  #127 = Fieldref           #156.#360     // GlomoReg/GlomoCountry.countriesIdList:Ljava/util/Hashtable;
+  #128 = Class              #361          // java/lang/Integer
+  #129 = Methodref          #345.#362     // GlomoReg/GlomoConfig.is_JAD_config:()Z
+  #130 = Methodref          #128.#363     // java/lang/Integer."<init>":(I)V
+  #131 = Methodref          #175.#364     // java/util/Vector.elementAt:(I)Ljava/lang/Object;
+  #132 = Fieldref           #156.#365     // GlomoReg/GlomoCountry.countriesNamesList:Ljava/util/Hashtable;
+  #133 = Methodref          #124.#351     // GlomoReg/GlomoCountry$GlomoCountryShort.name:()Ljava/lang/String;
+  #134 = Methodref          #124.#366     // GlomoReg/GlomoCountry$GlomoCountryShort.id:()I
+  #135 = Fieldref           #156.#367     // GlomoReg/GlomoCountry.countriesCodesList:Ljava/util/Hashtable;
+  #136 = Methodref          #124.#352     // GlomoReg/GlomoCountry$GlomoCountryShort.code:()Ljava/lang/String;
+  #137 = Methodref          #2.#368       // java/lang/String.valueOf:(I)Ljava/lang/String;
+  #138 = Class              #369          // java/lang/StringBuffer
+  #139 = Methodref          #138.#245     // java/lang/StringBuffer."<init>":()V
+  #140 = String             #370          // CFG_
+  #141 = Methodref          #138.#371     // java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #142 = Methodref          #345.#372     // GlomoReg/GlomoConfig.version:()Ljava/lang/String;
+  #143 = Methodref          #138.#373     // java/lang/StringBuffer.toString:()Ljava/lang/String;
+  #144 = Methodref          #177.#374     // java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #145 = Class              #375          // "[Ljava/lang/String;"
+  #146 = Methodref          #156.#376     // GlomoReg/GlomoCountry.readFieldsFromArray:([Ljava/lang/String;[Ljava/lang/String;)V
+  #147 = Methodref          #156.#377     // GlomoReg/GlomoCountry.readCountriesList_from_CFG:([Ljava/lang/String;)I
+  #148 = Methodref          #156.#378     // GlomoReg/GlomoCountry.clearCountries:()V
+  #149 = String             #379          // c_
+  #150 = String             #380          // _code
+  #151 = Methodref          #156.#381     // GlomoReg/GlomoCountry.JAD:(Ljava/lang/String;)Ljava/lang/String;
+  #152 = String             #382          // _name
+  #153 = Methodref          #2.#383       // java/lang/String.compareTo:(Ljava/lang/String;)I
+  #154 = Methodref          #156.#384     // GlomoReg/GlomoCountry.findMappedCountry_in_CFG:([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LGlomoReg/GlomoCountry;
+  #155 = Methodref          #124.#385     // GlomoReg/GlomoCountry$GlomoCountryShort.sec_id:(I)I
+  #156 = Class              #386          // GlomoReg/GlomoCountry
+  #157 = Methodref          #156.#245     // GlomoReg/GlomoCountry."<init>":()V
+  #158 = Methodref          #156.#387     // GlomoReg/GlomoCountry.clearMaps:()V
+  #159 = String             #388          // ;
+  #160 = Methodref          #156.#389     // GlomoReg/GlomoCountry.readFromArray:(I[Ljava/lang/String;)LGlomoReg/GlomoCountry;
+  #161 = Methodref          #156.#390     // GlomoReg/GlomoCountry.addCountry:(LGlomoReg/GlomoCountry;I)I
+  #162 = Methodref          #156.#391     // GlomoReg/GlomoCountry.mapCountry:(I)I
+  #163 = Methodref          #156.#392     // GlomoReg/GlomoCountry.readCountriesList_from_JAD:([Ljava/lang/String;)I
+  #164 = Methodref          #177.#393     // java/util/Hashtable.containsKey:(Ljava/lang/Object;)Z
+  #165 = Methodref          #128.#394     // java/lang/Integer.intValue:()I
+  #166 = Methodref          #156.#395     // GlomoReg/GlomoCountry.readCountry_from_CFG:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+  #167 = Methodref          #156.#396     // GlomoReg/GlomoCountry.getCountry_from_countriesList_by_id:(I)LGlomoReg/GlomoCountry$GlomoCountryShort;
+  #168 = Methodref          #124.#397     // GlomoReg/GlomoCountry$GlomoCountryShort.sec_id:()I
+  #169 = String             #398          // JAD_
+  #170 = String             #399          // _
+  #171 = Fieldref           #156.#400     // GlomoReg/GlomoCountry.mid:Ljavax/microedition/midlet/MIDlet;
+  #172 = Methodref          #156.#401     // GlomoReg/GlomoCountry.init:(Ljavax/microedition/midlet/MIDlet;)V
+  #173 = Methodref          #156.#402     // GlomoReg/GlomoCountry.readCountry_from_JAD:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+  #174 = Methodref          #177.#403     // java/util/Hashtable.clear:()V
+  #175 = Class              #404          // java/util/Vector
+  #176 = Methodref          #175.#363     // java/util/Vector."<init>":(I)V
+  #177 = Class              #405          // java/util/Hashtable
+  #178 = Methodref          #177.#363     // java/util/Hashtable."<init>":(I)V
+  #179 = Class              #406          // GlomoReg/GlomoInfoObject
+  #180 = Utf8               GlomoCountryShort
+  #181 = Utf8               InnerClasses
+  #182 = Utf8               countriesList
+  #183 = Utf8               Ljava/util/Vector;
+  #184 = Utf8               countriesIdList
+  #185 = Utf8               Ljava/util/Hashtable;
+  #186 = Utf8               countriesNamesList
+  #187 = Utf8               countriesCodesList
+  #188 = Utf8               CntryFieldsOrder
+  #189 = Utf8               <init>
+  #190 = Utf8               ()V
+  #191 = Utf8               Code
+  #192 = Utf8               id
+  #193 = Utf8               ()Ljava/lang/String;
+  #194 = Utf8               id_int
+  #195 = Utf8               ()I
+  #196 = Utf8               name
+  #197 = Utf8               code
+  #198 = Utf8               prefix
+  #199 = Utf8               prefix_bonus
+  #200 = Utf8               (I)Ljava/lang/String;
+  #201 = Utf8               prefix_spec
+  #202 = Utf8               prefix_subscribe
+  #203 = Utf8               srvNumReg
+  #204 = Utf8               srvNumBonus
+  #205 = Utf8               srvNumSubscribe
+  #206 = Utf8               srvNumSpec
+  #207 = Utf8               priceReg
+  #208 = Utf8               priceBonus
+  #209 = Utf8               priceSubscribe
+  #210 = Utf8               priceSpec
+  #211 = Utf8               durationSubscribe
+  #212 = Utf8               paramReg
+  #213 = Utf8               paramBonus
+  #214 = Utf8               paramSpec
+  #215 = Utf8               specParam1
+  #216 = Utf8               specParam2
+  #217 = Utf8               specParam3
+  #218 = Utf8               specParam4
+  #219 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #220 = Utf8               (ILjava/lang/String;)Ljava/lang/String;
+  #221 = Utf8               addCountry
+  #222 = Utf8               (LGlomoReg/GlomoCountry;I)I
+  #223 = Utf8               (IILjava/lang/String;Ljava/lang/String;)I
+  #224 = Utf8               mapCountry
+  #225 = Utf8               (I)I
+  #226 = Utf8               readFromArray
+  #227 = Utf8               (I[Ljava/lang/String;)LGlomoReg/GlomoCountry;
+  #228 = Utf8               readCountriesList_from_JAD
+  #229 = Utf8               ([Ljava/lang/String;)I
+  #230 = Utf8               readCountriesList_from_CFG
+  #231 = Utf8               readCountriesList
+  #232 = Utf8               findMappedCountry_in_CFG
+  #233 = Utf8               ([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LGlomoReg/GlomoCountry;
+  #234 = Utf8               getCountry_from_countriesList_by_id
+  #235 = Utf8               (I)LGlomoReg/GlomoCountry$GlomoCountryShort;
+  #236 = Utf8               readCountry_from_JAD
+  #237 = Utf8               ([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+  #238 = Utf8               readCountry_from_CFG
+  #239 = Utf8               readCountry_by_id
+  #240 = Utf8               readCountry_ID_by_NUM
+  #241 = Utf8               readCountry_NUM_by_ID
+  #242 = Utf8               clearCountries
+  #243 = Utf8               clearMaps
+  #244 = Utf8               <clinit>
+  #245 = NameAndType        #189:#190     // "<init>":()V
+  #246 = Utf8               java/lang/String
+  #247 = Utf8               numReg
+  #248 = Utf8               prefix_bonus1
+  #249 = Utf8               numBonus1
+  #250 = Utf8               priceBonus1
+  #251 = Utf8               numSpec
+  #252 = Utf8               prefix_subscribe_type1
+  #253 = Utf8               numSubscribeType1
+  #254 = Utf8               priceSubscribeType1
+  #255 = Utf8               durationSubscribeType1
+  #256 = Utf8               prefix_subscribe_type2
+  #257 = Utf8               numSubscribeType2
+  #258 = Utf8               priceSubscribeType2
+  #259 = Utf8               durationSubscribeType2
+  #260 = Utf8               prefix_subscribe_type3
+  #261 = Utf8               numSubscribeType3
+  #262 = Utf8               priceSubscribeType3
+  #263 = Utf8               durationSubscribeType3
+  #264 = Utf8               prefix_subscribe_type4
+  #265 = Utf8               numSubscribeType4
+  #266 = Utf8               priceSubscribeType4
+  #267 = Utf8               durationSubscribeType4
+  #268 = Utf8               name,pfxReg,snReg,priceReg,pfxBns1,snBns1,priceBns1,pfxSpec,snSpec,priceSpec,pfxSub1,snSub1,priceSub1,prmSub1,pfxSub2,snSub2,priceSub2,prmSub2,pfxSub3,snSub3,priceSub3,prmSub3,pfxSub4,snSub4,priceSub4,prmSub4,param1,param2,param3,param4
+  #269 = Utf8               paramBonus1
+  #270 = Utf8               prefix_bonus2
+  #271 = Utf8               numBonus2
+  #272 = Utf8               priceBonus2
+  #273 = Utf8               paramBonus2
+  #274 = Utf8               prefix_bonus3
+  #275 = Utf8               numBonus3
+  #276 = Utf8               priceBonus3
+  #277 = Utf8               paramBonus3
+  #278 = Utf8               prefix_bonus4
+  #279 = Utf8               numBonus4
+  #280 = Utf8               priceBonus4
+  #281 = Utf8               paramBonus4
+  #282 = Utf8               name,code,pfxReg,snReg,priceReg,prmReg,pfxBns1,snBns1,priceBns1,prmBns1,pfxBns2,snBns2,priceBns2,prmBns2,pfxBns3,snBns3,priceBns3,prmBns3,pfxBns4,snBns4,priceBns4,prmBns4,pfxSub1,snSub1,priceSub1,prmSub1,pfxSub2,snSub2,priceSub2,prmSub2,pfxSub3,snSub3,priceSub3,prmSub3,pfxSub4,snSub4,priceSub4,prmSub4,pfxSpec,snSpec,priceSpec,prmSpec,param1,param2,param3,param4
+  #283 = NameAndType        #188:#185     // CntryFieldsOrder:Ljava/util/Hashtable;
+  #284 = Utf8               CFG_1
+  #285 = NameAndType        #407:#408     // contains:(Ljava/lang/Object;)Z
+  #286 = NameAndType        #409:#410     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #287 = Utf8               JAD_1
+  #288 = Utf8               ,
+  #289 = Class              #411          // GlomoReg/GlomoUtil
+  #290 = NameAndType        #412:#413     // split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+  #291 = Utf8               CFG_2
+  #292 = Utf8               JAD_2
+  #293 = Utf8               -1
+  #294 = NameAndType        #192:#219     // id:(Ljava/lang/String;)Ljava/lang/String;
+  #295 = Utf8               Russia
+  #296 = NameAndType        #196:#219     // name:(Ljava/lang/String;)Ljava/lang/String;
+  #297 = Utf8
+  #298 = NameAndType        #197:#219     // code:(Ljava/lang/String;)Ljava/lang/String;
+  #299 = Utf8               BOMB
+  #300 = NameAndType        #198:#219     // prefix:(Ljava/lang/String;)Ljava/lang/String;
+  #301 = Utf8               1132
+  #302 = NameAndType        #203:#219     // srvNumReg:(Ljava/lang/String;)Ljava/lang/String;
+  #303 = Utf8               94.00 RUR ex. VAT
+  #304 = NameAndType        #207:#219     // priceReg:(Ljava/lang/String;)Ljava/lang/String;
+  #305 = NameAndType        #212:#219     // paramReg:(Ljava/lang/String;)Ljava/lang/String;
+  #306 = NameAndType        #199:#220     // prefix_bonus:(ILjava/lang/String;)Ljava/lang/String;
+  #307 = NameAndType        #204:#220     // srvNumBonus:(ILjava/lang/String;)Ljava/lang/String;
+  #308 = Utf8               7.50 RUR ex. VAT
+  #309 = NameAndType        #208:#220     // priceBonus:(ILjava/lang/String;)Ljava/lang/String;
+  #310 = NameAndType        #213:#220     // paramBonus:(ILjava/lang/String;)Ljava/lang/String;
+  #311 = Utf8               SPEC
+  #312 = NameAndType        #201:#219     // prefix_spec:(Ljava/lang/String;)Ljava/lang/String;
+  #313 = Utf8               1136
+  #314 = NameAndType        #206:#219     // srvNumSpec:(Ljava/lang/String;)Ljava/lang/String;
+  #315 = Utf8               50 RUR ex.VAT
+  #316 = NameAndType        #210:#219     // priceSpec:(Ljava/lang/String;)Ljava/lang/String;
+  #317 = NameAndType        #214:#219     // paramSpec:(Ljava/lang/String;)Ljava/lang/String;
+  #318 = Utf8               SUB1
+  #319 = NameAndType        #202:#220     // prefix_subscribe:(ILjava/lang/String;)Ljava/lang/String;
+  #320 = Utf8               1133
+  #321 = NameAndType        #205:#220     // srvNumSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+  #322 = Utf8               5.00 RUR ex. VAT
+  #323 = NameAndType        #209:#220     // priceSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+  #324 = Utf8               1
+  #325 = NameAndType        #211:#220     // durationSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+  #326 = Utf8               SUB2
+  #327 = Utf8               1134
+  #328 = Utf8               25.00 RUR ex. VAT
+  #329 = Utf8               7
+  #330 = Utf8               SUB3
+  #331 = Utf8               1135
+  #332 = Utf8               50.00 RUR ex. VAT
+  #333 = Utf8               14
+  #334 = Utf8               SUB4
+  #335 = Utf8               1137
+  #336 = Utf8               100.00 RUR ex. VAT
+  #337 = Utf8               30
+  #338 = NameAndType        #215:#219     // specParam1:(Ljava/lang/String;)Ljava/lang/String;
+  #339 = NameAndType        #216:#219     // specParam2:(Ljava/lang/String;)Ljava/lang/String;
+  #340 = NameAndType        #217:#219     // specParam3:(Ljava/lang/String;)Ljava/lang/String;
+  #341 = NameAndType        #218:#219     // specParam4:(Ljava/lang/String;)Ljava/lang/String;
+  #342 = NameAndType        #414:#219     // info:(Ljava/lang/String;)Ljava/lang/String;
+  #343 = NameAndType        #415:#416     // infoInt:(Ljava/lang/String;)I
+  #344 = NameAndType        #199:#200     // prefix_bonus:(I)Ljava/lang/String;
+  #345 = Class              #417          // GlomoReg/GlomoConfig
+  #346 = NameAndType        #418:#419     // version_is:(Ljava/lang/String;)Z
+  #347 = NameAndType        #204:#200     // srvNumBonus:(I)Ljava/lang/String;
+  #348 = NameAndType        #208:#200     // priceBonus:(I)Ljava/lang/String;
+  #349 = NameAndType        #414:#420     // info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #350 = NameAndType        #194:#195     // id_int:()I
+  #351 = NameAndType        #196:#193     // name:()Ljava/lang/String;
+  #352 = NameAndType        #197:#193     // code:()Ljava/lang/String;
+  #353 = NameAndType        #221:#223     // addCountry:(IILjava/lang/String;Ljava/lang/String;)I
+  #354 = NameAndType        #182:#183     // countriesList:Ljava/util/Vector;
+  #355 = NameAndType        #421:#195     // size:()I
+  #356 = NameAndType        #422:#423     // setSize:(I)V
+  #357 = Utf8               GlomoReg/GlomoCountry$GlomoCountryShort
+  #358 = NameAndType        #189:#424     // "<init>":(LGlomoReg/GlomoCountry;ILjava/lang/String;Ljava/lang/String;)V
+  #359 = NameAndType        #425:#426     // setElementAt:(Ljava/lang/Object;I)V
+  #360 = NameAndType        #184:#185     // countriesIdList:Ljava/util/Hashtable;
+  #361 = Utf8               java/lang/Integer
+  #362 = NameAndType        #427:#428     // is_JAD_config:()Z
+  #363 = NameAndType        #189:#423     // "<init>":(I)V
+  #364 = NameAndType        #429:#430     // elementAt:(I)Ljava/lang/Object;
+  #365 = NameAndType        #186:#185     // countriesNamesList:Ljava/util/Hashtable;
+  #366 = NameAndType        #192:#195     // id:()I
+  #367 = NameAndType        #187:#185     // countriesCodesList:Ljava/util/Hashtable;
+  #368 = NameAndType        #431:#200     // valueOf:(I)Ljava/lang/String;
+  #369 = Utf8               java/lang/StringBuffer
+  #370 = Utf8               CFG_
+  #371 = NameAndType        #432:#433     // append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #372 = NameAndType        #434:#193     // version:()Ljava/lang/String;
+  #373 = NameAndType        #435:#193     // toString:()Ljava/lang/String;
+  #374 = NameAndType        #436:#437     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #375 = Utf8               [Ljava/lang/String;
+  #376 = NameAndType        #438:#439     // readFieldsFromArray:([Ljava/lang/String;[Ljava/lang/String;)V
+  #377 = NameAndType        #230:#229     // readCountriesList_from_CFG:([Ljava/lang/String;)I
+  #378 = NameAndType        #242:#190     // clearCountries:()V
+  #379 = Utf8               c_
+  #380 = Utf8               _code
+  #381 = NameAndType        #440:#219     // JAD:(Ljava/lang/String;)Ljava/lang/String;
+  #382 = Utf8               _name
+  #383 = NameAndType        #441:#416     // compareTo:(Ljava/lang/String;)I
+  #384 = NameAndType        #232:#233     // findMappedCountry_in_CFG:([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LGlomoReg/GlomoCountry;
+  #385 = NameAndType        #442:#225     // sec_id:(I)I
+  #386 = Utf8               GlomoReg/GlomoCountry
+  #387 = NameAndType        #243:#190     // clearMaps:()V
+  #388 = Utf8               ;
+  #389 = NameAndType        #226:#227     // readFromArray:(I[Ljava/lang/String;)LGlomoReg/GlomoCountry;
+  #390 = NameAndType        #221:#222     // addCountry:(LGlomoReg/GlomoCountry;I)I
+  #391 = NameAndType        #224:#225     // mapCountry:(I)I
+  #392 = NameAndType        #228:#229     // readCountriesList_from_JAD:([Ljava/lang/String;)I
+  #393 = NameAndType        #443:#408     // containsKey:(Ljava/lang/Object;)Z
+  #394 = NameAndType        #444:#195     // intValue:()I
+  #395 = NameAndType        #238:#237     // readCountry_from_CFG:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+  #396 = NameAndType        #234:#235     // getCountry_from_countriesList_by_id:(I)LGlomoReg/GlomoCountry$GlomoCountryShort;
+  #397 = NameAndType        #442:#195     // sec_id:()I
+  #398 = Utf8               JAD_
+  #399 = Utf8               _
+  #400 = NameAndType        #445:#446     // mid:Ljavax/microedition/midlet/MIDlet;
+  #401 = NameAndType        #447:#448     // init:(Ljavax/microedition/midlet/MIDlet;)V
+  #402 = NameAndType        #236:#237     // readCountry_from_JAD:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+  #403 = NameAndType        #449:#190     // clear:()V
+  #404 = Utf8               java/util/Vector
+  #405 = Utf8               java/util/Hashtable
+  #406 = Utf8               GlomoReg/GlomoInfoObject
+  #407 = Utf8               contains
+  #408 = Utf8               (Ljava/lang/Object;)Z
+  #409 = Utf8               put
+  #410 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #411 = Utf8               GlomoReg/GlomoUtil
+  #412 = Utf8               split
+  #413 = Utf8               (Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+  #414 = Utf8               info
+  #415 = Utf8               infoInt
+  #416 = Utf8               (Ljava/lang/String;)I
+  #417 = Utf8               GlomoReg/GlomoConfig
+  #418 = Utf8               version_is
+  #419 = Utf8               (Ljava/lang/String;)Z
+  #420 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #421 = Utf8               size
+  #422 = Utf8               setSize
+  #423 = Utf8               (I)V
+  #424 = Utf8               (LGlomoReg/GlomoCountry;ILjava/lang/String;Ljava/lang/String;)V
+  #425 = Utf8               setElementAt
+  #426 = Utf8               (Ljava/lang/Object;I)V
+  #427 = Utf8               is_JAD_config
+  #428 = Utf8               ()Z
+  #429 = Utf8               elementAt
+  #430 = Utf8               (I)Ljava/lang/Object;
+  #431 = Utf8               valueOf
+  #432 = Utf8               append
+  #433 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuffer;
+  #434 = Utf8               version
+  #435 = Utf8               toString
+  #436 = Utf8               get
+  #437 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #438 = Utf8               readFieldsFromArray
+  #439 = Utf8               ([Ljava/lang/String;[Ljava/lang/String;)V
+  #440 = Utf8               JAD
+  #441 = Utf8               compareTo
+  #442 = Utf8               sec_id
+  #443 = Utf8               containsKey
+  #444 = Utf8               intValue
+  #445 = Utf8               mid
+  #446 = Utf8               Ljavax/microedition/midlet/MIDlet;
+  #447 = Utf8               init
+  #448 = Utf8               (Ljavax/microedition/midlet/MIDlet;)V
+  #449 = Utf8               clear
+  #450 = Utf8               StackMap
+{
+  public static final java.util.Vector countriesList;
+    descriptor: Ljava/util/Vector;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final java.util.Hashtable countriesIdList;
+    descriptor: Ljava/util/Hashtable;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final java.util.Hashtable countriesNamesList;
+    descriptor: Ljava/util/Hashtable;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final java.util.Hashtable countriesCodesList;
+    descriptor: Ljava/util/Hashtable;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final java.util.Hashtable CntryFieldsOrder;
+    descriptor: Ljava/util/Hashtable;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public GlomoReg.GlomoCountry();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=5, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method GlomoReg/GlomoInfoObject."<init>":()V
+         4: bipush        30
+         6: anewarray     #2                  // class java/lang/String
+         9: dup
+        10: iconst_0
+        11: ldc           #3                  // String name
+        13: aastore
+        14: dup
+        15: iconst_1
+        16: ldc           #4                  // String prefix
+        18: aastore
+        19: dup
+        20: iconst_2
+        21: ldc           #5                  // String numReg
+        23: aastore
+        24: dup
+        25: iconst_3
+        26: ldc           #6                  // String priceReg
+        28: aastore
+        29: dup
+        30: iconst_4
+        31: ldc           #7                  // String prefix_bonus1
+        33: aastore
+        34: dup
+        35: iconst_5
+        36: ldc           #8                  // String numBonus1
+        38: aastore
+        39: dup
+        40: bipush        6
+        42: ldc           #9                  // String priceBonus1
+        44: aastore
+        45: dup
+        46: bipush        7
+        48: ldc           #10                 // String prefix_spec
+        50: aastore
+        51: dup
+        52: bipush        8
+        54: ldc           #11                 // String numSpec
+        56: aastore
+        57: dup
+        58: bipush        9
+        60: ldc           #12                 // String priceSpec
+        62: aastore
+        63: dup
+        64: bipush        10
+        66: ldc           #13                 // String prefix_subscribe_type1
+        68: aastore
+        69: dup
+        70: bipush        11
+        72: ldc           #14                 // String numSubscribeType1
+        74: aastore
+        75: dup
+        76: bipush        12
+        78: ldc           #15                 // String priceSubscribeType1
+        80: aastore
+        81: dup
+        82: bipush        13
+        84: ldc           #16                 // String durationSubscribeType1
+        86: aastore
+        87: dup
+        88: bipush        14
+        90: ldc           #17                 // String prefix_subscribe_type2
+        92: aastore
+        93: dup
+        94: bipush        15
+        96: ldc           #18                 // String numSubscribeType2
+        98: aastore
+        99: dup
+       100: bipush        16
+       102: ldc           #19                 // String priceSubscribeType2
+       104: aastore
+       105: dup
+       106: bipush        17
+       108: ldc           #20                 // String durationSubscribeType2
+       110: aastore
+       111: dup
+       112: bipush        18
+       114: ldc           #21                 // String prefix_subscribe_type3
+       116: aastore
+       117: dup
+       118: bipush        19
+       120: ldc           #22                 // String numSubscribeType3
+       122: aastore
+       123: dup
+       124: bipush        20
+       126: ldc           #23                 // String priceSubscribeType3
+       128: aastore
+       129: dup
+       130: bipush        21
+       132: ldc           #24                 // String durationSubscribeType3
+       134: aastore
+       135: dup
+       136: bipush        22
+       138: ldc           #25                 // String prefix_subscribe_type4
+       140: aastore
+       141: dup
+       142: bipush        23
+       144: ldc           #26                 // String numSubscribeType4
+       146: aastore
+       147: dup
+       148: bipush        24
+       150: ldc           #27                 // String priceSubscribeType4
+       152: aastore
+       153: dup
+       154: bipush        25
+       156: ldc           #28                 // String durationSubscribeType4
+       158: aastore
+       159: dup
+       160: bipush        26
+       162: ldc           #29                 // String specParam1
+       164: aastore
+       165: dup
+       166: bipush        27
+       168: ldc           #30                 // String specParam2
+       170: aastore
+       171: dup
+       172: bipush        28
+       174: ldc           #31                 // String specParam3
+       176: aastore
+       177: dup
+       178: bipush        29
+       180: ldc           #32                 // String specParam4
+       182: aastore
+       183: astore_1
+       184: ldc           #33                 // String name,pfxReg,snReg,priceReg,pfxBns1,snBns1,priceBns1,pfxSpec,snSpec,priceSpec,pfxSub1,snSub1,priceSub1,prmSub1,pfxSub2,snSub2,priceSub2,prmSub2,pfxSub3,snSub3,priceSub3,prmSub3,pfxSub4,snSub4,priceSub4,prmSub4,param1,param2,param3,param4
+       186: astore_2
+       187: bipush        46
+       189: anewarray     #2                  // class java/lang/String
+       192: dup
+       193: iconst_0
+       194: ldc           #3                  // String name
+       196: aastore
+       197: dup
+       198: iconst_1
+       199: ldc           #34                 // String code
+       201: aastore
+       202: dup
+       203: iconst_2
+       204: ldc           #4                  // String prefix
+       206: aastore
+       207: dup
+       208: iconst_3
+       209: ldc           #5                  // String numReg
+       211: aastore
+       212: dup
+       213: iconst_4
+       214: ldc           #6                  // String priceReg
+       216: aastore
+       217: dup
+       218: iconst_5
+       219: ldc           #35                 // String paramReg
+       221: aastore
+       222: dup
+       223: bipush        6
+       225: ldc           #7                  // String prefix_bonus1
+       227: aastore
+       228: dup
+       229: bipush        7
+       231: ldc           #8                  // String numBonus1
+       233: aastore
+       234: dup
+       235: bipush        8
+       237: ldc           #9                  // String priceBonus1
+       239: aastore
+       240: dup
+       241: bipush        9
+       243: ldc           #36                 // String paramBonus1
+       245: aastore
+       246: dup
+       247: bipush        10
+       249: ldc           #37                 // String prefix_bonus2
+       251: aastore
+       252: dup
+       253: bipush        11
+       255: ldc           #38                 // String numBonus2
+       257: aastore
+       258: dup
+       259: bipush        12
+       261: ldc           #39                 // String priceBonus2
+       263: aastore
+       264: dup
+       265: bipush        13
+       267: ldc           #40                 // String paramBonus2
+       269: aastore
+       270: dup
+       271: bipush        14
+       273: ldc           #41                 // String prefix_bonus3
+       275: aastore
+       276: dup
+       277: bipush        15
+       279: ldc           #42                 // String numBonus3
+       281: aastore
+       282: dup
+       283: bipush        16
+       285: ldc           #43                 // String priceBonus3
+       287: aastore
+       288: dup
+       289: bipush        17
+       291: ldc           #44                 // String paramBonus3
+       293: aastore
+       294: dup
+       295: bipush        18
+       297: ldc           #45                 // String prefix_bonus4
+       299: aastore
+       300: dup
+       301: bipush        19
+       303: ldc           #46                 // String numBonus4
+       305: aastore
+       306: dup
+       307: bipush        20
+       309: ldc           #47                 // String priceBonus4
+       311: aastore
+       312: dup
+       313: bipush        21
+       315: ldc           #48                 // String paramBonus4
+       317: aastore
+       318: dup
+       319: bipush        22
+       321: ldc           #13                 // String prefix_subscribe_type1
+       323: aastore
+       324: dup
+       325: bipush        23
+       327: ldc           #14                 // String numSubscribeType1
+       329: aastore
+       330: dup
+       331: bipush        24
+       333: ldc           #15                 // String priceSubscribeType1
+       335: aastore
+       336: dup
+       337: bipush        25
+       339: ldc           #16                 // String durationSubscribeType1
+       341: aastore
+       342: dup
+       343: bipush        26
+       345: ldc           #17                 // String prefix_subscribe_type2
+       347: aastore
+       348: dup
+       349: bipush        27
+       351: ldc           #18                 // String numSubscribeType2
+       353: aastore
+       354: dup
+       355: bipush        28
+       357: ldc           #19                 // String priceSubscribeType2
+       359: aastore
+       360: dup
+       361: bipush        29
+       363: ldc           #20                 // String durationSubscribeType2
+       365: aastore
+       366: dup
+       367: bipush        30
+       369: ldc           #21                 // String prefix_subscribe_type3
+       371: aastore
+       372: dup
+       373: bipush        31
+       375: ldc           #22                 // String numSubscribeType3
+       377: aastore
+       378: dup
+       379: bipush        32
+       381: ldc           #23                 // String priceSubscribeType3
+       383: aastore
+       384: dup
+       385: bipush        33
+       387: ldc           #24                 // String durationSubscribeType3
+       389: aastore
+       390: dup
+       391: bipush        34
+       393: ldc           #25                 // String prefix_subscribe_type4
+       395: aastore
+       396: dup
+       397: bipush        35
+       399: ldc           #26                 // String numSubscribeType4
+       401: aastore
+       402: dup
+       403: bipush        36
+       405: ldc           #27                 // String priceSubscribeType4
+       407: aastore
+       408: dup
+       409: bipush        37
+       411: ldc           #28                 // String durationSubscribeType4
+       413: aastore
+       414: dup
+       415: bipush        38
+       417: ldc           #10                 // String prefix_spec
+       419: aastore
+       420: dup
+       421: bipush        39
+       423: ldc           #11                 // String numSpec
+       425: aastore
+       426: dup
+       427: bipush        40
+       429: ldc           #12                 // String priceSpec
+       431: aastore
+       432: dup
+       433: bipush        41
+       435: ldc           #49                 // String paramSpec
+       437: aastore
+       438: dup
+       439: bipush        42
+       441: ldc           #29                 // String specParam1
+       443: aastore
+       444: dup
+       445: bipush        43
+       447: ldc           #30                 // String specParam2
+       449: aastore
+       450: dup
+       451: bipush        44
+       453: ldc           #31                 // String specParam3
+       455: aastore
+       456: dup
+       457: bipush        45
+       459: ldc           #32                 // String specParam4
+       461: aastore
+       462: astore_3
+       463: ldc           #50                 // String name,code,pfxReg,snReg,priceReg,prmReg,pfxBns1,snBns1,priceBns1,prmBns1,pfxBns2,snBns2,priceBns2,prmBns2,pfxBns3,snBns3,priceBns3,prmBns3,pfxBns4,snBns4,priceBns4,prmBns4,pfxSub1,snSub1,priceSub1,prmSub1,pfxSub2,snSub2,priceSub2,prmSub2,pfxSub3,snSub3,priceSub3,prmSub3,pfxSub4,snSub4,priceSub4,prmSub4,pfxSpec,snSpec,priceSpec,prmSpec,param1,param2,param3,param4
+       465: astore        4
+       467: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+       470: ldc           #52                 // String CFG_1
+       472: invokevirtual #53                 // Method java/util/Hashtable.contains:(Ljava/lang/Object;)Z
+       475: ifne          488
+       478: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+       481: ldc           #52                 // String CFG_1
+       483: aload_1
+       484: invokevirtual #54                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       487: pop
+       488: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+       491: ldc           #55                 // String JAD_1
+       493: invokevirtual #53                 // Method java/util/Hashtable.contains:(Ljava/lang/Object;)Z
+       496: ifne          514
+       499: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+       502: ldc           #55                 // String JAD_1
+       504: ldc           #56                 // String ,
+       506: aload_2
+       507: invokestatic  #57                 // Method GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+       510: invokevirtual #54                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       513: pop
+       514: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+       517: ldc           #58                 // String CFG_2
+       519: invokevirtual #53                 // Method java/util/Hashtable.contains:(Ljava/lang/Object;)Z
+       522: ifne          535
+       525: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+       528: ldc           #58                 // String CFG_2
+       530: aload_3
+       531: invokevirtual #54                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       534: pop
+       535: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+       538: ldc           #59                 // String JAD_2
+       540: invokevirtual #53                 // Method java/util/Hashtable.contains:(Ljava/lang/Object;)Z
+       543: ifne          562
+       546: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+       549: ldc           #59                 // String JAD_2
+       551: ldc           #56                 // String ,
+       553: aload         4
+       555: invokestatic  #57                 // Method GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+       558: invokevirtual #54                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       561: pop
+       562: aload_0
+       563: ldc           #60                 // String -1
+       565: invokevirtual #61                 // Method id:(Ljava/lang/String;)Ljava/lang/String;
+       568: pop
+       569: aload_0
+       570: ldc           #62                 // String Russia
+       572: invokevirtual #63                 // Method name:(Ljava/lang/String;)Ljava/lang/String;
+       575: pop
+       576: aload_0
+       577: ldc           #64                 // String
+       579: invokevirtual #65                 // Method code:(Ljava/lang/String;)Ljava/lang/String;
+       582: pop
+       583: aload_0
+       584: ldc           #66                 // String BOMB
+       586: invokevirtual #67                 // Method prefix:(Ljava/lang/String;)Ljava/lang/String;
+       589: pop
+       590: aload_0
+       591: ldc           #68                 // String 1132
+       593: invokevirtual #69                 // Method srvNumReg:(Ljava/lang/String;)Ljava/lang/String;
+       596: pop
+       597: aload_0
+       598: ldc           #70                 // String 94.00 RUR ex. VAT
+       600: invokevirtual #71                 // Method priceReg:(Ljava/lang/String;)Ljava/lang/String;
+       603: pop
+       604: aload_0
+       605: ldc           #64                 // String
+       607: invokevirtual #72                 // Method paramReg:(Ljava/lang/String;)Ljava/lang/String;
+       610: pop
+       611: aload_0
+       612: iconst_1
+       613: ldc           #66                 // String BOMB
+       615: invokevirtual #73                 // Method prefix_bonus:(ILjava/lang/String;)Ljava/lang/String;
+       618: pop
+       619: aload_0
+       620: iconst_1
+       621: ldc           #68                 // String 1132
+       623: invokevirtual #74                 // Method srvNumBonus:(ILjava/lang/String;)Ljava/lang/String;
+       626: pop
+       627: aload_0
+       628: iconst_1
+       629: ldc           #75                 // String 7.50 RUR ex. VAT
+       631: invokevirtual #76                 // Method priceBonus:(ILjava/lang/String;)Ljava/lang/String;
+       634: pop
+       635: aload_0
+       636: iconst_1
+       637: ldc           #64                 // String
+       639: invokevirtual #77                 // Method paramBonus:(ILjava/lang/String;)Ljava/lang/String;
+       642: pop
+       643: aload_0
+       644: ldc           #78                 // String SPEC
+       646: invokevirtual #79                 // Method prefix_spec:(Ljava/lang/String;)Ljava/lang/String;
+       649: pop
+       650: aload_0
+       651: ldc           #80                 // String 1136
+       653: invokevirtual #81                 // Method srvNumSpec:(Ljava/lang/String;)Ljava/lang/String;
+       656: pop
+       657: aload_0
+       658: ldc           #82                 // String 50 RUR ex.VAT
+       660: invokevirtual #83                 // Method priceSpec:(Ljava/lang/String;)Ljava/lang/String;
+       663: pop
+       664: aload_0
+       665: ldc           #64                 // String
+       667: invokevirtual #84                 // Method paramSpec:(Ljava/lang/String;)Ljava/lang/String;
+       670: pop
+       671: aload_0
+       672: iconst_5
+       673: ldc           #85                 // String SUB1
+       675: invokevirtual #86                 // Method prefix_subscribe:(ILjava/lang/String;)Ljava/lang/String;
+       678: pop
+       679: aload_0
+       680: iconst_5
+       681: ldc           #87                 // String 1133
+       683: invokevirtual #88                 // Method srvNumSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       686: pop
+       687: aload_0
+       688: iconst_5
+       689: ldc           #89                 // String 5.00 RUR ex. VAT
+       691: invokevirtual #90                 // Method priceSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       694: pop
+       695: aload_0
+       696: iconst_5
+       697: ldc           #91                 // String 1
+       699: invokevirtual #92                 // Method durationSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       702: pop
+       703: aload_0
+       704: bipush        6
+       706: ldc           #93                 // String SUB2
+       708: invokevirtual #86                 // Method prefix_subscribe:(ILjava/lang/String;)Ljava/lang/String;
+       711: pop
+       712: aload_0
+       713: bipush        6
+       715: ldc           #94                 // String 1134
+       717: invokevirtual #88                 // Method srvNumSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       720: pop
+       721: aload_0
+       722: bipush        6
+       724: ldc           #95                 // String 25.00 RUR ex. VAT
+       726: invokevirtual #90                 // Method priceSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       729: pop
+       730: aload_0
+       731: bipush        6
+       733: ldc           #96                 // String 7
+       735: invokevirtual #92                 // Method durationSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       738: pop
+       739: aload_0
+       740: bipush        7
+       742: ldc           #97                 // String SUB3
+       744: invokevirtual #86                 // Method prefix_subscribe:(ILjava/lang/String;)Ljava/lang/String;
+       747: pop
+       748: aload_0
+       749: bipush        7
+       751: ldc           #98                 // String 1135
+       753: invokevirtual #88                 // Method srvNumSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       756: pop
+       757: aload_0
+       758: bipush        7
+       760: ldc           #99                 // String 50.00 RUR ex. VAT
+       762: invokevirtual #90                 // Method priceSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       765: pop
+       766: aload_0
+       767: bipush        7
+       769: ldc           #100                // String 14
+       771: invokevirtual #92                 // Method durationSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       774: pop
+       775: aload_0
+       776: bipush        8
+       778: ldc           #101                // String SUB4
+       780: invokevirtual #86                 // Method prefix_subscribe:(ILjava/lang/String;)Ljava/lang/String;
+       783: pop
+       784: aload_0
+       785: bipush        8
+       787: ldc           #102                // String 1137
+       789: invokevirtual #88                 // Method srvNumSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       792: pop
+       793: aload_0
+       794: bipush        8
+       796: ldc           #103                // String 100.00 RUR ex. VAT
+       798: invokevirtual #90                 // Method priceSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       801: pop
+       802: aload_0
+       803: bipush        8
+       805: ldc           #104                // String 30
+       807: invokevirtual #92                 // Method durationSubscribe:(ILjava/lang/String;)Ljava/lang/String;
+       810: pop
+       811: aload_0
+       812: ldc           #64                 // String
+       814: invokevirtual #105                // Method specParam1:(Ljava/lang/String;)Ljava/lang/String;
+       817: pop
+       818: aload_0
+       819: ldc           #64                 // String
+       821: invokevirtual #106                // Method specParam2:(Ljava/lang/String;)Ljava/lang/String;
+       824: pop
+       825: aload_0
+       826: ldc           #64                 // String
+       828: invokevirtual #107                // Method specParam3:(Ljava/lang/String;)Ljava/lang/String;
+       831: pop
+       832: aload_0
+       833: ldc           #64                 // String
+       835: invokevirtual #108                // Method specParam4:(Ljava/lang/String;)Ljava/lang/String;
+       838: pop
+       839: return
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 488
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class "[Ljava/lang/String;", class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 514
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class "[Ljava/lang/String;", class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 535
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class "[Ljava/lang/String;", class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 562
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class "[Ljava/lang/String;", class java/lang/String ]
+          stack = []
+
+  public final java.lang.String id();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #109                // String id
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final int id_int();
+    descriptor: ()I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #109                // String id
+         3: invokevirtual #111                // Method infoInt:(Ljava/lang/String;)I
+         6: ireturn
+
+  public final java.lang.String name();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #3                  // String name
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String code();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #34                 // String code
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String prefix();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #4                  // String prefix
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String prefix_bonus();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: iconst_1
+         2: invokevirtual #112                // Method prefix_bonus:(I)Ljava/lang/String;
+         5: areturn
+
+  public final java.lang.String prefix_bonus(int);
+    descriptor: (I)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #91                 // String 1
+         3: invokestatic  #113                // Method GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+         6: ifne          14
+         9: iload_1
+        10: iconst_1
+        11: if_icmpne     19
+        14: ldc           #7                  // String prefix_bonus1
+        16: goto          51
+        19: iload_1
+        20: iconst_2
+        21: if_icmpne     29
+        24: ldc           #37                 // String prefix_bonus2
+        26: goto          51
+        29: iload_1
+        30: iconst_3
+        31: if_icmpne     39
+        34: ldc           #41                 // String prefix_bonus3
+        36: goto          51
+        39: iload_1
+        40: iconst_4
+        41: if_icmpne     49
+        44: ldc           #45                 // String prefix_bonus4
+        46: goto          51
+        49: ldc           #7                  // String prefix_bonus1
+        51: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+        54: areturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String prefix_spec();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #10                 // String prefix_spec
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String prefix_subscribe(int);
+    descriptor: (I)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: iconst_5
+         3: if_icmpne     11
+         6: ldc           #13                 // String prefix_subscribe_type1
+         8: goto          46
+        11: iload_1
+        12: bipush        6
+        14: if_icmpne     22
+        17: ldc           #17                 // String prefix_subscribe_type2
+        19: goto          46
+        22: iload_1
+        23: bipush        7
+        25: if_icmpne     33
+        28: ldc           #21                 // String prefix_subscribe_type3
+        30: goto          46
+        33: iload_1
+        34: bipush        8
+        36: if_icmpne     44
+        39: ldc           #25                 // String prefix_subscribe_type4
+        41: goto          46
+        44: ldc           #13                 // String prefix_subscribe_type1
+        46: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+        49: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 33
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 44
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String srvNumReg();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #5                  // String numReg
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String srvNumBonus();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: iconst_1
+         2: invokevirtual #114                // Method srvNumBonus:(I)Ljava/lang/String;
+         5: areturn
+
+  public final java.lang.String srvNumBonus(int);
+    descriptor: (I)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #91                 // String 1
+         3: invokestatic  #113                // Method GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+         6: ifne          14
+         9: iload_1
+        10: iconst_1
+        11: if_icmpne     19
+        14: ldc           #8                  // String numBonus1
+        16: goto          51
+        19: iload_1
+        20: iconst_2
+        21: if_icmpne     29
+        24: ldc           #38                 // String numBonus2
+        26: goto          51
+        29: iload_1
+        30: iconst_3
+        31: if_icmpne     39
+        34: ldc           #42                 // String numBonus3
+        36: goto          51
+        39: iload_1
+        40: iconst_4
+        41: if_icmpne     49
+        44: ldc           #46                 // String numBonus4
+        46: goto          51
+        49: ldc           #8                  // String numBonus1
+        51: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+        54: areturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String srvNumSubscribe(int);
+    descriptor: (I)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: iconst_5
+         3: if_icmpne     11
+         6: ldc           #14                 // String numSubscribeType1
+         8: goto          46
+        11: iload_1
+        12: bipush        6
+        14: if_icmpne     22
+        17: ldc           #18                 // String numSubscribeType2
+        19: goto          46
+        22: iload_1
+        23: bipush        7
+        25: if_icmpne     33
+        28: ldc           #22                 // String numSubscribeType3
+        30: goto          46
+        33: iload_1
+        34: bipush        8
+        36: if_icmpne     44
+        39: ldc           #26                 // String numSubscribeType4
+        41: goto          46
+        44: ldc           #14                 // String numSubscribeType1
+        46: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+        49: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 33
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 44
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String srvNumSpec();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #11                 // String numSpec
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String priceReg();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #6                  // String priceReg
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String priceBonus();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: iconst_1
+         2: invokevirtual #115                // Method priceBonus:(I)Ljava/lang/String;
+         5: areturn
+
+  public final java.lang.String priceBonus(int);
+    descriptor: (I)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #91                 // String 1
+         3: invokestatic  #113                // Method GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+         6: ifne          14
+         9: iload_1
+        10: iconst_1
+        11: if_icmpne     19
+        14: ldc           #9                  // String priceBonus1
+        16: goto          51
+        19: iload_1
+        20: iconst_2
+        21: if_icmpne     29
+        24: ldc           #39                 // String priceBonus2
+        26: goto          51
+        29: iload_1
+        30: iconst_3
+        31: if_icmpne     39
+        34: ldc           #43                 // String priceBonus3
+        36: goto          51
+        39: iload_1
+        40: iconst_4
+        41: if_icmpne     49
+        44: ldc           #47                 // String priceBonus4
+        46: goto          51
+        49: ldc           #9                  // String priceBonus1
+        51: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+        54: areturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String priceSubscribe(int);
+    descriptor: (I)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: iconst_5
+         3: if_icmpne     11
+         6: ldc           #15                 // String priceSubscribeType1
+         8: goto          46
+        11: iload_1
+        12: bipush        6
+        14: if_icmpne     22
+        17: ldc           #19                 // String priceSubscribeType2
+        19: goto          46
+        22: iload_1
+        23: bipush        7
+        25: if_icmpne     33
+        28: ldc           #23                 // String priceSubscribeType3
+        30: goto          46
+        33: iload_1
+        34: bipush        8
+        36: if_icmpne     44
+        39: ldc           #27                 // String priceSubscribeType4
+        41: goto          46
+        44: ldc           #15                 // String priceSubscribeType1
+        46: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+        49: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 33
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 44
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String priceSpec();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #12                 // String priceSpec
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String durationSubscribe(int);
+    descriptor: (I)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: iconst_5
+         3: if_icmpne     11
+         6: ldc           #16                 // String durationSubscribeType1
+         8: goto          46
+        11: iload_1
+        12: bipush        6
+        14: if_icmpne     22
+        17: ldc           #20                 // String durationSubscribeType2
+        19: goto          46
+        22: iload_1
+        23: bipush        7
+        25: if_icmpne     33
+        28: ldc           #24                 // String durationSubscribeType3
+        30: goto          46
+        33: iload_1
+        34: bipush        8
+        36: if_icmpne     44
+        39: ldc           #28                 // String durationSubscribeType4
+        41: goto          46
+        44: ldc           #16                 // String durationSubscribeType1
+        46: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+        49: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 33
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 44
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String paramReg();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #35                 // String paramReg
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String paramBonus(int);
+    descriptor: (I)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #91                 // String 1
+         3: invokestatic  #113                // Method GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+         6: ifne          14
+         9: iload_1
+        10: iconst_1
+        11: if_icmpne     19
+        14: ldc           #36                 // String paramBonus1
+        16: goto          51
+        19: iload_1
+        20: iconst_2
+        21: if_icmpne     29
+        24: ldc           #40                 // String paramBonus2
+        26: goto          51
+        29: iload_1
+        30: iconst_3
+        31: if_icmpne     39
+        34: ldc           #44                 // String paramBonus3
+        36: goto          51
+        39: iload_1
+        40: iconst_4
+        41: if_icmpne     49
+        44: ldc           #48                 // String paramBonus4
+        46: goto          51
+        49: ldc           #36                 // String paramBonus1
+        51: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+        54: areturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String paramSpec();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #49                 // String paramSpec
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String specParam1();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #29                 // String specParam1
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String specParam2();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #30                 // String specParam2
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String specParam3();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #31                 // String specParam3
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String specParam4();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #32                 // String specParam4
+         3: invokevirtual #110                // Method info:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+
+  public final java.lang.String id(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #109                // String id
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String name(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #3                  // String name
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String code(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #34                 // String code
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String prefix(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #4                  // String prefix
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String prefix_spec(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #10                 // String prefix_spec
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String prefix_bonus(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: ldc           #91                 // String 1
+         3: invokestatic  #113                // Method GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+         6: ifne          14
+         9: iload_1
+        10: iconst_1
+        11: if_icmpne     19
+        14: ldc           #7                  // String prefix_bonus1
+        16: goto          51
+        19: iload_1
+        20: iconst_2
+        21: if_icmpne     29
+        24: ldc           #37                 // String prefix_bonus2
+        26: goto          51
+        29: iload_1
+        30: iconst_3
+        31: if_icmpne     39
+        34: ldc           #41                 // String prefix_bonus3
+        36: goto          51
+        39: iload_1
+        40: iconst_4
+        41: if_icmpne     49
+        44: ldc           #45                 // String prefix_bonus4
+        46: goto          51
+        49: ldc           #7                  // String prefix_bonus1
+        51: aload_2
+        52: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        55: areturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String prefix_subscribe(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: iload_1
+         2: iconst_5
+         3: if_icmpne     11
+         6: ldc           #13                 // String prefix_subscribe_type1
+         8: goto          46
+        11: iload_1
+        12: bipush        6
+        14: if_icmpne     22
+        17: ldc           #17                 // String prefix_subscribe_type2
+        19: goto          46
+        22: iload_1
+        23: bipush        7
+        25: if_icmpne     33
+        28: ldc           #21                 // String prefix_subscribe_type3
+        30: goto          46
+        33: iload_1
+        34: bipush        8
+        36: if_icmpne     44
+        39: ldc           #25                 // String prefix_subscribe_type4
+        41: goto          46
+        44: ldc           #13                 // String prefix_subscribe_type1
+        46: aload_2
+        47: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        50: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 33
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 44
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String srvNumReg(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #5                  // String numReg
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String srvNumBonus(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: ldc           #91                 // String 1
+         3: invokestatic  #113                // Method GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+         6: ifne          14
+         9: iload_1
+        10: iconst_1
+        11: if_icmpne     19
+        14: ldc           #8                  // String numBonus1
+        16: goto          51
+        19: iload_1
+        20: iconst_2
+        21: if_icmpne     29
+        24: ldc           #38                 // String numBonus2
+        26: goto          51
+        29: iload_1
+        30: iconst_3
+        31: if_icmpne     39
+        34: ldc           #42                 // String numBonus3
+        36: goto          51
+        39: iload_1
+        40: iconst_4
+        41: if_icmpne     49
+        44: ldc           #46                 // String numBonus4
+        46: goto          51
+        49: ldc           #8                  // String numBonus1
+        51: aload_2
+        52: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        55: areturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String srvNumSpec(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #11                 // String numSpec
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String srvNumSubscribe(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: iload_1
+         2: iconst_5
+         3: if_icmpne     11
+         6: ldc           #14                 // String numSubscribeType1
+         8: goto          46
+        11: iload_1
+        12: bipush        6
+        14: if_icmpne     22
+        17: ldc           #18                 // String numSubscribeType2
+        19: goto          46
+        22: iload_1
+        23: bipush        7
+        25: if_icmpne     33
+        28: ldc           #22                 // String numSubscribeType3
+        30: goto          46
+        33: iload_1
+        34: bipush        8
+        36: if_icmpne     44
+        39: ldc           #26                 // String numSubscribeType4
+        41: goto          46
+        44: ldc           #14                 // String numSubscribeType1
+        46: aload_2
+        47: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        50: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 33
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 44
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String priceReg(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #6                  // String priceReg
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String priceBonus(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: ldc           #91                 // String 1
+         3: invokestatic  #113                // Method GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+         6: ifne          14
+         9: iload_1
+        10: iconst_1
+        11: if_icmpne     19
+        14: ldc           #9                  // String priceBonus1
+        16: goto          51
+        19: iload_1
+        20: iconst_2
+        21: if_icmpne     29
+        24: ldc           #39                 // String priceBonus2
+        26: goto          51
+        29: iload_1
+        30: iconst_3
+        31: if_icmpne     39
+        34: ldc           #43                 // String priceBonus3
+        36: goto          51
+        39: iload_1
+        40: iconst_4
+        41: if_icmpne     49
+        44: ldc           #47                 // String priceBonus4
+        46: goto          51
+        49: ldc           #9                  // String priceBonus1
+        51: aload_2
+        52: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        55: areturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String priceSpec(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #12                 // String priceSpec
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String priceSubscribe(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: iload_1
+         2: iconst_5
+         3: if_icmpne     11
+         6: ldc           #15                 // String priceSubscribeType1
+         8: goto          46
+        11: iload_1
+        12: bipush        6
+        14: if_icmpne     22
+        17: ldc           #19                 // String priceSubscribeType2
+        19: goto          46
+        22: iload_1
+        23: bipush        7
+        25: if_icmpne     33
+        28: ldc           #23                 // String priceSubscribeType3
+        30: goto          46
+        33: iload_1
+        34: bipush        8
+        36: if_icmpne     44
+        39: ldc           #27                 // String priceSubscribeType4
+        41: goto          46
+        44: ldc           #15                 // String priceSubscribeType1
+        46: aload_2
+        47: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        50: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 33
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 44
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String durationSubscribe(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: iload_1
+         2: iconst_5
+         3: if_icmpne     11
+         6: ldc           #16                 // String durationSubscribeType1
+         8: goto          46
+        11: iload_1
+        12: bipush        6
+        14: if_icmpne     22
+        17: ldc           #20                 // String durationSubscribeType2
+        19: goto          46
+        22: iload_1
+        23: bipush        7
+        25: if_icmpne     33
+        28: ldc           #24                 // String durationSubscribeType3
+        30: goto          46
+        33: iload_1
+        34: bipush        8
+        36: if_icmpne     44
+        39: ldc           #28                 // String durationSubscribeType4
+        41: goto          46
+        44: ldc           #16                 // String durationSubscribeType1
+        46: aload_2
+        47: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        50: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 22
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 33
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 44
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 46
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String paramReg(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #35                 // String paramReg
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String paramBonus(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: ldc           #91                 // String 1
+         3: invokestatic  #113                // Method GlomoReg/GlomoConfig.version_is:(Ljava/lang/String;)Z
+         6: ifne          14
+         9: iload_1
+        10: iconst_1
+        11: if_icmpne     19
+        14: ldc           #36                 // String paramBonus1
+        16: goto          51
+        19: iload_1
+        20: iconst_2
+        21: if_icmpne     29
+        24: ldc           #40                 // String paramBonus2
+        26: goto          51
+        29: iload_1
+        30: iconst_3
+        31: if_icmpne     39
+        34: ldc           #44                 // String paramBonus3
+        36: goto          51
+        39: iload_1
+        40: iconst_4
+        41: if_icmpne     49
+        44: ldc           #48                 // String paramBonus4
+        46: goto          51
+        49: ldc           #36                 // String paramBonus1
+        51: aload_2
+        52: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        55: areturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 14
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 49
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry ]
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoCountry, int, class java/lang/String ]
+          stack = [ class GlomoReg/GlomoCountry, class java/lang/String ]
+
+  public final java.lang.String paramSpec(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #49                 // String paramSpec
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String specParam1(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #29                 // String specParam1
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String specParam2(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #30                 // String specParam2
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String specParam3(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #31                 // String specParam3
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final java.lang.String specParam4(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #32                 // String specParam4
+         3: aload_1
+         4: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: areturn
+
+  public final int addCountry(GlomoReg.GlomoCountry, int);
+    descriptor: (LGlomoReg/GlomoCountry;I)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=5, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #117                // Method id_int:()I
+         5: iload_2
+         6: aload_1
+         7: invokevirtual #118                // Method name:()Ljava/lang/String;
+        10: aload_1
+        11: invokevirtual #119                // Method code:()Ljava/lang/String;
+        14: invokevirtual #120                // Method addCountry:(IILjava/lang/String;Ljava/lang/String;)I
+        17: ireturn
+
+  public final int addCountry(int, int, java.lang.String, java.lang.String);
+    descriptor: (IILjava/lang/String;Ljava/lang/String;)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=7, locals=6, args_size=5
+         0: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+         3: invokevirtual #122                // Method java/util/Vector.size:()I
+         6: istore        5
+         8: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+        11: iload         5
+        13: iconst_1
+        14: iadd
+        15: invokevirtual #123                // Method java/util/Vector.setSize:(I)V
+        18: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+        21: new           #124                // class GlomoReg/GlomoCountry$GlomoCountryShort
+        24: dup
+        25: aload_0
+        26: iload_1
+        27: aload_3
+        28: aload         4
+        30: invokespecial #125                // Method GlomoReg/GlomoCountry$GlomoCountryShort."<init>":(LGlomoReg/GlomoCountry;ILjava/lang/String;Ljava/lang/String;)V
+        33: iload         5
+        35: invokevirtual #126                // Method java/util/Vector.setElementAt:(Ljava/lang/Object;I)V
+        38: getstatic     #127                // Field countriesIdList:Ljava/util/Hashtable;
+        41: new           #128                // class java/lang/Integer
+        44: dup
+        45: invokestatic  #129                // Method GlomoReg/GlomoConfig.is_JAD_config:()Z
+        48: ifeq          55
+        51: iload_2
+        52: goto          56
+        55: iload_1
+        56: invokespecial #130                // Method java/lang/Integer."<init>":(I)V
+        59: new           #128                // class java/lang/Integer
+        62: dup
+        63: iload         5
+        65: invokespecial #130                // Method java/lang/Integer."<init>":(I)V
+        68: invokevirtual #54                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        71: pop
+        72: iload         5
+        74: ireturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 55
+          locals = [ class GlomoReg/GlomoCountry, int, int, class java/lang/String, class java/lang/String, int ]
+          stack = [ class java/util/Hashtable, uninitialized 41, uninitialized 41 ]
+        frame_type = 255 offset = 56
+          locals = [ class GlomoReg/GlomoCountry, int, int, class java/lang/String, class java/lang/String, int ]
+          stack = [ class java/util/Hashtable, uninitialized 41, uninitialized 41, int ]
+
+  public final int mapCountry(int);
+    descriptor: (I)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=5, locals=3, args_size=2
+         0: iload_1
+         1: iflt          71
+         4: iload_1
+         5: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+         8: invokevirtual #122                // Method java/util/Vector.size:()I
+        11: if_icmpge     71
+        14: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+        17: iload_1
+        18: invokevirtual #131                // Method java/util/Vector.elementAt:(I)Ljava/lang/Object;
+        21: checkcast     #124                // class GlomoReg/GlomoCountry$GlomoCountryShort
+        24: astore_2
+        25: getstatic     #132                // Field countriesNamesList:Ljava/util/Hashtable;
+        28: aload_2
+        29: invokevirtual #133                // Method GlomoReg/GlomoCountry$GlomoCountryShort.name:()Ljava/lang/String;
+        32: new           #128                // class java/lang/Integer
+        35: dup
+        36: aload_2
+        37: invokevirtual #134                // Method GlomoReg/GlomoCountry$GlomoCountryShort.id:()I
+        40: invokespecial #130                // Method java/lang/Integer."<init>":(I)V
+        43: invokevirtual #54                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        46: pop
+        47: getstatic     #135                // Field countriesCodesList:Ljava/util/Hashtable;
+        50: aload_2
+        51: invokevirtual #136                // Method GlomoReg/GlomoCountry$GlomoCountryShort.code:()Ljava/lang/String;
+        54: new           #128                // class java/lang/Integer
+        57: dup
+        58: aload_2
+        59: invokevirtual #134                // Method GlomoReg/GlomoCountry$GlomoCountryShort.id:()I
+        62: invokespecial #130                // Method java/lang/Integer."<init>":(I)V
+        65: invokevirtual #54                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        68: pop
+        69: iload_1
+        70: ireturn
+        71: iconst_m1
+        72: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 71
+          locals = [ class GlomoReg/GlomoCountry, int ]
+          stack = []
+
+  public final GlomoReg.GlomoCountry readFromArray(int, java.lang.String[]);
+    descriptor: (I[Ljava/lang/String;)LGlomoReg/GlomoCountry;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: iload_1
+         2: invokestatic  #137                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+         5: invokevirtual #61                 // Method id:(Ljava/lang/String;)Ljava/lang/String;
+         8: pop
+         9: aload_0
+        10: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+        13: new           #138                // class java/lang/StringBuffer
+        16: dup
+        17: invokespecial #139                // Method java/lang/StringBuffer."<init>":()V
+        20: ldc           #140                // String CFG_
+        22: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        25: invokestatic  #142                // Method GlomoReg/GlomoConfig.version:()Ljava/lang/String;
+        28: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        31: invokevirtual #143                // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        34: invokevirtual #144                // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        37: checkcast     #145                // class "[Ljava/lang/String;"
+        40: checkcast     #145                // class "[Ljava/lang/String;"
+        43: aload_2
+        44: invokevirtual #146                // Method readFieldsFromArray:([Ljava/lang/String;[Ljava/lang/String;)V
+        47: aload_0
+        48: areturn
+
+  public final int readCountriesList_from_JAD(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=6, locals=7, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #147                // Method readCountriesList_from_CFG:([Ljava/lang/String;)I
+         5: pop
+         6: aload_0
+         7: invokevirtual #148                // Method clearCountries:()V
+        10: ldc           #64                 // String
+        12: astore_2
+        13: ldc           #64                 // String
+        15: astore_3
+        16: iconst_0
+        17: istore        4
+        19: new           #138                // class java/lang/StringBuffer
+        22: dup
+        23: invokespecial #139                // Method java/lang/StringBuffer."<init>":()V
+        26: aload_0
+        27: new           #138                // class java/lang/StringBuffer
+        30: dup
+        31: invokespecial #139                // Method java/lang/StringBuffer."<init>":()V
+        34: ldc           #149                // String c_
+        36: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        39: iload         4
+        41: invokestatic  #137                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+        44: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        47: ldc           #150                // String _code
+        49: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        52: invokevirtual #143                // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        55: invokevirtual #151                // Method JAD:(Ljava/lang/String;)Ljava/lang/String;
+        58: dup
+        59: astore_2
+        60: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        63: aload_0
+        64: new           #138                // class java/lang/StringBuffer
+        67: dup
+        68: invokespecial #139                // Method java/lang/StringBuffer."<init>":()V
+        71: ldc           #149                // String c_
+        73: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        76: iload         4
+        78: invokestatic  #137                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+        81: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        84: ldc           #152                // String _name
+        86: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        89: invokevirtual #143                // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        92: invokevirtual #151                // Method JAD:(Ljava/lang/String;)Ljava/lang/String;
+        95: dup
+        96: astore_3
+        97: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       100: invokevirtual #143                // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+       103: ldc           #64                 // String
+       105: invokevirtual #153                // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+       108: ifeq          217
+       111: iconst_m1
+       112: istore        6
+       114: aconst_null
+       115: aload_0
+       116: aload_1
+       117: aload_3
+       118: aload_2
+       119: invokevirtual #154                // Method findMappedCountry_in_CFG:([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LGlomoReg/GlomoCountry;
+       122: dup
+       123: astore        5
+       125: if_acmpeq     135
+       128: aload         5
+       130: invokevirtual #117                // Method id_int:()I
+       133: istore        6
+       135: aload_3
+       136: ldc           #64                 // String
+       138: invokevirtual #153                // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+       141: ifne          162
+       144: aload         5
+       146: ifnull        157
+       149: aload         5
+       151: invokevirtual #118                // Method name:()Ljava/lang/String;
+       154: goto          158
+       157: aload_2
+       158: astore_3
+       159: goto          186
+       162: aload_2
+       163: ldc           #64                 // String
+       165: invokevirtual #153                // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+       168: ifne          186
+       171: aload         5
+       173: ifnull        184
+       176: aload         5
+       178: invokevirtual #119                // Method code:()Ljava/lang/String;
+       181: goto          185
+       184: aload_3
+       185: astore_2
+       186: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+       189: aload_0
+       190: iload         4
+       192: iload         6
+       194: aload_3
+       195: aload_2
+       196: invokevirtual #120                // Method addCountry:(IILjava/lang/String;Ljava/lang/String;)I
+       199: invokevirtual #131                // Method java/util/Vector.elementAt:(I)Ljava/lang/Object;
+       202: checkcast     #124                // class GlomoReg/GlomoCountry$GlomoCountryShort
+       205: iload         6
+       207: invokevirtual #155                // Method GlomoReg/GlomoCountry$GlomoCountryShort.sec_id:(I)I
+       210: pop
+       211: iinc          4, 1
+       214: goto          19
+       217: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+       220: invokevirtual #122                // Method java/util/Vector.size:()I
+       223: ireturn
+      StackMap: number_of_entries = 9
+        frame_type = 255 offset = 19
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int ]
+          stack = []
+        frame_type = 255 offset = 135
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int, class GlomoReg/GlomoCountry, int ]
+          stack = []
+        frame_type = 255 offset = 157
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int, class GlomoReg/GlomoCountry, int ]
+          stack = []
+        frame_type = 255 offset = 158
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int, class GlomoReg/GlomoCountry, int ]
+          stack = [ class java/lang/String ]
+        frame_type = 255 offset = 162
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int, class GlomoReg/GlomoCountry, int ]
+          stack = []
+        frame_type = 255 offset = 184
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int, class GlomoReg/GlomoCountry, int ]
+          stack = []
+        frame_type = 255 offset = 185
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int, class GlomoReg/GlomoCountry, int ]
+          stack = [ class java/lang/String ]
+        frame_type = 255 offset = 186
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int, class GlomoReg/GlomoCountry, int ]
+          stack = []
+        frame_type = 255 offset = 217
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int ]
+          stack = []
+
+  public final int readCountriesList_from_CFG(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=4, locals=6, args_size=2
+         0: new           #156                // class GlomoReg/GlomoCountry
+         3: dup
+         4: invokespecial #157                // Method "<init>":()V
+         7: astore_2
+         8: aload_0
+         9: invokevirtual #148                // Method clearCountries:()V
+        12: aload_0
+        13: invokevirtual #158                // Method clearMaps:()V
+        16: iconst_1
+        17: istore        4
+        19: iload         4
+        21: istore        5
+        23: iload         5
+        25: aload_1
+        26: arraylength
+        27: if_icmpge     74
+        30: ldc           #159                // String ;
+        32: aload_1
+        33: iload         5
+        35: aaload
+        36: invokestatic  #57                 // Method GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+        39: astore_3
+        40: aload_2
+        41: iload         5
+        43: aload_3
+        44: invokevirtual #160                // Method readFromArray:(I[Ljava/lang/String;)LGlomoReg/GlomoCountry;
+        47: pop
+        48: aload_3
+        49: arraylength
+        50: iconst_1
+        51: if_icmple     68
+        54: aload_0
+        55: aload_0
+        56: aload_2
+        57: aload_2
+        58: invokevirtual #117                // Method id_int:()I
+        61: invokevirtual #161                // Method addCountry:(LGlomoReg/GlomoCountry;I)I
+        64: invokevirtual #162                // Method mapCountry:(I)I
+        67: pop
+        68: iinc          5, 1
+        71: goto          23
+        74: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+        77: invokevirtual #122                // Method java/util/Vector.size:()I
+        80: ireturn
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 23
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class GlomoReg/GlomoCountry, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 68
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", int, int ]
+          stack = []
+        frame_type = 255 offset = 74
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class GlomoReg/GlomoCountry, top, int, int ]
+          stack = []
+
+  public final int readCountriesList(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: invokestatic  #129                // Method GlomoReg/GlomoConfig.is_JAD_config:()Z
+         3: ifeq          12
+         6: aload_0
+         7: aload_1
+         8: invokevirtual #163                // Method readCountriesList_from_JAD:([Ljava/lang/String;)I
+        11: ireturn
+        12: aload_0
+        13: aload_1
+        14: invokevirtual #147                // Method readCountriesList_from_CFG:([Ljava/lang/String;)I
+        17: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 12
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;" ]
+          stack = []
+
+  public final GlomoReg.GlomoCountry findMappedCountry_in_CFG(java.lang.String[], java.lang.String, java.lang.String);
+    descriptor: ([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LGlomoReg/GlomoCountry;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=5, args_size=4
+         0: iconst_m1
+         1: istore        4
+         3: aload_3
+         4: ldc           #64                 // String
+         6: invokevirtual #153                // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+         9: ifeq          40
+        12: getstatic     #135                // Field countriesCodesList:Ljava/util/Hashtable;
+        15: aload_3
+        16: invokevirtual #164                // Method java/util/Hashtable.containsKey:(Ljava/lang/Object;)Z
+        19: ifeq          40
+        22: getstatic     #135                // Field countriesCodesList:Ljava/util/Hashtable;
+        25: aload_3
+        26: invokevirtual #144                // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        29: checkcast     #128                // class java/lang/Integer
+        32: invokevirtual #165                // Method java/lang/Integer.intValue:()I
+        35: istore        4
+        37: goto          74
+        40: aload_2
+        41: ldc           #64                 // String
+        43: invokevirtual #153                // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        46: ifeq          74
+        49: getstatic     #132                // Field countriesNamesList:Ljava/util/Hashtable;
+        52: aload_2
+        53: invokevirtual #164                // Method java/util/Hashtable.containsKey:(Ljava/lang/Object;)Z
+        56: ifeq          74
+        59: getstatic     #132                // Field countriesNamesList:Ljava/util/Hashtable;
+        62: aload_2
+        63: invokevirtual #144                // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        66: checkcast     #128                // class java/lang/Integer
+        69: invokevirtual #165                // Method java/lang/Integer.intValue:()I
+        72: istore        4
+        74: iload         4
+        76: iflt          87
+        79: aload_0
+        80: aload_1
+        81: iload         4
+        83: invokevirtual #166                // Method readCountry_from_CFG:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+        86: areturn
+        87: aconst_null
+        88: areturn
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 40
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int ]
+          stack = []
+        frame_type = 255 offset = 74
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int ]
+          stack = []
+        frame_type = 255 offset = 87
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class java/lang/String, class java/lang/String, int ]
+          stack = []
+
+  public final GlomoReg.GlomoCountry$GlomoCountryShort getCountry_from_countriesList_by_id(int);
+    descriptor: (I)LGlomoReg/GlomoCountry$GlomoCountryShort;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=5, locals=2, args_size=2
+         0: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+         3: getstatic     #127                // Field countriesIdList:Ljava/util/Hashtable;
+         6: new           #128                // class java/lang/Integer
+         9: dup
+        10: iload_1
+        11: invokespecial #130                // Method java/lang/Integer."<init>":(I)V
+        14: invokevirtual #144                // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        17: checkcast     #128                // class java/lang/Integer
+        20: invokevirtual #165                // Method java/lang/Integer.intValue:()I
+        23: invokevirtual #131                // Method java/util/Vector.elementAt:(I)Ljava/lang/Object;
+        26: checkcast     #124                // class GlomoReg/GlomoCountry$GlomoCountryShort
+        29: areturn
+
+  public final GlomoReg.GlomoCountry readCountry_from_JAD(java.lang.String[], int);
+    descriptor: ([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=6, locals=8, args_size=3
+         0: iload_2
+         1: ifge          6
+         4: aconst_null
+         5: areturn
+         6: aload_0
+         7: aload_1
+         8: aload_0
+         9: iload_2
+        10: invokevirtual #167                // Method getCountry_from_countriesList_by_id:(I)LGlomoReg/GlomoCountry$GlomoCountryShort;
+        13: invokevirtual #168                // Method GlomoReg/GlomoCountry$GlomoCountryShort.sec_id:()I
+        16: invokevirtual #166                // Method readCountry_from_CFG:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+        19: astore_3
+        20: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+        23: new           #138                // class java/lang/StringBuffer
+        26: dup
+        27: invokespecial #139                // Method java/lang/StringBuffer."<init>":()V
+        30: ldc           #169                // String JAD_
+        32: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        35: invokestatic  #142                // Method GlomoReg/GlomoConfig.version:()Ljava/lang/String;
+        38: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        41: invokevirtual #143                // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        44: invokevirtual #144                // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        47: checkcast     #145                // class "[Ljava/lang/String;"
+        50: checkcast     #145                // class "[Ljava/lang/String;"
+        53: astore        4
+        55: getstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+        58: new           #138                // class java/lang/StringBuffer
+        61: dup
+        62: invokespecial #139                // Method java/lang/StringBuffer."<init>":()V
+        65: ldc           #140                // String CFG_
+        67: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        70: invokestatic  #142                // Method GlomoReg/GlomoConfig.version:()Ljava/lang/String;
+        73: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+        76: invokevirtual #143                // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+        79: invokevirtual #144                // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        82: checkcast     #145                // class "[Ljava/lang/String;"
+        85: checkcast     #145                // class "[Ljava/lang/String;"
+        88: astore        5
+        90: iconst_0
+        91: istore        6
+        93: iload         6
+        95: aload         4
+        97: arraylength
+        98: if_icmpge     189
+       101: aload_0
+       102: new           #138                // class java/lang/StringBuffer
+       105: dup
+       106: invokespecial #139                // Method java/lang/StringBuffer."<init>":()V
+       109: ldc           #149                // String c_
+       111: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       114: getstatic     #127                // Field countriesIdList:Ljava/util/Hashtable;
+       117: new           #128                // class java/lang/Integer
+       120: dup
+       121: iload_2
+       122: invokespecial #130                // Method java/lang/Integer."<init>":(I)V
+       125: invokevirtual #144                // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       128: checkcast     #128                // class java/lang/Integer
+       131: invokevirtual #165                // Method java/lang/Integer.intValue:()I
+       134: invokestatic  #137                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+       137: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       140: ldc           #170                // String _
+       142: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       145: aload         4
+       147: iload         6
+       149: aaload
+       150: invokevirtual #141                // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+       153: invokevirtual #143                // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+       156: invokevirtual #151                // Method JAD:(Ljava/lang/String;)Ljava/lang/String;
+       159: astore        7
+       161: aload         7
+       163: ldc           #64                 // String
+       165: invokevirtual #153                // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+       168: ifeq          183
+       171: aload_3
+       172: aload         5
+       174: iload         6
+       176: aaload
+       177: aload         7
+       179: invokevirtual #116                // Method info:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       182: pop
+       183: iinc          6, 1
+       186: goto          93
+       189: aload_3
+       190: areturn
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 6
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 255 offset = 93
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", int, class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 255 offset = 183
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", int, class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int, class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 189
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", int, class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int ]
+          stack = []
+
+  public final GlomoReg.GlomoCountry readCountry_from_CFG(java.lang.String[], int);
+    descriptor: ([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=5, locals=4, args_size=3
+         0: iload_2
+         1: aload_1
+         2: arraylength
+         3: if_icmpge     10
+         6: iload_2
+         7: ifge          12
+        10: aconst_null
+        11: areturn
+        12: new           #156                // class GlomoReg/GlomoCountry
+        15: dup
+        16: invokespecial #157                // Method "<init>":()V
+        19: astore_3
+        20: aload_3
+        21: aload_0
+        22: getfield      #171                // Field mid:Ljavax/microedition/midlet/MIDlet;
+        25: invokevirtual #172                // Method init:(Ljavax/microedition/midlet/MIDlet;)V
+        28: aload_3
+        29: iload_2
+        30: ldc           #159                // String ;
+        32: aload_1
+        33: iload_2
+        34: aaload
+        35: invokestatic  #57                 // Method GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+        38: invokevirtual #160                // Method readFromArray:(I[Ljava/lang/String;)LGlomoReg/GlomoCountry;
+        41: pop
+        42: aload_3
+        43: areturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 10
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 255 offset = 12
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", int ]
+          stack = []
+
+  public final GlomoReg.GlomoCountry readCountry_by_id(java.lang.String[], int);
+    descriptor: ([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: invokestatic  #129                // Method GlomoReg/GlomoConfig.is_JAD_config:()Z
+         3: ifeq          13
+         6: aload_0
+         7: aload_1
+         8: iload_2
+         9: invokevirtual #173                // Method readCountry_from_JAD:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+        12: areturn
+        13: aload_0
+        14: aload_1
+        15: iload_2
+        16: invokevirtual #166                // Method readCountry_from_CFG:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+        19: areturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 13
+          locals = [ class GlomoReg/GlomoCountry, class "[Ljava/lang/String;", int ]
+          stack = []
+
+  public static final int readCountry_ID_by_NUM(int);
+    descriptor: (I)I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: iload_0
+         1: iflt          14
+         4: iload_0
+         5: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+         8: invokevirtual #122                // Method java/util/Vector.size:()I
+        11: if_icmplt     16
+        14: iconst_m1
+        15: ireturn
+        16: invokestatic  #129                // Method GlomoReg/GlomoConfig.is_JAD_config:()Z
+        19: ifeq          38
+        22: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+        25: iload_0
+        26: invokevirtual #131                // Method java/util/Vector.elementAt:(I)Ljava/lang/Object;
+        29: checkcast     #124                // class GlomoReg/GlomoCountry$GlomoCountryShort
+        32: invokevirtual #168                // Method GlomoReg/GlomoCountry$GlomoCountryShort.sec_id:()I
+        35: goto          51
+        38: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+        41: iload_0
+        42: invokevirtual #131                // Method java/util/Vector.elementAt:(I)Ljava/lang/Object;
+        45: checkcast     #124                // class GlomoReg/GlomoCountry$GlomoCountryShort
+        48: invokevirtual #134                // Method GlomoReg/GlomoCountry$GlomoCountryShort.id:()I
+        51: ireturn
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 14
+          locals = [ int ]
+          stack = []
+        frame_type = 255 offset = 16
+          locals = [ int ]
+          stack = []
+        frame_type = 255 offset = 38
+          locals = [ int ]
+          stack = []
+        frame_type = 255 offset = 51
+          locals = [ int ]
+          stack = [ int ]
+
+  public static final int readCountry_NUM_by_ID(int);
+    descriptor: (I)I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=4, locals=2, args_size=1
+         0: getstatic     #127                // Field countriesIdList:Ljava/util/Hashtable;
+         3: new           #128                // class java/lang/Integer
+         6: dup
+         7: iload_0
+         8: invokespecial #130                // Method java/lang/Integer."<init>":(I)V
+        11: invokevirtual #144                // Method java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        14: checkcast     #128                // class java/lang/Integer
+        17: astore_1
+        18: aload_1
+        19: ifnonnull     26
+        22: iconst_m1
+        23: goto          30
+        26: aload_1
+        27: invokevirtual #165                // Method java/lang/Integer.intValue:()I
+        30: ireturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 26
+          locals = [ int, class java/lang/Integer ]
+          stack = []
+        frame_type = 255 offset = 30
+          locals = [ int, class java/lang/Integer ]
+          stack = [ int ]
+
+  public final void clearCountries();
+    descriptor: ()V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: getstatic     #121                // Field countriesList:Ljava/util/Vector;
+         3: iconst_0
+         4: invokevirtual #123                // Method java/util/Vector.setSize:(I)V
+         7: getstatic     #127                // Field countriesIdList:Ljava/util/Hashtable;
+        10: invokevirtual #174                // Method java/util/Hashtable.clear:()V
+        13: return
+
+  public final void clearMaps();
+    descriptor: ()V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: getstatic     #135                // Field countriesCodesList:Ljava/util/Hashtable;
+         3: invokevirtual #174                // Method java/util/Hashtable.clear:()V
+         6: getstatic     #132                // Field countriesNamesList:Ljava/util/Hashtable;
+         9: invokevirtual #174                // Method java/util/Hashtable.clear:()V
+        12: return
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: new           #175                // class java/util/Vector
+         3: dup
+         4: iconst_0
+         5: invokespecial #176                // Method java/util/Vector."<init>":(I)V
+         8: putstatic     #121                // Field countriesList:Ljava/util/Vector;
+        11: new           #177                // class java/util/Hashtable
+        14: dup
+        15: iconst_0
+        16: invokespecial #178                // Method java/util/Hashtable."<init>":(I)V
+        19: putstatic     #127                // Field countriesIdList:Ljava/util/Hashtable;
+        22: new           #177                // class java/util/Hashtable
+        25: dup
+        26: iconst_0
+        27: invokespecial #178                // Method java/util/Hashtable."<init>":(I)V
+        30: putstatic     #132                // Field countriesNamesList:Ljava/util/Hashtable;
+        33: new           #177                // class java/util/Hashtable
+        36: dup
+        37: iconst_0
+        38: invokespecial #178                // Method java/util/Hashtable."<init>":(I)V
+        41: putstatic     #135                // Field countriesCodesList:Ljava/util/Hashtable;
+        44: new           #177                // class java/util/Hashtable
+        47: dup
+        48: iconst_4
+        49: invokespecial #178                // Method java/util/Hashtable."<init>":(I)V
+        52: putstatic     #51                 // Field CntryFieldsOrder:Ljava/util/Hashtable;
+        55: return
+}
+InnerClasses:
+  public final #180= #124 of #156;        // GlomoCountryShort=class GlomoReg/GlomoCountry$GlomoCountryShort of class GlomoReg/GlomoCountry

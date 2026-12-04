@@ -1,0 +1,502 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/GlomoReg/GlomoConfig.class
+  Last modified Dec 4, 2026; size 2856 bytes
+  SHA-256 checksum dbb1dacdae314c31e3cc83e063012a39f688ee11195cf0d23508bd330fe76fc8
+public class GlomoReg.GlomoConfig implements GlomoReg.GlomoConstants
+  minor version: 0
+  major version: 47
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #43                         // GlomoReg/GlomoConfig
+  super_class: #44                        // java/lang/Object
+  interfaces: 1, fields: 8, methods: 14, attributes: 0
+Constant pool:
+    #1 = Methodref          #44.#84       // java/lang/Object."<init>":()V
+    #2 = Fieldref           #43.#85       // GlomoReg/GlomoConfig.mid:Ljavax/microedition/midlet/MIDlet;
+    #3 = Fieldref           #43.#86       // GlomoReg/GlomoConfig.distInfo:LGlomoReg/GlomoDistributer;
+    #4 = Methodref          #38.#87       // GlomoReg/GlomoDistributer.init:(Ljavax/microedition/midlet/MIDlet;)V
+    #5 = Fieldref           #43.#88       // GlomoReg/GlomoConfig.countryInfo:LGlomoReg/GlomoCountry;
+    #6 = Methodref          #40.#87       // GlomoReg/GlomoCountry.init:(Ljavax/microedition/midlet/MIDlet;)V
+    #7 = Fieldref           #43.#89       // GlomoReg/GlomoConfig._version:Ljava/lang/String;
+    #8 = Methodref          #90.#91       // java/lang/Integer.parseInt:(Ljava/lang/String;)I
+    #9 = Methodref          #38.#92       // GlomoReg/GlomoDistributer.smsKeyVersion:()Ljava/lang/String;
+   #10 = Fieldref           #43.#93       // GlomoReg/GlomoConfig._cfgContents:[Ljava/lang/String;
+   #11 = String             #94           // /glomo.cfg
+   #12 = Methodref          #95.#96       // GlomoReg/GlomoUtil.readResourceAsArr:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)[Ljava/lang/String;
+   #13 = Fieldref           #43.#97       // GlomoReg/GlomoConfig._cfgContents_usage_count:I
+   #14 = Methodref          #43.#98       // GlomoReg/GlomoConfig.cfgContents:()[Ljava/lang/String;
+   #15 = Methodref          #40.#99       // GlomoReg/GlomoCountry.readCountry_ID_by_NUM:(I)I
+   #16 = Methodref          #40.#100      // GlomoReg/GlomoCountry.readCountry_by_id:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+   #17 = Methodref          #43.#101      // GlomoReg/GlomoConfig.release_cfgContents:()V
+   #18 = Methodref          #43.#102      // GlomoReg/GlomoConfig.setCountry:(LGlomoReg/GlomoCountry;)Z
+   #19 = Methodref          #40.#103      // GlomoReg/GlomoCountry.id_int:()I
+   #20 = Methodref          #40.#104      // GlomoReg/GlomoCountry.readCountry_NUM_by_ID:(I)I
+   #21 = Methodref          #105.#106     // GlomoReg/GlomoRMS.CurrentCountry:(I)I
+   #22 = String             #107          // -1
+   #23 = Methodref          #40.#108      // GlomoReg/GlomoCountry.id:(Ljava/lang/String;)Ljava/lang/String;
+   #24 = Methodref          #105.#109     // GlomoReg/GlomoRMS.CurrentCountry:()I
+   #25 = Methodref          #43.#110      // GlomoReg/GlomoConfig.readConfig:(I)Z
+   #26 = String             #111          // ;
+   #27 = Methodref          #95.#112      // GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+   #28 = Methodref          #43.#113      // GlomoReg/GlomoConfig.readCfgVersion:()Ljava/lang/String;
+   #29 = Methodref          #38.#114      // GlomoReg/GlomoDistributer.readConfig_from_CFG:([Ljava/lang/String;)V
+   #30 = Methodref          #40.#115      // GlomoReg/GlomoCountry.readCountriesList:([Ljava/lang/String;)I
+   #31 = Methodref          #43.#116      // GlomoReg/GlomoConfig.setCountry:(I)Z
+   #32 = String             #117          // c_0_code
+   #33 = Methodref          #95.#118      // GlomoReg/GlomoUtil.JAD:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+   #34 = String             #119          //
+   #35 = Methodref          #120.#121     // java/lang/String.compareTo:(Ljava/lang/String;)I
+   #36 = String             #122          // c_0_name
+   #37 = String             #123          // 0
+   #38 = Class              #124          // GlomoReg/GlomoDistributer
+   #39 = Methodref          #38.#84       // GlomoReg/GlomoDistributer."<init>":()V
+   #40 = Class              #125          // GlomoReg/GlomoCountry
+   #41 = Methodref          #40.#84       // GlomoReg/GlomoCountry."<init>":()V
+   #42 = Fieldref           #43.#126      // GlomoReg/GlomoConfig._sms_key_version:Ljava/lang/String;
+   #43 = Class              #128          // GlomoReg/GlomoConfig
+   #44 = Class              #129          // java/lang/Object
+   #45 = Class              #130          // GlomoReg/GlomoConstants
+   #46 = Utf8               _version
+   #47 = Utf8               Ljava/lang/String;
+   #48 = Utf8               distInfo
+   #49 = Utf8               LGlomoReg/GlomoDistributer;
+   #50 = Utf8               countryInfo
+   #51 = Utf8               LGlomoReg/GlomoCountry;
+   #52 = Utf8               cfgScheme
+   #53 = Utf8               I
+   #54 = Utf8               ConstantValue
+   #55 = Integer            1
+   #56 = Utf8               mid
+   #57 = Utf8               Ljavax/microedition/midlet/MIDlet;
+   #58 = Utf8               _sms_key_version
+   #59 = Utf8               _cfgContents
+   #60 = Utf8               [Ljava/lang/String;
+   #61 = Utf8               _cfgContents_usage_count
+   #62 = Utf8               <init>
+   #63 = Utf8               (Ljavax/microedition/midlet/MIDlet;)V
+   #64 = Utf8               Code
+   #65 = Utf8               version
+   #66 = Utf8               ()Ljava/lang/String;
+   #67 = Utf8               versionInt
+   #68 = Utf8               ()I
+   #69 = Utf8               version_is
+   #70 = Utf8               (Ljava/lang/String;)Z
+   #71 = Utf8               sms_key_version
+   #72 = Utf8               cfgContents
+   #73 = Utf8               ()[Ljava/lang/String;
+   #74 = Utf8               release_cfgContents
+   #75 = Utf8               ()V
+   #76 = Utf8               setCountry
+   #77 = Utf8               (I)Z
+   #78 = Utf8               (LGlomoReg/GlomoCountry;)Z
+   #79 = Utf8               readConfig
+   #80 = Utf8               ()Z
+   #81 = Utf8               readCfgVersion
+   #82 = Utf8               is_JAD_config
+   #83 = Utf8               <clinit>
+   #84 = NameAndType        #62:#75       // "<init>":()V
+   #85 = NameAndType        #56:#57       // mid:Ljavax/microedition/midlet/MIDlet;
+   #86 = NameAndType        #48:#49       // distInfo:LGlomoReg/GlomoDistributer;
+   #87 = NameAndType        #131:#63      // init:(Ljavax/microedition/midlet/MIDlet;)V
+   #88 = NameAndType        #50:#51       // countryInfo:LGlomoReg/GlomoCountry;
+   #89 = NameAndType        #46:#47       // _version:Ljava/lang/String;
+   #90 = Class              #132          // java/lang/Integer
+   #91 = NameAndType        #133:#134     // parseInt:(Ljava/lang/String;)I
+   #92 = NameAndType        #135:#66      // smsKeyVersion:()Ljava/lang/String;
+   #93 = NameAndType        #59:#60       // _cfgContents:[Ljava/lang/String;
+   #94 = Utf8               /glomo.cfg
+   #95 = Class              #136          // GlomoReg/GlomoUtil
+   #96 = NameAndType        #137:#138     // readResourceAsArr:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)[Ljava/lang/String;
+   #97 = NameAndType        #61:#53       // _cfgContents_usage_count:I
+   #98 = NameAndType        #72:#73       // cfgContents:()[Ljava/lang/String;
+   #99 = NameAndType        #139:#140     // readCountry_ID_by_NUM:(I)I
+  #100 = NameAndType        #141:#142     // readCountry_by_id:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+  #101 = NameAndType        #74:#75       // release_cfgContents:()V
+  #102 = NameAndType        #76:#78       // setCountry:(LGlomoReg/GlomoCountry;)Z
+  #103 = NameAndType        #143:#68      // id_int:()I
+  #104 = NameAndType        #144:#140     // readCountry_NUM_by_ID:(I)I
+  #105 = Class              #145          // GlomoReg/GlomoRMS
+  #106 = NameAndType        #146:#140     // CurrentCountry:(I)I
+  #107 = Utf8               -1
+  #108 = NameAndType        #147:#148     // id:(Ljava/lang/String;)Ljava/lang/String;
+  #109 = NameAndType        #146:#68      // CurrentCountry:()I
+  #110 = NameAndType        #79:#77       // readConfig:(I)Z
+  #111 = Utf8               ;
+  #112 = NameAndType        #149:#150     // split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+  #113 = NameAndType        #81:#66       // readCfgVersion:()Ljava/lang/String;
+  #114 = NameAndType        #151:#152     // readConfig_from_CFG:([Ljava/lang/String;)V
+  #115 = NameAndType        #153:#154     // readCountriesList:([Ljava/lang/String;)I
+  #116 = NameAndType        #76:#77       // setCountry:(I)Z
+  #117 = Utf8               c_0_code
+  #118 = NameAndType        #155:#156     // JAD:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+  #119 = Utf8
+  #120 = Class              #157          // java/lang/String
+  #121 = NameAndType        #158:#134     // compareTo:(Ljava/lang/String;)I
+  #122 = Utf8               c_0_name
+  #123 = Utf8               0
+  #124 = Utf8               GlomoReg/GlomoDistributer
+  #125 = Utf8               GlomoReg/GlomoCountry
+  #126 = NameAndType        #58:#47       // _sms_key_version:Ljava/lang/String;
+  #127 = Class              #60           // "[Ljava/lang/String;"
+  #128 = Utf8               GlomoReg/GlomoConfig
+  #129 = Utf8               java/lang/Object
+  #130 = Utf8               GlomoReg/GlomoConstants
+  #131 = Utf8               init
+  #132 = Utf8               java/lang/Integer
+  #133 = Utf8               parseInt
+  #134 = Utf8               (Ljava/lang/String;)I
+  #135 = Utf8               smsKeyVersion
+  #136 = Utf8               GlomoReg/GlomoUtil
+  #137 = Utf8               readResourceAsArr
+  #138 = Utf8               (Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)[Ljava/lang/String;
+  #139 = Utf8               readCountry_ID_by_NUM
+  #140 = Utf8               (I)I
+  #141 = Utf8               readCountry_by_id
+  #142 = Utf8               ([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+  #143 = Utf8               id_int
+  #144 = Utf8               readCountry_NUM_by_ID
+  #145 = Utf8               GlomoReg/GlomoRMS
+  #146 = Utf8               CurrentCountry
+  #147 = Utf8               id
+  #148 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #149 = Utf8               split
+  #150 = Utf8               (Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+  #151 = Utf8               readConfig_from_CFG
+  #152 = Utf8               ([Ljava/lang/String;)V
+  #153 = Utf8               readCountriesList
+  #154 = Utf8               ([Ljava/lang/String;)I
+  #155 = Utf8               JAD
+  #156 = Utf8               (Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+  #157 = Utf8               java/lang/String
+  #158 = Utf8               compareTo
+  #159 = Utf8               StackMap
+{
+  private static java.lang.String _version;
+    descriptor: Ljava/lang/String;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  public static GlomoReg.GlomoDistributer distInfo;
+    descriptor: LGlomoReg/GlomoDistributer;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+
+  public static GlomoReg.GlomoCountry countryInfo;
+    descriptor: LGlomoReg/GlomoCountry;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+
+  public static final int cfgScheme;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 1
+
+  private static javax.microedition.midlet.MIDlet mid;
+    descriptor: Ljavax/microedition/midlet/MIDlet;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static java.lang.String _sms_key_version;
+    descriptor: Ljava/lang/String;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static java.lang.String[] _cfgContents;
+    descriptor: [Ljava/lang/String;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static int _cfgContents_usage_count;
+    descriptor: I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  public GlomoReg.GlomoConfig(javax.microedition.midlet.MIDlet);
+    descriptor: (Ljavax/microedition/midlet/MIDlet;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_1
+         5: putstatic     #2                  // Field mid:Ljavax/microedition/midlet/MIDlet;
+         8: getstatic     #3                  // Field distInfo:LGlomoReg/GlomoDistributer;
+        11: aload_1
+        12: invokevirtual #4                  // Method GlomoReg/GlomoDistributer.init:(Ljavax/microedition/midlet/MIDlet;)V
+        15: getstatic     #5                  // Field countryInfo:LGlomoReg/GlomoCountry;
+        18: aload_1
+        19: invokevirtual #6                  // Method GlomoReg/GlomoCountry.init:(Ljavax/microedition/midlet/MIDlet;)V
+        22: return
+
+  public static java.lang.String version();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #7                  // Field _version:Ljava/lang/String;
+         3: areturn
+
+  public static int versionInt();
+    descriptor: ()I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #7                  // Field _version:Ljava/lang/String;
+         3: invokestatic  #8                  // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+         6: ireturn
+
+  public static boolean version_is(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getstatic     #7                  // Field _version:Ljava/lang/String;
+         4: if_acmpne     11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 11
+          locals = [ class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 12
+          locals = [ class java/lang/String ]
+          stack = [ int ]
+
+  public static java.lang.String sms_key_version();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #3                  // Field distInfo:LGlomoReg/GlomoDistributer;
+         3: invokevirtual #9                  // Method GlomoReg/GlomoDistributer.smsKeyVersion:()Ljava/lang/String;
+         6: areturn
+
+  public static java.lang.String[] cfgContents();
+    descriptor: ()[Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: getstatic     #10                 // Field _cfgContents:[Ljava/lang/String;
+         3: ifnonnull     21
+         6: getstatic     #2                  // Field mid:Ljavax/microedition/midlet/MIDlet;
+         9: ldc           #11                 // String /glomo.cfg
+        11: invokestatic  #12                 // Method GlomoReg/GlomoUtil.readResourceAsArr:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)[Ljava/lang/String;
+        14: putstatic     #10                 // Field _cfgContents:[Ljava/lang/String;
+        17: iconst_0
+        18: putstatic     #13                 // Field _cfgContents_usage_count:I
+        21: getstatic     #13                 // Field _cfgContents_usage_count:I
+        24: iconst_1
+        25: iadd
+        26: putstatic     #13                 // Field _cfgContents_usage_count:I
+        29: getstatic     #10                 // Field _cfgContents:[Ljava/lang/String;
+        32: areturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 21
+          locals = []
+          stack = []
+
+  public static void release_cfgContents();
+    descriptor: ()V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: getstatic     #10                 // Field _cfgContents:[Ljava/lang/String;
+         3: ifnull        14
+         6: getstatic     #13                 // Field _cfgContents_usage_count:I
+         9: iconst_1
+        10: isub
+        11: putstatic     #13                 // Field _cfgContents_usage_count:I
+        14: getstatic     #13                 // Field _cfgContents_usage_count:I
+        17: ifne          28
+        20: aconst_null
+        21: putstatic     #10                 // Field _cfgContents:[Ljava/lang/String;
+        24: iconst_0
+        25: putstatic     #13                 // Field _cfgContents_usage_count:I
+        28: return
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 14
+          locals = []
+          stack = []
+        frame_type = 255 offset = 28
+          locals = []
+          stack = []
+
+  public final boolean setCountry(int);
+    descriptor: (I)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=2
+         0: iload_1
+         1: ifge          6
+         4: iconst_0
+         5: ireturn
+         6: getstatic     #5                  // Field countryInfo:LGlomoReg/GlomoCountry;
+         9: invokestatic  #14                 // Method cfgContents:()[Ljava/lang/String;
+        12: iload_1
+        13: invokestatic  #15                 // Method GlomoReg/GlomoCountry.readCountry_ID_by_NUM:(I)I
+        16: invokevirtual #16                 // Method GlomoReg/GlomoCountry.readCountry_by_id:([Ljava/lang/String;I)LGlomoReg/GlomoCountry;
+        19: astore_2
+        20: invokestatic  #17                 // Method release_cfgContents:()V
+        23: aload_0
+        24: aload_2
+        25: invokevirtual #18                 // Method setCountry:(LGlomoReg/GlomoCountry;)Z
+        28: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 6
+          locals = [ class GlomoReg/GlomoConfig, int ]
+          stack = []
+
+  public final boolean setCountry(GlomoReg.GlomoCountry);
+    descriptor: (LGlomoReg/GlomoCountry;)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: ifnonnull     8
+         4: iconst_m1
+         5: goto          15
+         8: aload_1
+         9: invokevirtual #19                 // Method GlomoReg/GlomoCountry.id_int:()I
+        12: invokestatic  #20                 // Method GlomoReg/GlomoCountry.readCountry_NUM_by_ID:(I)I
+        15: invokestatic  #21                 // Method GlomoReg/GlomoRMS.CurrentCountry:(I)I
+        18: pop
+        19: aload_1
+        20: ifnull        30
+        23: aload_1
+        24: putstatic     #5                  // Field countryInfo:LGlomoReg/GlomoCountry;
+        27: goto          39
+        30: getstatic     #5                  // Field countryInfo:LGlomoReg/GlomoCountry;
+        33: ldc           #22                 // String -1
+        35: invokevirtual #23                 // Method GlomoReg/GlomoCountry.id:(Ljava/lang/String;)Ljava/lang/String;
+        38: pop
+        39: invokestatic  #24                 // Method GlomoReg/GlomoRMS.CurrentCountry:()I
+        42: iconst_m1
+        43: if_icmpeq     50
+        46: iconst_1
+        47: goto          51
+        50: iconst_0
+        51: ireturn
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 8
+          locals = [ class GlomoReg/GlomoConfig, class GlomoReg/GlomoCountry ]
+          stack = []
+        frame_type = 255 offset = 15
+          locals = [ class GlomoReg/GlomoConfig, class GlomoReg/GlomoCountry ]
+          stack = [ int ]
+        frame_type = 255 offset = 30
+          locals = [ class GlomoReg/GlomoConfig, class GlomoReg/GlomoCountry ]
+          stack = []
+        frame_type = 255 offset = 39
+          locals = [ class GlomoReg/GlomoConfig, class GlomoReg/GlomoCountry ]
+          stack = []
+        frame_type = 255 offset = 50
+          locals = [ class GlomoReg/GlomoConfig, class GlomoReg/GlomoCountry ]
+          stack = []
+        frame_type = 255 offset = 51
+          locals = [ class GlomoReg/GlomoConfig, class GlomoReg/GlomoCountry ]
+          stack = [ int ]
+
+  public final boolean readConfig();
+    descriptor: ()Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokestatic  #24                 // Method GlomoReg/GlomoRMS.CurrentCountry:()I
+         4: invokevirtual #25                 // Method readConfig:(I)Z
+         7: ireturn
+
+  public final java.lang.String readCfgVersion();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=1, args_size=1
+         0: ldc           #26                 // String ;
+         2: invokestatic  #14                 // Method cfgContents:()[Ljava/lang/String;
+         5: iconst_0
+         6: aaload
+         7: invokestatic  #27                 // Method GlomoReg/GlomoUtil.split:(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+        10: iconst_0
+        11: aaload
+        12: putstatic     #7                  // Field _version:Ljava/lang/String;
+        15: invokestatic  #17                 // Method release_cfgContents:()V
+        18: getstatic     #7                  // Field _version:Ljava/lang/String;
+        21: areturn
+
+  public final boolean readConfig(int);
+    descriptor: (I)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=3, args_size=2
+         0: invokestatic  #14                 // Method cfgContents:()[Ljava/lang/String;
+         3: astore_2
+         4: aload_0
+         5: invokevirtual #28                 // Method readCfgVersion:()Ljava/lang/String;
+         8: pop
+         9: getstatic     #3                  // Field distInfo:LGlomoReg/GlomoDistributer;
+        12: aload_2
+        13: invokevirtual #29                 // Method GlomoReg/GlomoDistributer.readConfig_from_CFG:([Ljava/lang/String;)V
+        16: getstatic     #5                  // Field countryInfo:LGlomoReg/GlomoCountry;
+        19: aload_2
+        20: invokevirtual #30                 // Method GlomoReg/GlomoCountry.readCountriesList:([Ljava/lang/String;)I
+        23: iload_1
+        24: if_icmpgt     29
+        27: iconst_m1
+        28: istore_1
+        29: invokestatic  #17                 // Method release_cfgContents:()V
+        32: aload_0
+        33: iload_1
+        34: invokevirtual #31                 // Method setCountry:(I)Z
+        37: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 29
+          locals = [ class GlomoReg/GlomoConfig, int, class "[Ljava/lang/String;" ]
+          stack = []
+
+  public static final boolean is_JAD_config();
+    descriptor: ()Z
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=2, locals=0, args_size=0
+         0: getstatic     #2                  // Field mid:Ljavax/microedition/midlet/MIDlet;
+         3: ldc           #32                 // String c_0_code
+         5: invokestatic  #33                 // Method GlomoReg/GlomoUtil.JAD:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+         8: ldc           #34                 // String
+        10: invokevirtual #35                 // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        13: ifne          32
+        16: getstatic     #2                  // Field mid:Ljavax/microedition/midlet/MIDlet;
+        19: ldc           #36                 // String c_0_name
+        21: invokestatic  #33                 // Method GlomoReg/GlomoUtil.JAD:(Ljavax/microedition/midlet/MIDlet;Ljava/lang/String;)Ljava/lang/String;
+        24: ldc           #34                 // String
+        26: invokevirtual #35                 // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        29: ifeq          36
+        32: iconst_1
+        33: goto          37
+        36: iconst_0
+        37: ireturn
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 32
+          locals = []
+          stack = []
+        frame_type = 255 offset = 36
+          locals = []
+          stack = []
+        frame_type = 255 offset = 37
+          locals = []
+          stack = [ int ]
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: ldc           #37                 // String 0
+         2: putstatic     #7                  // Field _version:Ljava/lang/String;
+         5: new           #38                 // class GlomoReg/GlomoDistributer
+         8: dup
+         9: invokespecial #39                 // Method GlomoReg/GlomoDistributer."<init>":()V
+        12: putstatic     #3                  // Field distInfo:LGlomoReg/GlomoDistributer;
+        15: new           #40                 // class GlomoReg/GlomoCountry
+        18: dup
+        19: invokespecial #41                 // Method GlomoReg/GlomoCountry."<init>":()V
+        22: putstatic     #5                  // Field countryInfo:LGlomoReg/GlomoCountry;
+        25: ldc           #37                 // String 0
+        27: putstatic     #42                 // Field _sms_key_version:Ljava/lang/String;
+        30: iconst_0
+        31: putstatic     #13                 // Field _cfgContents_usage_count:I
+        34: return
+}

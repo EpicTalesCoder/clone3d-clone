@@ -1,0 +1,111 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/clone3d/analysis/recovered/t.class
+  Last modified Dec 4, 2026; size 656 bytes
+  SHA-256 checksum 02b012e7baf3e6d18b953aef624729eff17044ebe3b92d81cd1a4b2d11b01d83
+final class t implements javax.bluetooth.DiscoveryListener
+  minor version: 0
+  major version: 48
+  flags: (0x0030) ACC_FINAL, ACC_SUPER
+  this_class: #5                          // t
+  super_class: #1                         // java/lang/Object
+  interfaces: 1, fields: 1, methods: 5, attributes: 0
+Constant pool:
+   #1 = Class              #24            // java/lang/Object
+   #2 = Class              #25            // java/lang/Throwable
+   #3 = Class              #26            // javax/bluetooth/DiscoveryListener
+   #4 = Class              #27            // k
+   #5 = Class              #31            // t
+   #6 = Fieldref           #5.#10         // t.a:Ljavax/bluetooth/ServiceRecord;
+   #7 = Methodref          #1.#9          // java/lang/Object."<init>":()V
+   #8 = Methodref          #1.#11         // java/lang/Object.notify:()V
+   #9 = NameAndType        #18:#12        // "<init>":()V
+  #10 = NameAndType        #21:#20        // a:Ljavax/bluetooth/ServiceRecord;
+  #11 = NameAndType        #28:#12        // notify:()V
+  #12 = Utf8               ()V
+  #13 = Utf8               (I)V
+  #14 = Utf8               (II)V
+  #15 = Utf8               (I[Ljavax/bluetooth/ServiceRecord;)V
+  #16 = Utf8               (Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DeviceClass;)V
+  #17 = Utf8               (Lk;)V
+  #18 = Utf8               <init>
+  #19 = Utf8               Code
+  #20 = Utf8               Ljavax/bluetooth/ServiceRecord;
+  #21 = Utf8               a
+  #22 = Utf8               deviceDiscovered
+  #23 = Utf8               inquiryCompleted
+  #24 = Utf8               java/lang/Object
+  #25 = Utf8               java/lang/Throwable
+  #26 = Utf8               javax/bluetooth/DiscoveryListener
+  #27 = Utf8               k
+  #28 = Utf8               notify
+  #29 = Utf8               serviceSearchCompleted
+  #30 = Utf8               servicesDiscovered
+  #31 = Utf8               t
+  #32 = Utf8               StackMap
+{
+  public javax.bluetooth.ServiceRecord a;
+    descriptor: Ljavax/bluetooth/ServiceRecord;
+    flags: (0x0001) ACC_PUBLIC
+
+  public t(k);
+    descriptor: (Lk;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #7                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public final void deviceDiscovered(javax.bluetooth.RemoteDevice, javax.bluetooth.DeviceClass);
+    descriptor: (Ljavax/bluetooth/RemoteDevice;Ljavax/bluetooth/DeviceClass;)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=0, locals=3, args_size=3
+         0: return
+
+  public final void inquiryCompleted(int);
+    descriptor: (I)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=0, locals=2, args_size=2
+         0: return
+
+  public final void serviceSearchCompleted(int, int);
+    descriptor: (II)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=3, args_size=3
+         0: aload_0
+         1: dup
+         2: astore_1
+         3: monitorenter
+         4: aload_0
+         5: invokevirtual #8                  // Method java/lang/Object.notify:()V
+         8: aload_1
+         9: monitorexit
+        10: return
+        11: astore_2
+        12: aload_1
+        13: monitorexit
+        14: aload_2
+        15: athrow
+      Exception table:
+         from    to  target type
+             4    10    11   any
+            11    14    11   any
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 11
+          locals = [ class t, class t ]
+          stack = [ class java/lang/Throwable ]
+
+  public final void servicesDiscovered(int, javax.bluetooth.ServiceRecord[]);
+    descriptor: (I[Ljavax/bluetooth/ServiceRecord;)V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: aload_2
+         2: iconst_0
+         3: aaload
+         4: putfield      #6                  // Field a:Ljavax/bluetooth/ServiceRecord;
+         7: return
+}

@@ -1,5 +1,5 @@
 // Port of x.java (MIDI + WAV manager) & r.java:H, B audio cues
-// SMF Type 0/1 parser + Web Audio synth + 1..5.wav decoded SoundFX buffers.
+// SMF Type 0/1 parser + Web Audio synth + 1..5.wav decoded SoundFX buffers (with 8-bit 8kHz PCM WAV fallback).
 
 export function parseStandardMidi(bytes) {
   const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
@@ -130,9 +130,61 @@ export function parseStandardMidi(bytes) {
   return { format, events: noteEvents, durationSec: timeSec + 0.25 };
 }
 
+// Synchronous RIFF PCM WAV decoder for 8-bit/16-bit 8kHz mono/stereo WAVs (1..5.wav)
+export function decodePcmWavToAudioBuffer(ctx, bytes) {
+  if (!ctx || !bytes || bytes.length < 44) return null;
+  const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const view = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  if (u8[0] !== 0x52 || u8[1] !== 0x49 || u8[2] !== 0x46 || u8[3] !== 0x46) return null; // RIFF
+  let pos = 12;
+  let audioFormat = 1;
+  let numChannels = 1;
+  let sampleRate = 8000;
+  let bitsPerSample = 8;
+  let dataOffset = -1;
+  let dataSize = 0;
+
+  while (pos + 8 <= u8.length) {
+    const id = String.fromCharCode(u8[pos], u8[pos + 1], u8[pos + 2], u8[pos + 3]);
+    const chunkLen = view.getUint32(pos + 4, true);
+    pos += 8;
+    if (id === 'fmt ' && pos + 16 <= u8.length) {
+      audioFormat = view.getUint16(pos, true);
+      numChannels = view.getUint16(pos + 2, true) || 1;
+      sampleRate = view.getUint32(pos + 4, true) || 8000;
+      bitsPerSample = view.getUint16(pos + 14, true) || 8;
+    } else if (id === 'data') {
+      dataOffset = pos;
+      dataSize = Math.min(chunkLen, u8.length - pos);
+      break;
+    }
+    pos += chunkLen + (chunkLen & 1);
+  }
+  if (audioFormat !== 1 || dataOffset < 0 || dataSize <= 0) return null;
+
+  const bytesPerSample = Math.max(1, bitsPerSample >> 3);
+  const frameCount = Math.floor(dataSize / (numChannels * bytesPerSample));
+  if (frameCount <= 0) return null;
+
+  const buf = ctx.createBuffer(numChannels, frameCount, sampleRate);
+  for (let ch = 0; ch < numChannels; ch += 1) {
+    const out = buf.getChannelData(ch);
+    for (let i = 0; i < frameCount; i += 1) {
+      const idx = dataOffset + (i * numChannels + ch) * bytesPerSample;
+      if (bitsPerSample === 8) {
+        out[i] = (u8[idx] - 128) / 128;
+      } else {
+        out[i] = view.getInt16(idx, true) / 32768;
+      }
+    }
+  }
+  return buf;
+}
+
 export class Clone3DAudio {
   constructor() {
     this.ctx = null;
+    this.masterGain = null;
     this.musicEnabled = true;
     this.sfxEnabled = true;
     this.volumeLevel = 60; // x.c in 0..100
@@ -143,15 +195,44 @@ export class Clone3DAudio {
     this.activeTrack = null;
     this.schedulerTimer = null;
     this.activeNotes = new Set();
+    this._lastVibroAt = 0;
   }
 
   setAssets(midiBuffers = {}, wavBuffers = {}) {
     this.midiBuffers = midiBuffers;
     this.wavBuffers = wavBuffers;
+    if (this.ctx) this._decodeAllWavs();
+  }
+
+  setVolume(level) {
+    this.volumeLevel = Math.max(0, Math.min(100, level | 0));
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setValueAtTime(this.volumeLevel / 100, this.ctx.currentTime);
+    }
+    if (this.volumeLevel <= 0) {
+      this._pauseMidiScheduler();
+    } else if (this.activeTrack && this.musicEnabled && this.sfxEnabled && !this.schedulerTimer) {
+      this.playMidi(this.activeTrack);
+    }
+  }
+
+  setSoundEnabled(enabled) {
+    this.sfxEnabled = Boolean(enabled);
+    if (!this.sfxEnabled) this._pauseMidiScheduler();
+  }
+
+  setMusicEnabled(enabled) {
+    this.musicEnabled = Boolean(enabled);
+    if (!this.musicEnabled) this._pauseMidiScheduler();
   }
 
   ensureContext() {
     if (this.ctx) {
+      if (!this.masterGain) {
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.volumeLevel / 100;
+        this.masterGain.connect(this.ctx.destination);
+      }
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       return this.ctx;
     }
@@ -159,6 +240,9 @@ export class Clone3DAudio {
     if (!AC) return null;
     try {
       this.ctx = new AC();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = this.volumeLevel / 100;
+      this.masterGain.connect(this.ctx.destination);
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       this._decodeAllWavs();
       return this.ctx;
@@ -171,6 +255,11 @@ export class Clone3DAudio {
     if (!this.ctx) return;
     for (const [id, bytes] of Object.entries(this.wavBuffers)) {
       if (this.decodedWavs[id] || !bytes || !bytes.byteLength) continue;
+      const syncBuf = decodePcmWavToAudioBuffer(this.ctx, bytes);
+      if (syncBuf) {
+        this.decodedWavs[id] = syncBuf;
+        continue;
+      }
       const copy = bytes.slice().buffer;
       this.ctx.decodeAudioData(copy).then((buf) => {
         this.decodedWavs[id] = buf;
@@ -180,15 +269,22 @@ export class Clone3DAudio {
 
   unlock() {
     const ctx = this.ensureContext();
-    if (ctx && this.activeTrack && !this.schedulerTimer && this.musicEnabled) {
-      const tr = this.activeTrack;
-      this.activeTrack = null;
-      this.playMidi(tr);
+    if (!ctx) return;
+    const resumeAndStart = () => {
+      if (this.activeTrack && this.musicEnabled && this.sfxEnabled && this.volumeLevel > 0 && !this.schedulerTimer) {
+        const tr = this.activeTrack;
+        this.activeTrack = null;
+        this.playMidi(tr);
+      }
+    };
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(resumeAndStart).catch(() => {});
+    } else {
+      resumeAndStart();
     }
   }
 
-  stopMidi() {
-    this.activeTrack = null;
+  _pauseMidiScheduler() {
     if (this.schedulerTimer) {
       clearInterval(this.schedulerTimer);
       this.schedulerTimer = null;
@@ -199,20 +295,29 @@ export class Clone3DAudio {
     this.activeNotes.clear();
   }
 
+  stopMidi() {
+    this.activeTrack = null;
+    this._pauseMidiScheduler();
+  }
+
   playMidi(trackName) {
-    if (!trackName || !this.musicEnabled || this.volumeLevel <= 0) {
-      this.stopMidi();
-      this.activeTrack = trackName;
+    if (!trackName || !this.musicEnabled || !this.sfxEnabled || this.volumeLevel <= 0) {
+      this._pauseMidiScheduler();
+      if (trackName) this.activeTrack = trackName;
       return;
     }
     if (this.activeTrack === trackName && this.schedulerTimer) return;
-    this.stopMidi();
+    this._pauseMidiScheduler();
     this.activeTrack = trackName;
 
     const bytes = this.midiBuffers[trackName];
     if (!bytes || !bytes.length) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
+    if (ctx.state !== 'running') {
+      // Wait for user gesture unlock() to start scheduling cleanly
+      return;
+    }
 
     if (!this.parsedMidis[trackName]) {
       try {
@@ -230,8 +335,11 @@ export class Clone3DAudio {
     const scheduleAhead = 0.25;
 
     const pump = () => {
-      if (!this.ctx || !this.musicEnabled || this.volumeLevel <= 0) return;
-      if (this.ctx.state !== 'running') return;
+      if (!this.ctx || !this.musicEnabled || !this.sfxEnabled || this.volumeLevel <= 0) return;
+      if (this.ctx.state !== 'running') {
+        lastClock = this.ctx.currentTime;
+        return;
+      }
       const now = this.ctx.currentTime;
       const dt = Math.min(0.25, Math.max(0, now - lastClock));
       lastClock = now;
@@ -256,9 +364,9 @@ export class Clone3DAudio {
 
   _triggerNote(ev, when) {
     const ctx = this.ctx;
-    if (!ctx) return;
-    const master = (this.volumeLevel / 100) * 0.14;
-    const vel = (ev.velocity / 127) * master;
+    const dest = this.masterGain || ctx?.destination;
+    if (!ctx || !dest) return;
+    const vel = (ev.velocity / 127) * 0.14;
     if (vel <= 0.0005) return;
 
     try {
@@ -270,7 +378,7 @@ export class Clone3DAudio {
         osc.frequency.exponentialRampToValueAtTime(36, when + 0.08);
         gain.gain.setValueAtTime(vel * 0.75, when);
         gain.gain.exponentialRampToValueAtTime(0.0005, when + 0.09);
-        osc.connect(gain).connect(ctx.destination);
+        osc.connect(gain).connect(dest);
         this.activeNotes.add(osc);
         osc.onended = () => this.activeNotes.delete(osc);
         osc.start(when);
@@ -288,7 +396,7 @@ export class Clone3DAudio {
       gain.gain.setValueAtTime(0.0005, when);
       gain.gain.linearRampToValueAtTime(vel, when + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0005, when + dur);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(dest);
       this.activeNotes.add(osc);
       osc.onended = () => this.activeNotes.delete(osc);
       osc.start(when);
@@ -296,19 +404,24 @@ export class Clone3DAudio {
     } catch {}
   }
 
-  // Port of x.a(slot) / r.H weapon SFX (slot 1..5 WAVs + procedural UI/impact fallback)
+  // Port of x.a(slot) / r.H weapon SFX (slot 1..5 WAVs + procedural fallback)
   playWavSlot(slot) {
     if (!this.sfxEnabled || this.volumeLevel <= 0) return;
     const ctx = this.ensureContext();
     if (!ctx || ctx.state !== 'running') return;
-    const buf = this.decodedWavs[String(slot)];
+    const key = String(slot);
+    let buf = this.decodedWavs[key];
+    if (!buf && this.wavBuffers[key]) {
+      buf = decodePcmWavToAudioBuffer(ctx, this.wavBuffers[key]);
+      if (buf) this.decodedWavs[key] = buf;
+    }
     if (buf) {
       try {
         const src = ctx.createBufferSource();
         src.buffer = buf;
         const g = ctx.createGain();
-        g.gain.value = Math.min(1, (this.volumeLevel / 100) * 0.75);
-        src.connect(g).connect(ctx.destination);
+        g.gain.value = 0.75;
+        src.connect(g).connect(this.masterGain || ctx.destination);
         src.start();
         return;
       } catch {}
@@ -316,12 +429,24 @@ export class Clone3DAudio {
     this.playSfx(slot === 1 ? 'pistol' : slot === 2 ? 'shotgun' : slot === 3 ? 'smg' : slot === 4 ? 'explosion' : 'laser');
   }
 
+  vibrate(ms = 110) {
+    const now = Date.now();
+    if (now < this._lastVibroAt) return;
+    this._lastVibroAt = now + ms + 7;
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(ms);
+      }
+    } catch {}
+  }
+
   playSfx(name) {
     if (!this.sfxEnabled || this.volumeLevel <= 0) return;
     const ctx = this.ensureContext();
     if (!ctx || ctx.state !== 'running') return;
+    const dest = this.masterGain || ctx.destination;
     const t = ctx.currentTime;
-    const vol = (this.volumeLevel / 100) * 0.16;
+    const vol = 0.16;
 
     const tone = (type, f0, f1, dur, mul = 1) => {
       try {
@@ -332,7 +457,7 @@ export class Clone3DAudio {
         if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
         g.gain.setValueAtTime(vol * mul, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        o.connect(g).connect(ctx.destination);
+        o.connect(g).connect(dest);
         o.start(t);
         o.stop(t + dur + 0.01);
       } catch {}
@@ -343,12 +468,18 @@ export class Clone3DAudio {
       case 'menu_ok': tone('triangle', 540, 880, 0.07, 0.55); break;
       case 'pickup': tone('sine', 660, 1220, 0.11, 0.6); break;
       case 'pain': tone('sawtooth', 260, 110, 0.12, 0.65); break;
-      case 'pistol': tone('sawtooth', 320, 85, 0.09, 0.75); break;
-      case 'shotgun': tone('sawtooth', 180, 48, 0.18, 0.9); break;
-      case 'smg': tone('square', 280, 95, 0.06, 0.6); break;
-      case 'laser': tone('sine', 920, 220, 0.14, 0.7); break;
+      case 'pistol': this.playWavSlot(1); break;
+      case 'shotgun': this.playWavSlot(2); break;
+      case 'smg': this.playWavSlot(3); break;
+      case 'laser': this.playWavSlot(5); break;
       case 'door': tone('triangle', 140, 210, 0.2, 0.45); break;
-      case 'explosion': tone('sawtooth', 140, 34, 0.28, 1.0); break;
+      case 'explosion':
+        if (this.decodedWavs['4'] || this.wavBuffers['4']) {
+          this.playWavSlot(4);
+        } else {
+          tone('sawtooth', 140, 34, 0.28, 1.0);
+        }
+        break;
       default: tone('triangle', 400, 520, 0.04, 0.35); break;
     }
   }

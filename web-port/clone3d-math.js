@@ -117,8 +117,6 @@ export function clipTriangleToFrustum(outVerts, inVerts, planes, invDiffTable) {
       const e2 = src[n10];
       const e3 = src[FRUSTUM_RING[n9 + n10]];
       let e4 = dst[n4];
-      const n12 = mulShift(e2.a, p0, 22) + mulShift(e2.b, p1, 22) + mulShift(e2.c + n2, p2, 22);
-      // Exact j.java:32-33: sum of long products >> 22
       const d0 = Number(
         (BigInt(e2.a | 0) * BigInt(p0 | 0) +
           BigInt(e2.b | 0) * BigInt(p1 | 0) +
@@ -131,7 +129,6 @@ export function clipTriangleToFrustum(outVerts, inVerts, planes, invDiffTable) {
           BigInt((e3.c + n2) | 0) * BigInt(p2 | 0)) >>
           22n,
       ) | 0;
-      void n12;
       if (d0 >= 0) {
         e4.a = e2.a;
         e4.b = e2.b;
@@ -191,10 +188,10 @@ export function transformPointToCamera(e2, state) {
   const dx = (cam[0] - e2.j) | 0;
   const dy = (cam[1] - e2.k) | 0;
   const dz = (cam[2] - e2.l) | 0;
-  e2.a = mulShift(dx, cy, 16) - mulShift(dy, sy, 16);
-  const b0 = mulShift(dx, sy, 16) + mulShift(dy, cy, 16);
-  e2.c = mulShift(dz, cp, 16) - mulShift(b0, sp, 16);
-  e2.b = mulShift(dz, sp, 16) + mulShift(b0, cp, 16);
+  e2.a = Number((BigInt(dx) * BigInt(cy) - BigInt(dy) * BigInt(sy)) >> 16n) | 0;
+  const b0 = Number((BigInt(dx) * BigInt(sy) + BigInt(dy) * BigInt(cy)) >> 16n) | 0;
+  e2.c = Number((BigInt(dz) * BigInt(cp) - BigInt(b0) * BigInt(sp)) >> 16n) | 0;
+  e2.b = Number((BigInt(dz) * BigInt(sp) + BigInt(b0) * BigInt(cp)) >> 16n) | 0;
 }
 
 // Port of g.java:1185-1206
@@ -227,7 +224,8 @@ export function transformSectorVertices(sArray, n2, state) {
 export function transformPropMesh(h2, n2Start, state) {
   const sArray = h2.a;
   const sArray2 = h2.b;
-  if (!sArray || !sArray2) return;
+  const propDef = state.d[h2.s];
+  if (!sArray || !sArray2 || !propDef) return;
   const cam0 = state.ab[0];
   const cam1 = state.ab[1];
   const cam2 = state.ab[2];
@@ -239,22 +237,26 @@ export function transformPropMesh(h2, n2Start, state) {
   const n10 = SIN_TABLE[hp];
   const n11 = COS_TABLE[ho];
   const n12 = SIN_TABLE[ho];
-  let n13 = state.d[h2.s].k;
+  let n13 = propDef.k;
   let n14 = (n13 - 1) * 3;
   let n15 = n14 + n2Start * 3;
   const K = state.K;
+  const cosYaw = COS_TABLE[yaw];
+  const sinYaw = SIN_TABLE[yaw];
+  const cosPitch = COS_TABLE[pitch];
+  const sinPitch = SIN_TABLE[pitch];
   while (--n13 >= 0) {
     K[n15] = (sArray[n14] * n9 - sArray[n14 + 1] * n10) | 0;
-    let n3 = ((sArray[n14] * n10 + sArray[n14 + 1] * n9) >> 16);
+    let n3 = Math.floor((sArray[n14] * n10 + sArray[n14 + 1] * n9) / 65536) | 0;
     K[n15 + 2] = (sArray[n14 + 2] * n11 - n3 * n12) | 0;
     n3 = (sArray[n14 + 2] * n12 + n3 * n11) | 0;
     let n2 = (cam1 - (n3 + h2.m)) >> 16;
     n3 = (cam0 - (K[n15] + h2.l)) >> 16;
-    K[n15] = (n3 * COS_TABLE[yaw] - n2 * SIN_TABLE[yaw]) | 0;
-    n3 = (n3 * SIN_TABLE[yaw] + n2 * COS_TABLE[yaw]) >> 16;
+    K[n15] = (n3 * cosYaw - n2 * sinYaw) | 0;
+    n3 = Math.floor((n3 * sinYaw + n2 * cosYaw) / 65536) | 0;
     n2 = (cam2 - (K[n15 + 2] + h2.n)) >> 16;
-    K[n15 + 2] = (n2 * COS_TABLE[pitch] - n3 * SIN_TABLE[pitch]) | 0;
-    K[n15 + 1] = (n2 * SIN_TABLE[pitch] + n3 * COS_TABLE[pitch]) | 0;
+    K[n15 + 2] = (n2 * cosPitch - n3 * sinPitch) | 0;
+    K[n15 + 1] = (n2 * sinPitch + n3 * cosPitch) | 0;
     n14 -= 3;
     n15 -= 3;
   }
@@ -274,7 +276,8 @@ export function transformPropMesh(h2, n2Start, state) {
 export function transformDebrisMesh(h2, state) {
   const sArray = h2.a;
   const sArray2 = h2.b;
-  if (!sArray || !sArray2) return;
+  const propDef = state.d[h2.s];
+  if (!sArray || !sArray2 || !propDef) return;
   const cam0 = state.ab[0];
   const cam1 = state.ab[1];
   const cam2 = state.ab[2];
@@ -286,21 +289,25 @@ export function transformDebrisMesh(h2, state) {
   const n10 = SIN_TABLE[hp];
   const n11 = COS_TABLE[ho];
   const n12 = SIN_TABLE[ho];
-  let n13 = state.d[h2.s].k;
+  let n13 = propDef.k;
   let n14 = (n13 - 1) * 3;
   const K = state.K;
+  const cosYaw = COS_TABLE[yaw];
+  const sinYaw = SIN_TABLE[yaw];
+  const cosPitch = COS_TABLE[pitch];
+  const sinPitch = SIN_TABLE[pitch];
   while (--n13 >= 0) {
     K[n14 + 2] = (sArray[n14 + 1] * n11 - sArray[n14 + 2] * n12) | 0;
-    let n3 = (sArray[n14 + 1] * n12 + sArray[n14 + 2] * n11) >> 16;
+    let n3 = Math.floor((sArray[n14 + 1] * n12 + sArray[n14 + 2] * n11) / 65536) | 0;
     K[n14] = (sArray[n14] * n9 - n3 * n10) | 0;
     n3 = (sArray[n14] * n10 + n3 * n9) | 0;
     let n2 = (cam1 - (n3 + h2.m)) >> 16;
     n3 = (cam0 - (K[n14] + h2.l)) >> 16;
-    K[n14] = (n3 * COS_TABLE[yaw] - n2 * SIN_TABLE[yaw]) | 0;
-    n3 = (n3 * SIN_TABLE[yaw] + n2 * COS_TABLE[yaw]) >> 16;
+    K[n14] = (n3 * cosYaw - n2 * sinYaw) | 0;
+    n3 = Math.floor((n3 * sinYaw + n2 * cosYaw) / 65536) | 0;
     n2 = (cam2 - (K[n14 + 2] + h2.n)) >> 16;
-    K[n14 + 2] = (n2 * COS_TABLE[pitch] - n3 * SIN_TABLE[pitch]) | 0;
-    K[n14 + 1] = (n2 * SIN_TABLE[pitch] + n3 * COS_TABLE[pitch]) | 0;
+    K[n14 + 2] = (n2 * cosPitch - n3 * sinPitch) | 0;
+    K[n14 + 1] = (n2 * sinPitch + n3 * cosPitch) | 0;
     n14 -= 3;
   }
   let triCount = sArray2.length >> 4;
@@ -317,10 +324,11 @@ export function transformDebrisMesh(h2, state) {
 
 // Port of g.java:838-880
 export function transformUnitMesh(p2, state) {
-  const sArray = p2.e[p2.h];
-  const byArray = p2.v[p2.h];
+  const sArray = p2.e?.[p2.h];
+  const byArray = p2.v?.[p2.h];
   const sArray2 = p2.f;
-  if (!sArray || !byArray || !sArray2) return;
+  const mdl = state.h[p2.M !== 0 ? p2.M : 1];
+  if (!sArray || !byArray || !sArray2 || !mdl) return;
   const cam0 = state.ab[0];
   const cam1 = state.ab[1];
   const cam2 = state.ab[2];
@@ -329,24 +337,27 @@ export function transformUnitMesh(p2, state) {
   const n10 = p2.y - UNIT_RADII_FP[p2.M];
   const n11 = -p2.E[0];
   const n12 = -p2.E[1];
-  const vCountBase = p2.M !== 0 ? state.h[p2.M].d : state.h[1].d;
-  let n13 = vCountBase;
+  let n13 = mdl.d;
   let n14 = (n13 - 1) * 3;
   const K = state.K;
+  const cosYaw = COS_TABLE[yaw];
+  const sinYaw = SIN_TABLE[yaw];
+  const cosPitch = COS_TABLE[pitch];
+  const sinPitch = SIN_TABLE[pitch];
   while (--n13 >= 0) {
     K[n14] = (sArray[n14] * n11 - sArray[n14 + 1] * n12) | 0;
     let n4 = (sArray[n14] * n12 + sArray[n14 + 1] * n11) | 0;
     K[n14 + 2] = sArray[n14 + 2] << 16;
     let n3 = (cam1 - (n4 + p2.x)) >> 16;
     let n2 = (cam0 - (K[n14] + p2.w)) >> 16;
-    K[n14] = (n2 * COS_TABLE[yaw] - n3 * SIN_TABLE[yaw]) | 0;
-    n4 = (n2 * SIN_TABLE[yaw] + n3 * COS_TABLE[yaw]) >> 16;
+    K[n14] = (n2 * cosYaw - n3 * sinYaw) | 0;
+    n4 = Math.floor((n2 * sinYaw + n3 * cosYaw) / 65536) | 0;
     n3 = (cam2 - (K[n14 + 2] + n10)) >> 16;
-    K[n14 + 2] = (n3 * COS_TABLE[pitch] - n4 * SIN_TABLE[pitch]) | 0;
-    K[n14 + 1] = (n3 * SIN_TABLE[pitch] + n4 * COS_TABLE[pitch]) | 0;
+    K[n14 + 2] = (n3 * cosPitch - n4 * sinPitch) | 0;
+    K[n14 + 1] = (n3 * sinPitch + n4 * cosPitch) | 0;
     n14 -= 3;
   }
-  let triCount = p2.M !== 0 ? state.h[p2.M].e : state.h[1].e;
+  let triCount = mdl.e;
   let n3 = triCount * 3 - 1;
   while (--triCount >= 0) {
     const off = triCount << 4;
@@ -388,7 +399,7 @@ export function sortMeshTriangles(sArray, K, count, state) {
   const y = state.y;
   for (let i = 0; i < count; i += 1) {
     const off = i << 4;
-    y[i] = (K[sArray[off] + 5] || 0) + (K[sArray[off + 1] + 5] || 0) + (K[sArray[off + 2] + 5] || 0);
+    y[i] = (K[sArray[off] + 2] || 0) + (K[sArray[off + 1] + 2] || 0) + (K[sArray[off + 2] + 2] || 0);
     B[i] = i;
   }
   sortDepthDesc(y, B, 0, count - 1);
@@ -792,7 +803,7 @@ export function stepUnitPhysics(p2, state) {
   const vy = vel[1] >> 16;
   const vz = vel[2] >> 16;
   const speed = intSqrt(vx * vx + vy * vy + vz * vz);
-  const invSpd = invTable[Math.min(640, speed)] || 0;
+  const invSpd = speed <= 0 ? 0 : (invTable[Math.min(640, speed)] || 0);
   ai[0] = mulShift(vel[0], invSpd, 16);
   ai[1] = mulShift(vel[1], invSpd, 16);
   ai[2] = mulShift(vel[2], invSpd, 16);

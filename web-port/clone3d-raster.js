@@ -29,6 +29,18 @@ function clampIdx(idx, max) {
   return idx < 0 ? 0 : idx > max ? max : idx;
 }
 
+// Match f.java:3949-3953 where o[0] == 0 (never 65536) for degenerate/flat edges
+function invZero(invTable, idx) {
+  if (idx <= 0) return 0;
+  return invTable[idx > 640 ? 640 : idx] || 0;
+}
+
+function wrapAngle360(deg) {
+  let a = deg | 0;
+  a %= 360;
+  return a < 0 ? a + 360 : a;
+}
+
 // Port of l.java:255-579 (perspective-correct 16px-span 128x128 lit textured triangle)
 export function drawPerspectiveLitTriangle(e2, e3, e4, state) {
   const invTable = state.o;
@@ -65,16 +77,16 @@ export function drawPerspectiveLitTriangle(e2, e3, e4, state) {
   const dy02 = clampIdx(v2.e - v0.e, 640);
   const dy01 = clampIdx(v1.e - v0.e, 640);
   const dy12 = clampIdx(v2.e - v1.e, 640);
-  const n27 = ((v1.e - v0.e) * invTable[dy02]) | 0;
+  const n27 = ((v1.e - v0.e) * invZero(invTable, dy02)) | 0;
   const n26Raw = v0.d + Number((BigInt(v2.d - v0.d) * BigInt(n27)) >> 16n) - v1.d;
   let dUdX, dVdX, dInvZdX;
   if (n26Raw < 0) {
-    const inv = invTable[clampIdx(-n26Raw, 640)];
+    const inv = invZero(invTable, -n26Raw);
     dUdX = -(Number((BigInt(v0.g + Number((BigInt(v2.g - v0.g) * BigInt(n27)) >> 16n) - v1.g) * BigInt(inv)) >> 12n) | 0);
     dVdX = -(Number((BigInt(v0.i + Number((BigInt(v2.i - v0.i) * BigInt(n27)) >> 16n) - v1.i) * BigInt(inv)) >> 12n) | 0);
     dInvZdX = -(Number((BigInt(v0.m + Number((BigInt(v2.m - v0.m) * BigInt(n27)) >> 16n) - v1.m) * BigInt(inv)) >> 12n) | 0);
   } else {
-    const inv = invTable[clampIdx(n26Raw, 640)];
+    const inv = invZero(invTable, n26Raw);
     dUdX = Number((BigInt(v0.g + Number((BigInt(v2.g - v0.g) * BigInt(n27)) >> 16n) - v1.g) * BigInt(inv)) >> 12n) | 0;
     dVdX = Number((BigInt(v0.i + Number((BigInt(v2.i - v0.i) * BigInt(n27)) >> 16n) - v1.i) * BigInt(inv)) >> 12n) | 0;
     dInvZdX = Number((BigInt(v0.m + Number((BigInt(v2.m - v0.m) * BigInt(n27)) >> 16n) - v1.m) * BigInt(inv)) >> 12n) | 0;
@@ -96,6 +108,7 @@ export function drawPerspectiveLitTriangle(e2, e3, e4, state) {
     let invZVal = invZTable[clampIdx(invZ, 33599)] || 0;
     let curU = (uZ * invZVal) | 0;
     let curV = (vZ * invZVal) | 0;
+    let xCol = xStart;
     let px = py * 240 + xStart;
 
     while (rem >= 16) {
@@ -108,13 +121,14 @@ export function drawPerspectiveLitTriangle(e2, e3, e4, state) {
       const stepU = (nextU - curU) >> 4;
       const stepV = (nextV - curV) >> 4;
       for (let k = 0; k < 16; k += 1) {
-        const c = pal[tex[(((curV >> 18) << 7) + (curU >> 18)) & 0x3fff]];
-        if (px >= 0 && px < 60000) {
+        if (xCol >= 0 && xCol < 240) {
+          const c = pal[tex[(((curV >> 18) << 7) + (curU >> 18)) & 0x3fff] & 0xff] | 0;
           fb[px] =
             ((((c >> 16) & 0xff) * light) >> 8 << 16) |
             ((((c >> 8) & 0xff) * light) >> 8 << 8) |
             (((c & 0xff) * light) >> 8);
         }
+        xCol += 1;
         px += 1;
         curU = (curU + stepU) | 0;
         curV = (curV + stepV) | 0;
@@ -125,17 +139,18 @@ export function drawPerspectiveLitTriangle(e2, e3, e4, state) {
     }
     if (rem > 0) {
       const zRight = invZTable[clampIdx(zEnd, 33599)] || 0;
-      const invW = invTable[clampIdx(rem, 640)] || 0;
+      const invW = invZero(invTable, rem);
       const stepU = Number((BigInt((uEnd * zRight) - curU) * BigInt(invW)) >> 16n) | 0;
       const stepV = Number((BigInt((vEnd * zRight) - curV) * BigInt(invW)) >> 16n) | 0;
       while (rem-- > 0) {
-        const c = pal[tex[(((curV >> 18) << 7) + (curU >> 18)) & 0x3fff]];
-        if (px >= 0 && px < 60000) {
+        if (xCol >= 0 && xCol < 240) {
+          const c = pal[tex[(((curV >> 18) << 7) + (curU >> 18)) & 0x3fff] & 0xff] | 0;
           fb[px] =
             ((((c >> 16) & 0xff) * light) >> 8 << 16) |
             ((((c >> 8) & 0xff) * light) >> 8 << 8) |
             (((c & 0xff) * light) >> 8);
         }
+        xCol += 1;
         px += 1;
         curU = (curU + stepU) | 0;
         curV = (curV + stepV) | 0;
@@ -145,8 +160,8 @@ export function drawPerspectiveLitTriangle(e2, e3, e4, state) {
   };
 
   const leftLongTop = (v2.d - v0.d) * (invZTable[dy02] || 0) < (v1.d - v0.d) * (invZTable[dy01] || 0);
-  const inv02 = invTable[dy02];
-  const inv01 = invTable[dy01];
+  const inv02 = invZero(invTable, dy02);
+  const inv01 = invZero(invTable, dy01);
   for (let py = v0.e; py < v1.e; py += 1) {
     const f02 = ((py - v0.e) * inv02) | 0;
     const f01 = ((py - v0.e) * inv01) | 0;
@@ -166,7 +181,7 @@ export function drawPerspectiveLitTriangle(e2, e3, e4, state) {
   }
 
   const leftLongBot = (v2.d - v0.d) * (invZTable[dy02] || 0) > (v2.d - v1.d) * (invZTable[dy12] || 0);
-  const inv12 = invTable[dy12];
+  const inv12 = invZero(invTable, dy12);
   for (let py = v1.e; py < v2.e; py += 1) {
     const f02 = ((py - v0.e) * inv02) | 0;
     const f12 = ((py - v1.e) * inv12) | 0;
@@ -205,15 +220,15 @@ export function drawTransparentPropTriangle(e2, e3, e4, state) {
   if (v0.e > v2.e) { const t = v0; v0 = v2; v2 = t; }
   if (v1.e > v2.e) { const t = v1; v1 = v2; v2 = t; }
 
-  const n2 = (v1.e - v0.e) * invTable[clampIdx(v2.e - v0.e, 640)];
+  const n2 = (v1.e - v0.e) * invZero(invTable, v2.e - v0.e);
   const n3 = v0.d + (((v2.d - v0.d) * n2) >> 16) - v1.d;
   let du, dv;
   if (n3 < 0) {
-    const inv = invTable[clampIdx(-n3, 640)];
+    const inv = invZero(invTable, -n3);
     du = -(v0.f + (((v2.f - v0.f) * n2) >> 16) - v1.f) * inv;
     dv = -(v0.h + (((v2.h - v0.h) * n2) >> 16) - v1.h) * inv;
   } else {
-    const inv = invTable[clampIdx(n3, 640)];
+    const inv = invZero(invTable, n3);
     du = (v0.f + (((v2.f - v0.f) * n2) >> 16) - v1.f) * inv;
     dv = (v0.h + (((v2.h - v0.h) * n2) >> 16) - v1.h) * inv;
   }
@@ -223,8 +238,8 @@ export function drawTransparentPropTriangle(e2, e3, e4, state) {
   if (!tex || !pal) return;
   const fb = state.s;
   drawLinearTriangleCore(v0, v1, v2, du, dv, invTable, (u, v, px) => {
-    const col = pal[tex[(((v >> 16) << 7) + (u >> 16)) & 16383]];
-    if (col !== 0 && px >= 0 && px < 60000) fb[px] = col;
+    const col = pal[tex[(((v >> 16) << 7) + (u >> 16)) & 16383] & 0xff] | 0;
+    if (col !== 0) fb[px] = col;
   });
 }
 
@@ -248,15 +263,15 @@ export function drawUnitTriangle(e2, e3, e4, state) {
   if (v0.e > v2.e) { const t = v0; v0 = v2; v2 = t; }
   if (v1.e > v2.e) { const t = v1; v1 = v2; v2 = t; }
 
-  const n2 = (v1.e - v0.e) * invTable[clampIdx(v2.e - v0.e, 640)];
+  const n2 = (v1.e - v0.e) * invZero(invTable, v2.e - v0.e);
   const n3 = v0.d + (((v2.d - v0.d) * n2) >> 16) - v1.d;
   let du, dv;
   if (n3 < 0) {
-    const inv = invTable[clampIdx(-n3, 640)];
+    const inv = invZero(invTable, -n3);
     du = -(v0.f + (((v2.f - v0.f) * n2) >> 16) - v1.f) * inv;
     dv = -(v0.h + (((v2.h - v0.h) * n2) >> 16) - v1.h) * inv;
   } else {
-    const inv = invTable[clampIdx(n3, 640)];
+    const inv = invZero(invTable, n3);
     du = (v0.f + (((v2.f - v0.f) * n2) >> 16) - v1.f) * inv;
     dv = (v0.h + (((v2.h - v0.h) * n2) >> 16) - v1.h) * inv;
   }
@@ -266,9 +281,7 @@ export function drawUnitTriangle(e2, e3, e4, state) {
   if (!tex || !pal) return;
   const fb = state.s;
   drawLinearTriangleCore(v0, v1, v2, du, dv, invTable, (u, v, px) => {
-    if (px >= 0 && px < 60000) {
-      fb[px] = pal[tex[(((v >> 16) << 8) + (u >> 16)) & 65535]];
-    }
+    fb[px] = pal[tex[(((v >> 16) << 8) + (u >> 16)) & 65535] & 0xff] | 0;
   });
 }
 
@@ -284,9 +297,9 @@ function drawLinearTriangleCore(v0, v1, v2, du, dv, invTable, plotFn) {
   let vm = v1.h << 16;
   let vr = v0.h << 16;
 
-  const inv02 = invTable[clampIdx(v2.e - v0.e, 640)];
-  const inv01 = invTable[clampIdx(v1.e - v0.e, 640)];
-  const inv12 = invTable[clampIdx(v2.e - v1.e, 640)];
+  const inv02 = invZero(invTable, v2.e - v0.e);
+  const inv01 = invZero(invTable, v1.e - v0.e);
+  const inv12 = invZero(invTable, v2.e - v1.e);
   const dx02 = ((v2.d - v0.d) * inv02) | 0;
   const dx01 = ((v1.d - v0.d) * inv01) | 0;
   const dx12 = ((v2.d - v1.d) * inv12) | 0;
@@ -301,12 +314,14 @@ function drawLinearTriangleCore(v0, v1, v2, du, dv, invTable, plotFn) {
   if (dx02 < dx01) {
     while (py <= v1.e) {
       let cu = ul, cv = vl;
-      let px = rowBase + (xl >> 16);
+      let xCol = xl >> 16;
+      let px = rowBase + xCol;
       let cnt = ceilFixed16(xr - xl);
       while (--cnt >= 0) {
         cu = (cu + du) | 0;
         cv = (cv + dv) | 0;
-        if (py >= 0 && py < VIEWPORT_H) plotFn(cu, cv, px);
+        if (py >= 0 && py < VIEWPORT_H && xCol >= 0 && xCol < 240) plotFn(cu, cv, px);
+        xCol += 1;
         px += 1;
       }
       xl = (xl + dx02) | 0;
@@ -319,12 +334,14 @@ function drawLinearTriangleCore(v0, v1, v2, du, dv, invTable, plotFn) {
   } else {
     while (py <= v1.e) {
       let cu = ur, cv = vr;
-      let px = rowBase + (xr >> 16);
+      let xCol = xr >> 16;
+      let px = rowBase + xCol;
       let cnt = ceilFixed16(xl - xr);
       while (--cnt >= 0) {
         cu = (cu + du) | 0;
         cv = (cv + dv) | 0;
-        if (py >= 0 && py < VIEWPORT_H) plotFn(cu, cv, px);
+        if (py >= 0 && py < VIEWPORT_H && xCol >= 0 && xCol < 240) plotFn(cu, cv, px);
+        xCol += 1;
         px += 1;
       }
       xl = (xl + dx02) | 0;
@@ -339,12 +356,14 @@ function drawLinearTriangleCore(v0, v1, v2, du, dv, invTable, plotFn) {
   if (dx02 + xl < dx12 + xm) {
     while (py < v2.e) {
       let cu = ul, cv = vl;
-      let px = rowBase + (xl >> 16);
+      let xCol = xl >> 16;
+      let px = rowBase + xCol;
       let cnt = ceilFixed16(xm - xl);
       while (--cnt >= 0) {
         cu = (cu + du) | 0;
         cv = (cv + dv) | 0;
-        if (py >= 0 && py < VIEWPORT_H) plotFn(cu, cv, px);
+        if (py >= 0 && py < VIEWPORT_H && xCol >= 0 && xCol < 240) plotFn(cu, cv, px);
+        xCol += 1;
         px += 1;
       }
       xl = (xl + dx02) | 0;
@@ -357,12 +376,14 @@ function drawLinearTriangleCore(v0, v1, v2, du, dv, invTable, plotFn) {
   } else {
     while (py < v2.e) {
       let cu = um, cv = vm;
-      let px = rowBase + (xm >> 16);
+      let xCol = xm >> 16;
+      let px = rowBase + xCol;
       let cnt = ceilFixed16(xl - xm);
       while (--cnt >= 0) {
         cu = (cu + du) | 0;
         cv = (cv + dv) | 0;
-        if (py >= 0 && py < VIEWPORT_H) plotFn(cu, cv, px);
+        if (py >= 0 && py < VIEWPORT_H && xCol >= 0 && xCol < 240) plotFn(cu, cv, px);
+        xCol += 1;
         px += 1;
       }
       xl = (xl + dx02) | 0;
@@ -378,16 +399,20 @@ function drawLinearTriangleCore(v0, v1, v2, du, dv, invTable, plotFn) {
 // Port of l.java:648-691 (colored 3D square particle)
 export function drawParticleSquare(nArray, frustum, state) {
   const color = nArray[11];
-  const yaw = state.aa;
-  const pitch = state.Z;
-  const dx = state.ab[0] - nArray[0];
-  const dy = state.ab[1] - nArray[1];
-  const dz = state.ab[2] - nArray[2];
-  const camX = (dx * COS_TABLE[yaw] - dy * SIN_TABLE[yaw]) >> 16;
-  const b0 = (dx * SIN_TABLE[yaw] + dy * COS_TABLE[yaw]) >> 16;
-  const camZ = (dz * COS_TABLE[pitch] - b0 * SIN_TABLE[pitch]) >> 16;
+  const yaw = wrapAngle360(state.aa);
+  const pitch = wrapAngle360(state.Z);
+  const cosY = COS_TABLE[yaw];
+  const sinY = SIN_TABLE[yaw];
+  const cosP = COS_TABLE[pitch];
+  const sinP = SIN_TABLE[pitch];
+  const dx = (state.ab[0] - nArray[0]) | 0;
+  const dy = (state.ab[1] - nArray[1]) | 0;
+  const dz = (state.ab[2] - nArray[2]) | 0;
+  const camX = Number((BigInt(dx) * BigInt(cosY) - BigInt(dy) * BigInt(sinY)) >> 16n) | 0;
+  const b0 = Number((BigInt(dx) * BigInt(sinY) + BigInt(dy) * BigInt(cosY)) >> 16n) | 0;
+  const camZ = Number((BigInt(dz) * BigInt(cosP) - BigInt(b0) * BigInt(sinP)) >> 16n) | 0;
   if (camZ <= 0) return;
-  const camY = (dz * SIN_TABLE[pitch] + b0 * COS_TABLE[pitch]) >> 16;
+  const camY = Number((BigInt(dz) * BigInt(sinP) + BigInt(b0) * BigInt(cosP)) >> 16n) | 0;
   const fb = state.s;
   const sx = (120 + Math.trunc((camX * 240) / camZ)) | 0;
   const sy = (126 - Math.trunc((camY * 240) / camZ)) | 0;
@@ -407,9 +432,13 @@ export function drawParticleSquare(nArray, frustum, state) {
   let base = y0 * 240 + x0;
   for (let row = 0; row < h; row += 1) {
     base += 240;
+    const py = y0 + 1 + row;
+    if (py < 0 || py >= VIEWPORT_H) continue;
     for (let col = 0; col < w; col += 1) {
-      const idx = base + col;
-      if (idx >= 0 && idx < 60000) fb[idx] = color;
+      const xCol = x0 + col;
+      if (xCol >= 0 && xCol < 240) {
+        fb[base + col] = color;
+      }
     }
   }
 }
@@ -464,12 +493,19 @@ export function drawBillboardSprite(spriteId, wx, wy, wz, frustum, state) {
   const cols = x1 - x0;
   for (let r = 0; r < rows; r += 1) {
     base += 240;
+    const py = y0 + 1 + r;
+    if (py < 0 || py >= VIEWPORT_H) {
+      cv = (cv + stepV) | 0;
+      continue;
+    }
     let px = base;
     let cu = u0 + (((cv >> 18) * sw) << 18);
     for (let c = 0; c < cols; c += 1) {
-      const col = pal[tex[(cu >> 18) % tex.length]];
+      const tIdx = cu >> 18;
+      const col = tIdx >= 0 && tIdx < tex.length ? (pal[tex[tIdx] & 0xff] | 0) : 0;
       px += 1;
-      if (col !== 0 && px >= 0 && px < 60000) {
+      const xCol = x0 + 1 + c;
+      if (col !== 0 && xCol >= 0 && xCol < 240) {
         const bg = fb[px];
         fb[px] =
           ((((bg & 0xff0000) + (col & 0xff0000)) >> 17) << 16) |
@@ -595,10 +631,15 @@ export function collectVisibleSectors(frustum, sectorId, state) {
       const eArray = state.aH;
       const eArray2 = state.x;
       const cam = state.ab;
-      eArray[0] = j2.b[3];
-      eArray[1] = j2.b[1];
-      eArray[2] = j2.b[0];
-      eArray[3] = j2.b[2];
+      const copyPortalVert = (dstV, srcV) => {
+        dstV.j = srcV.j; dstV.k = srcV.k; dstV.l = srcV.l;
+        dstV.a = srcV.a; dstV.b = srcV.b; dstV.c = srcV.c;
+        dstV.f = srcV.f; dstV.h = srcV.h;
+      };
+      copyPortalVert(eArray[0], j2.b[3]);
+      copyPortalVert(eArray[1], j2.b[1]);
+      copyPortalVert(eArray[2], j2.b[0]);
+      copyPortalVert(eArray[3], j2.b[2]);
 
       let nearDist = 9830401;
       if (j2.a === 1) {
@@ -833,10 +874,12 @@ export function renderSector(sectorId, planes, state) {
   sortDepthDesc(aG, aI, 0, objCount - 1);
 
   // Draw sorted entities (f.java:2162-2508)
-  const cosY = COS_TABLE[state.aa];
-  const sinY = SIN_TABLE[state.aa];
-  const cosP = COS_TABLE[state.Z];
-  const sinP = SIN_TABLE[state.Z];
+  const yaw = wrapAngle360(state.aa);
+  const pitch = wrapAngle360(state.Z);
+  const cosY = COS_TABLE[yaw];
+  const sinY = SIN_TABLE[yaw];
+  const cosP = COS_TABLE[pitch];
+  const sinP = SIN_TABLE[pitch];
   const sortB = state.B;
 
   for (let k = objCount - 1; k >= 0; k -= 1) {
@@ -859,8 +902,10 @@ export function renderSector(sectorId, planes, state) {
         const ba = state.ba;
         ba.s = -part[9] - 2000;
         if (ba.s > 58) ba.s -= 49;
-        ba.b = state.d[ba.s].b;
-        ba.a = state.d[ba.s].a;
+        const dm = state.d[ba.s];
+        if (!dm) continue;
+        ba.b = dm.b;
+        ba.a = dm.a;
         meshTris = ba.b;
         triCount = ba.b.length >> 4;
         ba.l = part[0]; ba.m = part[1]; ba.n = part[2];
@@ -875,8 +920,10 @@ export function renderSector(sectorId, planes, state) {
       } else {
         const ba = state.ba;
         ba.s = 56 + part[9];
-        ba.b = state.d[ba.s].b;
-        ba.a = state.d[ba.s].a;
+        const dm = state.d[ba.s];
+        if (!dm) continue;
+        ba.b = dm.b;
+        ba.a = dm.a;
         meshTris = ba.b;
         triCount = ba.b.length >> 4;
         ba.l = part[0]; ba.m = part[1]; ba.n = part[2];
@@ -896,18 +943,18 @@ export function renderSector(sectorId, planes, state) {
     } else if (id >= propBase) {
       const pr = state.e[id - propBase];
       if (!pr || !pr.b) continue;
-      isTransparent = pr.r;
+      const w2 = state.d[pr.s];
+      if (!w2) continue;
       meshTris = pr.b;
       triCount = pr.b.length >> 4;
       if (pr.s <= 39 || pr.s >= 44) {
-        const w2 = state.d[pr.s];
         const dx = (state.ab[0] - pr.l) | 0;
         const dy = (state.ab[1] - pr.m) | 0;
         const dz = (state.ab[2] - pr.n) | 0;
-        const cx = mulShift(dx, cosY, 16) - mulShift(dy, sinY, 16);
-        const b0 = mulShift(dx, sinY, 16) + mulShift(dy, cosY, 16);
-        const cz = (mulShift(dz, cosP, 16) - mulShift(b0, sinP, 16)) >> 16;
-        const cy = (mulShift(dz, sinP, 16) + mulShift(b0, cosP, 16)) >> 16;
+        const cx = Number((BigInt(dx) * BigInt(cosY) - BigInt(dy) * BigInt(sinY)) >> 16n) | 0;
+        const b0 = Number((BigInt(dx) * BigInt(sinY) + BigInt(dy) * BigInt(cosY)) >> 16n) | 0;
+        const cz = (Number((BigInt(dz) * BigInt(cosP) - BigInt(b0) * BigInt(sinP)) >> 16n) | 0) >> 16;
+        const cy = (Number((BigInt(dz) * BigInt(sinP) + BigInt(b0) * BigInt(cosP)) >> 16n) | 0) >> 16;
         const cxs = cx >> 16;
         if (
           cz * planes[0][2] <= 0 ||
@@ -929,30 +976,32 @@ export function renderSector(sectorId, planes, state) {
         state.j = Math.min(255, state.j + (255 - falloff));
       }
       isTransparent = pr.c;
-      isCulled = false;
+      isCulled = pr.r;
     } else {
       unitIdx = id;
       const unit = state.i[unitIdx];
       meshTris = unit.f;
-      if (!meshTris) continue;
-      triCount = unit.M !== 0 ? state.h[unit.M].e : state.h[1].e;
+      const mdl = unit.M !== 0 ? state.h[unit.M] : state.h[1];
+      if (!meshTris || !mdl) continue;
+      triCount = mdl.e;
       transformUnitMesh(unit, state);
       // Attach held weapon prop to unit mesh (f.java:2272-2387)
       if (!unit.k && unit.M < 3 && unit.P && unit.O !== 0) {
         const ba = state.ba;
-        attachUnitWeaponToMesh(ba, unit, state);
-        const wTris = ba.b.length >> 4;
-        const vOff = (unit.M === 0 ? state.h[1].d : state.h[unit.M].d) * 3;
-        let dst = triCount << 4;
-        for (let wi = 0; wi < wTris; wi += 1) {
-          const src = wi << 4;
-          for (let c = 0; c < 16; c += 1) meshTris[dst + c] = ba.b[src + c];
-          meshTris[dst] += vOff;
-          meshTris[dst + 1] += vOff;
-          meshTris[dst + 2] += vOff;
-          dst += 16;
+        if (attachUnitWeaponToMesh(ba, unit, state)) {
+          const wTris = ba.b.length >> 4;
+          const vOff = mdl.d * 3;
+          let dst = triCount << 4;
+          for (let wi = 0; wi < wTris; wi += 1) {
+            const src = wi << 4;
+            for (let c = 0; c < 16; c += 1) meshTris[dst + c] = ba.b[src + c];
+            meshTris[dst] += vOff;
+            meshTris[dst + 1] += vOff;
+            meshTris[dst + 2] += vOff;
+            dst += 16;
+          }
+          triCount += wTris;
         }
-        triCount += wTris;
       }
       isCulled = false;
       isUnit = true;
@@ -964,7 +1013,7 @@ export function renderSector(sectorId, planes, state) {
     } else {
       let texBase = meshTris[9];
       if (texBase < 6) {
-        texBase += (partBase <= id ? ac[id - partBase][12] - 1 : 0);
+        texBase += partBase <= id ? ((ac[id - partBase][12] || 1) - 1) : 0;
       }
       state.A = texBase;
       sortMeshTriangles(meshTris, K, meshTris.length >> 4, state);
@@ -996,36 +1045,32 @@ export function renderSector(sectorId, planes, state) {
       v1.f = meshTris[off + 5]; v1.h = meshTris[off + 6];
       v2.f = meshTris[off + 7]; v2.h = meshTris[off + 8];
       let polyV = clipTriangleToFrustum(outV, inV, planes, state.t);
-      if (polyV !== 0) {
+      if (polyV >= 3) {
+        polyV -= 2;
         if (isUnit) {
           const tex = meshTris[off + 9];
           state.A = tex;
           if (tex > 6) {
-            polyV -= 1;
             while (--polyV >= 0) {
               drawPerspectiveLitTriangle(fan0, outV[polyV + 1], outV[polyV + 2], state);
             }
           } else {
             state.A = state.i[unitIdx].K;
-            polyV -= 1;
             while (--polyV >= 0) {
               drawUnitTriangle(fan0, outV[polyV + 1], outV[polyV + 2], state);
             }
           }
         } else if (state.A > 6) {
           if (!isCulled) {
-            polyV -= 1;
             while (--polyV >= 0) {
               drawTransparentPropTriangle(fan0, outV[polyV + 1], outV[polyV + 2], state);
             }
           } else {
-            polyV -= 1;
             while (--polyV >= 0) {
               drawPerspectiveLitTriangle(fan0, outV[polyV + 1], outV[polyV + 2], state);
             }
           }
         } else {
-          polyV -= 1;
           while (--polyV >= 0) {
             drawUnitTriangle(fan0, outV[polyV + 1], outV[polyV + 2], state);
           }
@@ -1064,7 +1109,7 @@ function addPointLight(verts, tris, ti, light, h2) {
 
 function attachUnitWeaponToMesh(ba, unit, state) {
   const f = unit.h;
-  const dy = unit.D;
+  const dy = wrapAngle360(unit.D);
   const radZ = UNIT_RADII_FP[unit.M];
   if (unit.M < 2) {
     if (unit.O === 1 && f < 8) {
@@ -1111,14 +1156,16 @@ function attachUnitWeaponToMesh(ba, unit, state) {
     }
   }
   ba.o = 0;
-  ba.p = 359 - unit.D;
+  ba.p = wrapAngle360(359 - unit.D);
   ba.s = unit.O + 51;
   const mIdx = unit.M === 0 ? 1 : unit.M;
   const wMesh = state.d[ba.s];
-  if (!wMesh) return;
+  const uModel = state.h[mIdx];
+  if (!wMesh || !uModel) return false;
   ba.b = new Int16Array(wMesh.b);
   ba.a = wMesh.a;
-  transformPropMesh(ba, state.h[mIdx].d, state);
+  transformPropMesh(ba, uModel.d, state);
+  return true;
 }
 
 // Port of f.java:1741-1887 (render full 3D scene + FP weapon + damage red tint + fade)
@@ -1165,19 +1212,21 @@ export function renderScene3D(state) {
         } else {
           wy -= state.bK << 2;
         }
-        let n4 = (state.bk << 1) % 360;
-        let n3 = (state.bk * 3) % 360;
+        let n4 = wrapAngle360(state.bk << 1);
+        let n3 = wrapAngle360(state.bk * 3);
         wy -= 13 + ((COS_TABLE[n3] * 12) >> 16);
         wx = Math.max(0, Math.min(256, wx + 13 + ((SIN_TABLE[n4] * 12) >> 16)));
         wy = Math.max(0, Math.min(256, wy));
         if (frame === 5 && state.ap[10]) {
-          const rx = Math.max(0, wx - (state.bd[state.bi << 1] || 0));
-          const ry = Math.max(0, wy - (state.bd[(state.bi << 1) + 1] || 0));
+          const biIdx = Math.max(0, Math.min((state.bd.length >> 1) - 1, state.bi)) << 1;
+          const rx = Math.max(0, wx - (state.bd[biIdx] || 0));
+          const ry = Math.max(0, wy - (state.bd[biIdx + 1] || 0));
           drawRleFpWeapon(fb, 10, rx, ry, state);
         }
         if (frame === 7 && state.ap[11]) {
-          const rx = Math.max(0, wx - (state.aB[state.bi << 1] || 0));
-          const ry = Math.max(0, wy - (state.aB[(state.bi << 1) + 1] || 0));
+          const biIdx = Math.max(0, Math.min((state.aB.length >> 1) - 1, state.bi)) << 1;
+          const rx = Math.max(0, wx - (state.aB[biIdx] || 0));
+          const ry = Math.max(0, wy - (state.aB[biIdx + 1] || 0));
           drawRleFpWeapon(fb, 11, rx, ry, state);
         }
         drawRleFpWeapon(fb, frame, wx, wy, state);

@@ -53,7 +53,7 @@ test('3D software rasterizer produces richly textured non-black pixels across ca
   const textPack = createTextPack(assets.rawTexts);
   const sim = new Clone3DSim(assets, textPack, null, { lang: 'vi' });
 
-  for (const lvl of [1, 2, 4, 6, 10, 12]) {
+  for (let lvl = 1; lvl <= 12; lvl += 1) {
     sim.startNewGame(lvl, false);
     if (sim.cutsceneActive) sim.skipCutscene();
     sim.stepTick({});
@@ -211,4 +211,180 @@ test('walking out of spawn across sectors keeps valid AABB, grounded Z, and >75%
     }
     assert.ok(visited.size >= 2, `lvl${lvl} must cross into neighboring sector(s), only saw ${[...visited]}`);
   }
+});
+
+test('wall-occluded raycasting blocks shots behind solid walls and allows clear LOS hits', () => {
+  const assets = loadAssetsNode();
+  const sim = new Clone3DSim(assets, createTextPack(assets.rawTexts), null, { lang: 'en' });
+  sim.startNewGame(1, false);
+  sim.skipCutscene();
+
+  const st = sim.state;
+  const p0 = st.i[0];
+  // Unlock rifle (weapon 3) with plenty of ammo
+  st.by[3] = 1;
+  st.aj = 3;
+  st.l[3] = 30;
+  st.k[3] = 120;
+
+  // Find a living enemy in a DIFFERENT sector from p0 that has no LOS to p0
+  const occluded = st.i.find((u, idx) => idx > 0 && u && !u.k && u.K > 2 && u.B !== p0.B && !sim._hasLineOfSight(p0, u));
+  assert.ok(occluded, 'lvl1 should have an enemy occluded behind walls from spawn');
+
+  const dx = (occluded.w - p0.w) >> 16;
+  const dy = (occluded.x - p0.x) >> 16;
+  const yaw = ((Math.atan2(-dx, -dy) * 180) / Math.PI + 360) % 360;
+  p0.D = Math.round(yaw);
+  p0.C = 270;
+  sim._syncCameraToPlayer();
+
+  const hpBefore = occluded.s;
+  for (let t = 0; t < 15; t += 1) {
+    sim.stepTick({ fire: t % 3 === 0 });
+  }
+  assert.equal(occluded.s, hpBefore, 'enemy behind solid wall must NOT take damage from occluded shot');
+
+  // Now move an enemy right in front of player in the same sector with clear LOS and shoot
+  const target = occluded;
+  const rad = (p0.D * Math.PI) / 180;
+  target.w = p0.w - Math.round(Math.sin(rad) * 160 * 65536);
+  target.x = p0.x - Math.round(Math.cos(rad) * 160 * 65536);
+  target.y = p0.y;
+  target.B = p0.B;
+  target.N = true;
+  target.s = 100;
+  assert.equal(sim._hasLineOfSight(p0, target), true, 'unit placed directly ahead in same sector must have LOS');
+
+  st.bt = 0;
+  st.l[3] = 30;
+  for (let t = 0; t < 10; t += 1) {
+    sim.stepTick({ fire: true });
+  }
+  assert.ok(target.s < 100 || target.k, 'enemy in clear LOS must take damage or die when shot');
+});
+
+test('friendly clone allies obey squad commands, never shoot player, and enemy guards have K > 2', () => {
+  const assets = loadAssetsNode();
+  const sim = new Clone3DSim(assets, createTextPack(assets.rawTexts), null, { lang: 'en' });
+  sim.startNewGame(1, false);
+  sim.skipCutscene();
+
+  const allies = sim.state.i.filter((u, idx) => idx > 0 && u && u.K < 3);
+  const enemies = sim.state.i.filter((u, idx) => idx > 0 && u && u.K > 2);
+  assert.ok(allies.length >= 1, 'lvl1 should contain friendly clone allies (K < 3)');
+  assert.ok(enemies.length >= 1, 'lvl1 should contain enemy guards (K > 2)');
+
+  const p0 = sim.state.i[0];
+  p0.s = 100;
+  // Place an ally near player and run ticks; player HP must stay 100 (allies never attack player)
+  const ally = allies[0];
+  ally.w = p0.w + (80 << 16);
+  ally.x = p0.x;
+  ally.y = p0.y;
+  ally.B = p0.B;
+  ally.N = true;
+  for (let t = 0; t < 20; t += 1) sim.stepTick({});
+  assert.equal(p0.s, 100, 'friendly clone ally must never damage the player');
+
+  // Squad popup commands (* -> 1 Follow / 2 Hold)
+  sim.stepTick({ squadPopup: true });
+  assert.equal(sim.squadPopupOpen, true, 'squadPopup input opens * command popup');
+  sim.stepTick({ digit2: true });
+  assert.equal(sim.squadPopupOpen, false);
+  assert.equal(sim.squadHold, true, 'digit2 sets squadHold=true');
+  sim.stepTick({ squadPopup: true });
+  sim.stepTick({ digit1: true });
+  assert.equal(sim.squadHold, false, 'digit1 sets squadHold=false (Follow)');
+});
+
+test('doors open near player, pickups grant weapons/ammo, cutscenes step VM, and Space Invaders progresses', () => {
+  const assets = loadAssetsNode();
+  const sim = new Clone3DSim(assets, createTextPack(assets.rawTexts), null, { lang: 'en' });
+
+  // Cutscene VM steps before skip
+  sim.startNewGame(1, false);
+  assert.equal(sim.cutsceneActive, true);
+  assert.ok(sim.scriptCmds.length > 0);
+  for (let t = 0; t < 5; t += 1) sim.stepTick({});
+  sim.skipCutscene();
+  assert.equal(sim.cutsceneActive, false);
+
+  // Doors: load lvl2 which has sliding split-panel doors, move p0 near a door, step _stepDoors, verify Q[sec] opens (0)
+  sim.startNewGame(2, false);
+  sim.skipCutscene();
+  const st = sim.state;
+  let doorSecIdx = -1;
+  for (let s = 0; s < st.Y; s += 1) {
+    const sec = st.g[s];
+    if (sec && sec.c - sec.o === 2 && st.Q[s] >= 0 && st.Q[s] !== 10) {
+      const pFirst = st.e[sec.o];
+      if (pFirst && ((pFirst.s > 2 && pFirst.s < 7) || (pFirst.s > 33 && pFirst.s < 38))) {
+        doorSecIdx = s;
+        break;
+      }
+    }
+  }
+  assert.ok(doorSecIdx >= 0, 'lvl2 should have at least one sliding door sector');
+  const dSec = st.g[doorSecIdx];
+  const p0 = st.i[0];
+  p0.w = (dSec.g + dSec.d) >> 1;
+  p0.x = (dSec.h + dSec.e) >> 1;
+  for (let t = 0; t < 15; t += 1) sim._stepDoors();
+  assert.equal(st.Q[doorSecIdx], 0, 'door sector Q[sec] must open (0) when player is nearby');
+
+  // Pickups: place a weapon pickup prop (s=53 -> weapon 2 Shotgun) on player and step pickups
+  const weaponPickup = st.e.find((pr) => pr && pr.s >= 52 && pr.s <= 55) || (() => {
+    const pr = { l: p0.w, m: p0.x, n: p0.y, q: p0.B, s: 53, t: true };
+    st.e[st.N++] = pr;
+    return pr;
+  })();
+  weaponPickup.l = p0.w;
+  weaponPickup.m = p0.x;
+  weaponPickup.n = p0.y;
+  weaponPickup.t = true;
+  const wIdx = weaponPickup.s - 51;
+  st.by[wIdx] = 0;
+  sim._stepPickups(p0);
+  assert.equal(st.by[wIdx], 1, 'pickup unlocks corresponding weapon');
+  assert.equal(weaponPickup.t, false, 'pickup becomes inactive after collection');
+
+  // Space Invaders: verify b.java WIDTHS, alien killing, and score increase
+  sim.invaders.reset(true);
+  assert.deepEqual(sim.invaders.WIDTHS, [11, 9, 9, 9, 5, 1]);
+  assert.equal(sim.invaders.aliens.length, 20);
+  sim.invaders.mode = 1;
+  const targetAlien = sim.invaders.aliens[15];
+  sim.invaders.playerX = targetAlien.x;
+  sim.invaders.fireOrConfirm();
+  for (let t = 0; t < 50; t += 1) sim.invaders.step({});
+  assert.ok(sim.invaders.score > 0 || sim.invaders.aliens.some((a) => a.alive <= 0), 'Space Invaders shot hits alien');
+});
+
+test('clipped unit and prop fan triangulation does not read stale state.x vertices on lvl1 spawn', () => {
+  const assets = loadAssetsNode();
+  const sim = new Clone3DSim(assets, createTextPack(assets.rawTexts), null, { lang: 'vi' });
+  sim.startNewGame(1, false);
+  sim.skipCutscene();
+  sim.stepTick({});
+  const st = sim.state;
+
+  // Render full lvl1 spawn scene, then isolate unit 1 only with sector geometry enabled
+  for (let i = 1; i < st.ah; i += 1) {
+    if (st.i[i]) st.i[i].N = i === 1;
+  }
+  collectVisibleSectors([126, 127, 120, 121], st.X, st);
+  renderScene3D(st);
+
+  // Unit 1 is off to the right in sector 6 (X >= 120); no orange unit pixels may streak into X < 100
+  let orangeLeftHalf = 0;
+  for (let y = 0; y < 250; y += 1) {
+    for (let x = 0; x < 100; x += 1) {
+      const c = st.s[y * 240 + x];
+      const r = (c >> 16) & 0xff;
+      const g = (c >> 8) & 0xff;
+      const b = c & 0xff;
+      if (r > 130 && r > g + 35 && g > b + 20) orangeLeftHalf += 1;
+    }
+  }
+  assert.equal(orangeLeftHalf, 0, `clipped unit 1 must not streak into X < 100 (found ${orangeLeftHalf} px)`);
 });

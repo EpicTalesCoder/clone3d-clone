@@ -3,7 +3,7 @@ import { mountPhaserRuntime } from './phaser-engine.js';
 import { createOriginalFont } from './font-original.js';
 import { parseCccTable } from './clone3d-io.js';
 import { Clone3DSim } from './clone3d-sim.js';
-import { OriginalRenderer } from './render-original.js';
+import { getMenuHitTest, getSquadPopupHitTest, OriginalRenderer } from './render-original.js';
 import { Clone3DAudio } from './clone3d-audio.js';
 import { MultiplayerClient, mergeRemoteInput } from './multiplayer.js';
 import { createTextPack, LANG_ORDER, loadPersistentData, savePersistentData } from './storage-i18n.js';
@@ -33,7 +33,7 @@ async function loadAllAssets() {
     fetchTexPromises[i] = fetchBytes(`assets/w/w${i}.png`);
   }
   const fetchPropPromises = {};
-  for (let i = 0; i <= 44; i += 1) {
+  for (let i = 0; i <= 58; i += 1) {
     fetchPropPromises[i] = fetchBytes(`assets/o/o${i}.png`);
   }
   const fetchFpPromises = {};
@@ -135,8 +135,9 @@ async function bootstrap() {
   const textPack = createTextPack(assets.rawTexts);
   const audio = new Clone3DAudio();
   audio.setAssets(assets.midi, assets.wavs);
-  audio.sfxEnabled = saved.saveBytes?.[1] !== 0;
-  audio.musicEnabled = saved.saveBytes?.[16] !== 0;
+  audio.setVolume(saved.saveBytes?.[0] ?? 60);
+  audio.setSoundEnabled(saved.saveBytes?.[1] !== 0);
+  audio.setMusicEnabled(saved.saveBytes?.[16] !== 0);
 
   const sim = new Clone3DSim(assets, textPack, audio, saved);
   const renderer = new OriginalRenderer({
@@ -169,6 +170,8 @@ async function bootstrap() {
   const btnFullscreen = document.getElementById('btn-fullscreen');
 
   const guestInputs = new Map();
+  let lastSoundUiState = null;
+  let lastEndMenuRecorded = false;
 
   function refreshDomLocalization() {
     const ui = textPack.getUi(sim.lang);
@@ -176,6 +179,7 @@ async function bootstrap() {
     btnMpLobby.textContent = ui.mpToolbarMp;
     btnLang.textContent = ui.mpToolbarLang;
     btnSound.textContent = `${ui.mpToolbarSound}${sim.soundEnabled ? ' ON' : ' OFF'}`;
+    lastSoundUiState = sim.soundEnabled;
     btnFullscreen.textContent = ui.mpToolbarFull;
 
     document.getElementById('mp-title').textContent = ui.mpTitle;
@@ -352,11 +356,13 @@ async function bootstrap() {
     e.currentTarget.blur();
     audio.unlock();
     sim.soundEnabled = !sim.soundEnabled;
-    audio.sfxEnabled = sim.soundEnabled;
-    audio.musicEnabled = sim.soundEnabled && sim.musicEnabled;
-    if (!audio.musicEnabled) audio.stopMidi();
+    sim.saveBytes[1] = sim.soundEnabled ? 1 : 0;
+    audio.setSoundEnabled(sim.soundEnabled);
+    audio.setMusicEnabled(sim.soundEnabled && sim.musicEnabled);
+    if (!sim.soundEnabled || !sim.musicEnabled) audio.stopMidi();
     else sim._playLevelMusic();
     refreshDomLocalization();
+    savePersistentData({ lang: sim.lang, saveBytes: Array.from(sim.saveBytes), records: sim.records });
     canvas.focus();
   });
   btnFullscreen.addEventListener('click', (e) => {
@@ -367,12 +373,33 @@ async function bootstrap() {
     canvas.focus();
   });
 
-  // Keyboard + Pointer Input State (event.code Telex/IME safe)
+  // Keyboard + Pointer Input State (Telex/IME-safe via event.code)
   const keys = new Set();
-  let pendingMenuClicks = [];
   let pendingDiscrete = { fire: false, interact: false, weaponCycle: false, crouchToggle: false, squadPopup: false, digit1: false, digit2: false, hash: false };
   let pendingMouseYaw = 0;
   let pendingMousePitch = 0;
+  let inertiaYawVel = 0;
+
+  let dragActive = false;
+  let dragLastX = 0;
+  let dragLastY = 0;
+  let dragDistance = 0;
+
+  function canvasCoords(ev) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: Math.trunc(((ev.clientX - rect.left) * 240) / Math.max(1, rect.width)),
+      y: Math.trunc(((ev.clientY - rect.top) * 320) / Math.max(1, rect.height)),
+    };
+  }
+
+  function extractCheatChar(ev) {
+    if (ev.key === '#' || (ev.shiftKey && ev.code === 'Digit3')) return '#';
+    if (/^Digit([0-9])$/.test(ev.code) && !ev.shiftKey) return ev.code.slice(5);
+    if (/^Numpad([0-9])$/.test(ev.code)) return ev.code.slice(6);
+    if (/^[0-9]$/.test(ev.key)) return ev.key;
+    return '';
+  }
 
   window.addEventListener('keydown', (ev) => {
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(ev.target?.tagName)) return;
@@ -382,34 +409,48 @@ async function bootstrap() {
 
     if (sim.screenMode !== 'game') {
       ev.preventDefault();
+      const isHash = ev.key === '#' || (ev.shiftKey && code === 'Digit3');
       sim.handleMenuInput({
         up: code === 'ArrowUp' || code === 'KeyW' || code === 'Numpad8' || code === 'Digit2',
         down: code === 'ArrowDown' || code === 'KeyS' || code === 'Numpad2' || code === 'Digit8',
         left: code === 'ArrowLeft' || code === 'KeyA' || code === 'Numpad4' || code === 'Digit4',
         right: code === 'ArrowRight' || code === 'KeyD' || code === 'Numpad6' || code === 'Digit6',
         ok: code === 'Enter' || code === 'Space' || code === 'Digit5' || code === 'Numpad5' || code === 'KeyF',
-        fire: code === 'Space' || code === 'Digit5',
+        fire: code === 'Space' || code === 'Digit5' || code === 'Numpad5' || code === 'KeyF' || code === 'Enter',
         back: code === 'Escape' || code === 'Backspace' || code === 'KeyM',
-        hash: ev.key === '#' || code === 'Escape' || code === 'Backspace',
-        cheatChar: ev.key === '#' || /^[0-9]$/.test(ev.key) ? ev.key : '',
+        hash: isHash || code === 'Escape' || code === 'Backspace',
+        cheatChar: extractCheatChar(ev),
       });
       return;
     }
 
-    if (code === 'Escape' || ev.key === '#') {
+    if (code === 'Escape' || ev.key === '#' || (ev.shiftKey && code === 'Digit3')) {
       ev.preventDefault();
       if (sim.cutsceneActive) sim.skipCutscene();
-      else { sim.screenMode = 'menu'; sim.menuId = 9; sim.menuCursor = 0; }
+      else if (sim.squadPopupOpen) sim.squadPopupOpen = false;
+      else {
+        sim.screenMode = 'menu';
+        sim.menuId = 9;
+        sim.menuCursor = 0;
+        sim._playLevelMusic?.();
+      }
       return;
     }
-    if (code === 'Digit0' || code === 'Numpad0' || code === 'KeyR' || code === 'KeyE') {
-      if (code === 'Digit0' || code === 'Numpad0' || code === 'KeyR') pendingDiscrete.interact = true;
+    if (code === 'Digit0' || code === 'Numpad0' || code === 'KeyR') {
+      if (sim.squadPopupOpen) sim.squadPopupOpen = false;
+      else pendingDiscrete.interact = true;
+    }
+    if (code === 'Tab') {
+      ev.preventDefault();
+      pendingDiscrete.weaponCycle = true;
     }
     if (code === 'KeyF' || code === 'Space' || code === 'Enter' || code === 'Digit5' || code === 'Numpad5') {
       pendingDiscrete.fire = true;
     }
     if (code === 'KeyC' || code === 'ControlLeft') pendingDiscrete.crouchToggle = true;
-    if (ev.key === '*' || code === 'NumpadMultiply') pendingDiscrete.squadPopup = true;
+    if (ev.key === '*' || code === 'NumpadMultiply' || (ev.shiftKey && code === 'Digit8')) {
+      pendingDiscrete.squadPopup = true;
+    }
     if (code === 'Digit1') pendingDiscrete.digit1 = true;
     if (code === 'Digit2') pendingDiscrete.digit2 = true;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) ev.preventDefault();
@@ -419,50 +460,159 @@ async function bootstrap() {
     keys.delete(ev.code);
   });
 
-  canvas.addEventListener('click', (ev) => {
+  window.addEventListener('blur', () => {
+    keys.clear();
+    dragActive = false;
+  });
+
+  canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
+
+  canvas.addEventListener('mousedown', (ev) => {
     audio.unlock();
     canvas.focus();
-    const rect = canvas.getBoundingClientRect();
-    const x = Math.trunc(((ev.clientX - rect.left) * 240) / Math.max(1, rect.width));
-    const y = Math.trunc(((ev.clientY - rect.top) * 320) / Math.max(1, rect.height));
-    if (sim.screenMode !== 'game') {
-      if (y >= 290 && x > 140 && sim.menuId > 1) {
-        sim.handleMenuInput({ back: true });
-      } else {
-        pendingMenuClicks.push({ x, y });
-        sim.handleMenuInput({ ok: true, fire: true });
-      }
-    } else {
-      pendingDiscrete.fire = true;
-      canvas.requestPointerLock?.();
+    if (sim.screenMode === 'game' && ev.button === 0) {
+      dragActive = true;
+      dragLastX = ev.clientX;
+      dragLastY = ev.clientY;
+      dragDistance = 0;
     }
   });
 
+  window.addEventListener('mouseup', () => {
+    dragActive = false;
+  });
+
+  canvas.addEventListener('wheel', (ev) => {
+    if (sim.screenMode === 'menu') {
+      ev.preventDefault();
+      sim.handleMenuInput(ev.deltaY < 0 ? { up: true } : { down: true });
+    } else if (sim.screenMode === 'game' && !sim.cutsceneActive) {
+      ev.preventDefault();
+      pendingDiscrete.weaponCycle = true;
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('click', (ev) => {
+    audio.unlock();
+    canvas.focus();
+    const { x, y } = canvasCoords(ev);
+
+    if (sim.screenMode === 'splash') {
+      sim.handleMenuInput({ ok: true });
+      return;
+    }
+
+    if (sim.screenMode === 'invaders' || sim.menuId === 28) {
+      if (y >= 286 && x >= 130) {
+        sim.handleMenuInput({ back: true, hash: true });
+      } else {
+        sim.handleMenuInput({ ok: true, fire: true });
+      }
+      return;
+    }
+
+    if (sim.screenMode !== 'game') {
+      const hit = getMenuHitTest(sim, textPack, font, x, y);
+      if (!hit) {
+        if (sim.menuId === 0) sim.handleMenuInput({ ok: true });
+        return;
+      }
+      if (hit.zone === 'title' || hit.zone === 'softkey_left') {
+        sim.handleMenuInput({ ok: true, fire: true });
+      } else if (hit.zone === 'softkey_right') {
+        sim.handleMenuInput({ back: true });
+      } else if (hit.zone === 'scroll_up' || hit.zone === 'arrow_up') {
+        sim.handleMenuInput({ up: true });
+      } else if (hit.zone === 'scroll_down' || hit.zone === 'arrow_down') {
+        sim.handleMenuInput({ down: true });
+      } else if (hit.zone === 'row') {
+        sim.menuCursor = hit.index;
+        sim.handleMenuInput({ ok: true, fire: true });
+      }
+      return;
+    }
+
+    // Active 3D game click
+    if (dragDistance > 6) return;
+    if (sim.cutsceneActive) {
+      sim.skipCutscene();
+      return;
+    }
+    if (sim.squadPopupOpen) {
+      const sqHit = getSquadPopupHitTest(font, textPack.getG(sim.lang), x, y);
+      if (sqHit) {
+        if (sqHit.row === 0) sim.squadPopupOpen = false;
+        else if (sqHit.row === 1) pendingDiscrete.digit1 = true;
+        else if (sqHit.row === 2) pendingDiscrete.digit2 = true;
+        return;
+      }
+    }
+
+    pendingDiscrete.fire = true;
+    try {
+      const p = canvas.requestPointerLock?.();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {}
+  });
+
   window.addEventListener('mousemove', (ev) => {
+    const sensMul = 0.25 + ((sim.sensitivity || 10) / 20) * 0.45;
     if (document.pointerLockElement === canvas && sim.screenMode === 'game') {
-      pendingMouseYaw += ev.movementX * 0.35;
-      pendingMousePitch += ev.movementY * 0.25;
+      // Non-inverted mouse look: +X turns right, -Y looks up
+      pendingMouseYaw += ev.movementX * sensMul;
+      pendingMousePitch += ev.movementY * (sensMul * 0.72);
+    } else if (dragActive && sim.screenMode === 'game') {
+      const dx = ev.clientX - dragLastX;
+      const dy = ev.clientY - dragLastY;
+      dragLastX = ev.clientX;
+      dragLastY = ev.clientY;
+      dragDistance += Math.abs(dx) + Math.abs(dy);
+      const rect = canvas.getBoundingClientRect();
+      const scale = 240 / Math.max(120, rect.width);
+      pendingMouseYaw += dx * scale * sensMul * 1.45;
+      pendingMousePitch += dy * scale * sensMul * 1.05;
+    } else if (sim.screenMode === 'menu' && sim.menuId > 0 && ev.target === canvas) {
+      const { x, y } = canvasCoords(ev);
+      const hit = getMenuHitTest(sim, textPack, font, x, y);
+      if (hit?.zone === 'row') {
+        sim.menuCursor = hit.index;
+      }
     }
   });
 
   function readLocalInput() {
-    const dyaw = Math.trunc(pendingMouseYaw);
+    const layoutB = sim.controlLayout === 1;
+    const rawTurnLeft = keys.has('ArrowLeft') || keys.has('KeyQ') || keys.has('Digit4') || keys.has('Numpad4');
+    const rawTurnRight = keys.has('ArrowRight') || keys.has('KeyE') || keys.has('Digit6') || keys.has('Numpad6');
+    const suppressDigitsForSquad = sim.squadPopupOpen && (pendingDiscrete.digit1 || pendingDiscrete.digit2);
+
+    let mouseYaw = pendingMouseYaw;
+    pendingMouseYaw = 0;
     const dpitch = Math.trunc(pendingMousePitch);
-    pendingMouseYaw -= dyaw;
     pendingMousePitch -= dpitch;
 
+    if (sim.inertiaEnabled) {
+      inertiaYawVel = inertiaYawVel * 0.58 + mouseYaw * 0.42;
+      if (Math.abs(inertiaYawVel) < 0.15) inertiaYawVel = 0;
+      mouseYaw = inertiaYawVel;
+    } else {
+      inertiaYawVel = 0;
+    }
+    const dyaw = Math.trunc(mouseYaw);
+    if (!sim.inertiaEnabled) pendingMouseYaw += mouseYaw - dyaw;
+
     const input = {
-      forward: keys.has('KeyW') || keys.has('ArrowUp') || keys.has('Digit2') || keys.has('Numpad8'),
-      backward: keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Digit8') || keys.has('Numpad2'),
-      turnLeft: keys.has('ArrowLeft') || keys.has('KeyQ') || keys.has('Digit4') || keys.has('Numpad4'),
-      turnRight: keys.has('ArrowRight') || keys.has('KeyE') || keys.has('Digit6') || keys.has('Numpad6'),
-      strafeLeft: keys.has('KeyA') || keys.has('KeyZ') || keys.has('Digit7'),
-      strafeRight: keys.has('KeyD') || keys.has('KeyX') || keys.has('Digit9'),
-      lookUp: keys.has('Digit3') || keys.has('Numpad9'),
-      lookDown: keys.has('Digit1') || keys.has('Numpad7'),
-      fire: pendingDiscrete.fire || keys.has('Space') || keys.has('Digit5'),
+      forward: keys.has('KeyW') || keys.has('ArrowUp') || keys.has('Numpad8') || (!suppressDigitsForSquad && keys.has('Digit2')),
+      backward: keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Numpad2') || keys.has('Digit8'),
+      turnLeft: rawTurnLeft,
+      turnRight: rawTurnRight,
+      strafeLeft: keys.has('KeyA') || keys.has('KeyZ') || (!layoutB && keys.has('Digit7')) || (layoutB && !suppressDigitsForSquad && keys.has('Digit1')),
+      strafeRight: keys.has('KeyD') || keys.has('KeyX') || (!layoutB && keys.has('Digit9')) || (layoutB && keys.has('Digit3')),
+      lookUp: keys.has('Numpad9') || (!layoutB && keys.has('Digit3')) || (layoutB && keys.has('Digit9')),
+      lookDown: keys.has('Numpad7') || (!layoutB && !suppressDigitsForSquad && keys.has('Digit1')) || (layoutB && keys.has('Digit7')),
+      fire: pendingDiscrete.fire || keys.has('Space') || keys.has('Digit5') || keys.has('Numpad5') || keys.has('KeyF'),
       interact: pendingDiscrete.interact,
-      weaponCycle: false,
+      weaponCycle: pendingDiscrete.weaponCycle,
       crouchToggle: pendingDiscrete.crouchToggle,
       squadPopup: pendingDiscrete.squadPopup,
       digit1: pendingDiscrete.digit1,
@@ -504,10 +654,8 @@ async function bootstrap() {
       const inp = readLocalInput();
       if (sim.mpActive && mp.role === 'guest') {
         mp.sendInput(inp);
-        // Client predicts smooth look/move on local slot while snapshots correct
         sim.stepTick(inp);
       } else {
-        // Apply buffered remote guest inputs on host
         if (sim.mpActive && mp.role === 'host') {
           for (const pl of sim.mpPlayers) {
             if (pl.slot === 0) continue;
@@ -534,6 +682,26 @@ async function bootstrap() {
         sim.stepTick(inp);
         if (sim.mpActive && mp.role === 'host') {
           mp.sendSnapshot(sim.packMpSnapshot());
+        }
+      }
+
+      // Sync toolbar sound label & volume/records cleanly
+      if (lastSoundUiState !== sim.soundEnabled) {
+        audio.setSoundEnabled(sim.soundEnabled);
+        audio.setMusicEnabled(sim.soundEnabled && sim.musicEnabled);
+        refreshDomLocalization();
+      }
+      if (sim.screenMode === 'game') {
+        lastEndMenuRecorded = false;
+      } else if (!sim.mpActive && sim.screenMode === 'menu' && (sim.menuId === 29 || sim.menuId === 30) && !lastEndMenuRecorded) {
+        lastEndMenuRecorded = true;
+        if (sim.score > 0) {
+          const name = (mpNameInput.value || 'CLONE-01').trim().slice(0, 10) || 'CLONE-01';
+          const nextRecs = [...(sim.records || []), { name, score: sim.score, level: sim.currentLevel }]
+            .sort((a, b) => (b.score || 0) - (a.score || 0))
+            .slice(0, 10);
+          sim.records = nextRecs;
+          savePersistentData({ lang: sim.lang, saveBytes: Array.from(sim.saveBytes), records: nextRecs });
         }
       }
     },

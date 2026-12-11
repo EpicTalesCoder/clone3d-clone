@@ -37,8 +37,10 @@ function tokenizeClusters(text) {
       clusters.push({ base: 'D', marks: ['dbar'] });
     } else if (ch === '·' || ch === '•' || ch === '–' || ch === '—') {
       clusters.push({ base: '-', marks: [] });
-    } else if (ch === 'Ё' || ch === 'ё' || ch === '¸') {
+    } else if (ch === 'Ё') {
       clusters.push({ base: 'Е', marks: [] });
+    } else if (ch === 'ё' || ch === '¸') {
+      clusters.push({ base: 'е', marks: [] });
     } else {
       clusters.push({ base: ch, marks: [] });
     }

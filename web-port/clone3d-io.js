@@ -91,11 +91,12 @@ export function wrapText(text, font, maxWidth, wrap = true, trimTrailingSpace = 
       n4 = 0;
       if (n11 < n3) {
         if (n11 + 1 < n3) {
-          n11 += 1;
+          const next = str.charCodeAt(n11 + 1);
+          if ((next === 10 || next === 13) && next !== n13) {
+            n11 += 1;
+          }
         }
-        n11 += 1;
-        n10 = n11;
-        n11 -= 1;
+        n10 = n11 + 1;
       } else {
         n10 = n3;
       }

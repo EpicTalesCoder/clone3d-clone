@@ -85,7 +85,9 @@ export function drawRectMIDP(ctx, x, y, width, height, color) {
   const rw = Math.round(width);
   const rh = Math.round(height);
   if (rw < 0 || rh < 0) return;
-  if (color) ctx.fillStyle = color;
+  if (color !== undefined && color !== null) {
+    ctx.fillStyle = typeof color === 'number' ? colorHex(color) : color;
+  }
   if (rw === 0 || rh === 0) {
     ctx.fillRect(rx, ry, rw + 1, rh + 1);
     return;
@@ -102,7 +104,9 @@ export function drawLineMIDP(ctx, x0, y0, x1, y1, color) {
   let iy0 = Math.round(y0);
   const ix1 = Math.round(x1);
   const iy1 = Math.round(y1);
-  if (color) ctx.fillStyle = color;
+  if (color !== undefined && color !== null) {
+    ctx.fillStyle = typeof color === 'number' ? colorHex(color) : color;
+  }
   const dx = Math.abs(ix1 - ix0);
   const sx = ix0 < ix1 ? 1 : -1;
   const dy = -Math.abs(iy1 - iy0);
@@ -125,7 +129,9 @@ export function drawLineMIDP(ctx, x0, y0, x1, y1, color) {
 
 // Crisp integer scanline triangle fill matching MIDP Graphics.fillTriangle
 export function fillTriangleMIDP(ctx, x0, y0, x1, y1, x2, y2, color) {
-  if (color) ctx.fillStyle = color;
+  if (color !== undefined && color !== null) {
+    ctx.fillStyle = typeof color === 'number' ? colorHex(color) : color;
+  }
   const pts = [
     [Math.round(x0), Math.round(y0)],
     [Math.round(x1), Math.round(y1)],
@@ -158,9 +164,12 @@ export function fillTriangleMIDP(ctx, x0, y0, x1, y1, x2, y2, color) {
 }
 
 // Port of m.java:18-64 (semi-transparent black fillRect)
-export function fillAlphaRectMIDP(ctx, x, y, w, h, alpha255) {
+export function fillAlphaRectMIDP(ctx, x, y, w, h, alpha255, rgb = 0) {
   ctx.save();
-  ctx.fillStyle = `rgba(0,0,0,${Math.max(0, Math.min(255, alpha255)) / 255})`;
+  const r = (rgb >> 16) & 0xff;
+  const g = (rgb >> 8) & 0xff;
+  const b = rgb & 0xff;
+  ctx.fillStyle = `rgba(${r},${g},${b},${Math.max(0, Math.min(255, alpha255)) / 255})`;
   ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   ctx.restore();
 }

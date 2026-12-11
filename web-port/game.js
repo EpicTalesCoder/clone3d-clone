@@ -171,7 +171,6 @@ async function bootstrap() {
 
   const guestInputs = new Map();
   let lastSoundUiState = null;
-  let lastEndMenuRecorded = false;
 
   function refreshDomLocalization() {
     const ui = textPack.getUi(sim.lang);
@@ -685,24 +684,11 @@ async function bootstrap() {
         }
       }
 
-      // Sync toolbar sound label & volume/records cleanly
+      // Sync toolbar sound label & volume cleanly
       if (lastSoundUiState !== sim.soundEnabled) {
         audio.setSoundEnabled(sim.soundEnabled);
         audio.setMusicEnabled(sim.soundEnabled && sim.musicEnabled);
         refreshDomLocalization();
-      }
-      if (sim.screenMode === 'game') {
-        lastEndMenuRecorded = false;
-      } else if (!sim.mpActive && sim.screenMode === 'menu' && (sim.menuId === 29 || sim.menuId === 30) && !lastEndMenuRecorded) {
-        lastEndMenuRecorded = true;
-        if (sim.score > 0) {
-          const name = (mpNameInput.value || 'CLONE-01').trim().slice(0, 10) || 'CLONE-01';
-          const nextRecs = [...(sim.records || []), { name, score: sim.score, level: sim.currentLevel }]
-            .sort((a, b) => (b.score || 0) - (a.score || 0))
-            .slice(0, 10);
-          sim.records = nextRecs;
-          savePersistentData({ lang: sim.lang, saveBytes: Array.from(sim.saveBytes), records: nextRecs });
-        }
       }
     },
     onFrameInterpolate() {

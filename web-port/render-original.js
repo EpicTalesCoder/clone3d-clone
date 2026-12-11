@@ -115,6 +115,7 @@ export class OriginalRenderer {
     this.slideAnim = new Int8Array(32); // v.x[var4] 0..8
     this.visorFlash = 0; // r.k low-HP red flash counter
     this.squadCursor = 1; // v.o in squad popup
+    this.letterboxF = 0; // r.F cutscene letterbox bars (0..8)
   }
 
   _ensureViewportBuffer() {
@@ -177,9 +178,15 @@ export class OriginalRenderer {
       });
     }
 
-    // Letterbox bars (r.F)
-    if (sim.bannerAlpha > 0) {
-      const h = (17 * sim.bannerAlpha) >> 3;
+    // Letterbox bars (r.F: ramps 0..8 during u.a cutscenes)
+    if (sim.cutsceneActive) {
+      if (this.letterboxF < 8) this.letterboxF += 1;
+    } else if (this.letterboxF > 0) {
+      this.letterboxF -= 1;
+    }
+    const lbAlpha = Math.max(sim.bannerAlpha || 0, this.letterboxF);
+    if (lbAlpha > 0) {
+      const h = (17 * lbAlpha) >> 3;
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 34, 240, h);
       ctx.fillRect(0, 284 - h, 240, h);
@@ -570,11 +577,11 @@ export class OriginalRenderer {
   // Port of r.java:667-720 (Mech & Turret HUD visor with segmented health bar & low-HP red flash)
   _renderMechTurretHud(ctx, sim, G) {
     const p0 = sim.state.i[0];
-    const visIdx = sim.state.z >= 0 ? sim.state.z : p0.m;
-    const visUnit = sim.state.i[visIdx] || p0;
+    const isTurret = sim.state.z !== -1;
+    const visUnit = isTurret ? p0 : (sim.state.i[p0.m] || p0);
     const hp = Math.max(0, Math.min(1024, visUnit?.s ?? 0));
 
-    if (hp < 120) {
+    if (!isTurret && hp < 120) {
       this.visorFlash -= 1;
       if (this.visorFlash < 0) this.visorFlash = 2;
     } else {
@@ -683,23 +690,42 @@ export class OriginalRenderer {
     }
   }
 
-  // Port of v.java:605-660 (v.c cutscene subtitle box at bottom y=269..320)
+  // Port of v.java:605-660 (v.c cutscene subtitle box at bottom y=269..320, wraps full paragraph first)
   _renderCutsceneSubtitle(ctx, sim) {
+    if (sim.subtitleActive === false) return;
     const cur = sim.cutsceneLines[sim.cutsceneLineIdx];
     if (!cur) return;
     const lineH = this.font?.bHeight?.() || 14;
-    const shown = cur.slice(0, Math.max(1, sim.cutsceneCharPos));
-    const lines = wrapText(shown, this.font, 226, true, true);
+    const fullLines = wrapText(cur, this.font, 228, true, true);
     const maxVis = Math.max(2, Math.floor(51 / lineH));
-    const startLine = Math.max(0, lines.length - maxVis);
+
+    // Reveal characters across wrapped lines without mid-word jumping
+    let rem = Math.max(1, sim.cutsceneCharPos);
+    const visibleSlices = [];
+    let lastActiveLine = 0;
+    for (let i = 0; i < fullLines.length; i += 1) {
+      const ln = fullLines[i];
+      if (rem <= 0) break;
+      if (rem >= ln.length) {
+        visibleSlices.push(ln);
+        rem -= ln.length + 1;
+        lastActiveLine = i;
+      } else {
+        visibleSlices.push(ln.slice(0, rem));
+        lastActiveLine = i;
+        rem = 0;
+      }
+    }
+
+    const startLine = Math.max(0, lastActiveLine - (maxVis - 1));
     const boxY = 266;
     const boxH = 54;
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, boxY, 240, boxH);
     ctx.fillStyle = COLOR_CHROME;
     ctx.fillRect(0, boxY, 240, 1);
-    for (let i = 0; i < maxVis && startLine + i < lines.length; i += 1) {
-      this.font?.draw(ctx, lines[startLine + i], 6, 269 + i * lineH, 20);
+    for (let i = 0; i < maxVis && startLine + i < visibleSlices.length; i += 1) {
+      this.font?.draw(ctx, visibleSlices[startLine + i], 6, 269 + i * lineH, 20);
     }
   }
 

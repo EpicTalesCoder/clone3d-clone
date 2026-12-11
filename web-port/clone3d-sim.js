@@ -455,7 +455,23 @@ export class Clone3DSim {
     this.currentLevel = 1;
     this.lang = initialSave?.lang || 'vi';
     this.saveBytes = new Uint8Array(initialSave?.saveBytes || 400);
-    if (this.saveBytes[19] < 11) this.saveBytes[19] = 11;
+    if (!initialSave?.saveBytes) {
+      this.saveBytes[0] = 60;
+      this.saveBytes[1] = 1;
+      this.saveBytes[2] = 0;
+      this.saveBytes[11] = 10;
+      this.saveBytes[12] = 0;
+      this.saveBytes[13] = 1;
+      this.saveBytes[15] = 0;
+      this.saveBytes[16] = 1;
+      this.saveBytes[17] = 1;
+      this.saveBytes[18] = 1;
+      this.saveBytes[19] = 11;
+      this.saveBytes[20] = 1;
+      this.saveBytes[21] = 1;
+    } else if (this.saveBytes[19] < 11) {
+      this.saveBytes[19] = 11;
+    }
     this.records = Array.isArray(initialSave?.records) ? [...initialSave.records] : [];
 
     // Audio / Control settings mirroring r.java
@@ -923,7 +939,10 @@ export class Clone3DSim {
     let guard = 0;
     while (this.uA && guard < 3000) {
       guard += 1;
+      this._stepCutsceneWait();
       this._stepCutsceneVm();
+      this._stepElevators();
+      this._stepWaveSpawner();
       for (let idx = 0; idx < this.state.ah; idx += 1) {
         const u = this.state.i[idx];
         if (u && u.M !== 5) stepUnitPhysics(u, this.state);
@@ -1811,9 +1830,11 @@ export class Clone3DSim {
         }
         break;
       }
-      case 112: // 'p': trigger subtitle box
-        this.subtitleActive = true;
-        this._triggerCutsceneText(this.currentLevel - 1);
+      case 112: // 'p': trigger subtitle box (only initialize once per cutscene)
+        if (!this.subtitleActive) {
+          this.subtitleActive = true;
+          this._triggerCutsceneText(this.currentLevel - 1);
+        }
         break;
       case 113: // 'q': brightness fade ak
         st.ak = cmd[1] === 0 ? cmd[2] : st.ak + cmd[2];
@@ -2546,14 +2567,21 @@ export class Clone3DSim {
         }
       }
 
-      // Clip segment end to either portal entry or sector wall plane BEFORE testing units/props,
-      // guaranteeing neither player nor enemies can shoot through solid walls or closed doors!
+      // Clip segment end to solid walls or blocked portals BEFORE testing units/props;
+      // for open portals, keep portal boundary separate so units straddling a portal edge aren't skipped!
       const stepEnd = { j: segB.j, k: segB.k, l: segB.l };
       let hitWall = false;
+      let portalDist = stepLen;
       if (porIdx >= 0) {
-        stepEnd.j = porStart.j;
-        stepEnd.k = porStart.k;
-        stepEnd.l = porStart.l;
+        const pdx = (porStart.j - segA.j) >> 16;
+        const pdy = (porStart.k - segA.k) >> 16;
+        const pdz = (porStart.l - segA.l) >> 16;
+        portalDist = Math.max(1, Math.min(stepLen, intSqrt(pdx * pdx + pdy * pdy + pdz * pdz)));
+        if (portalBlocked) {
+          stepEnd.j = porStart.j;
+          stepEnd.k = porStart.k;
+          stepEnd.l = porStart.l;
+        }
       } else {
         const wallRes = raycastSectorWalls(curSec, segA, stepEnd, st);
         if (wallRes !== -1) hitWall = true;
@@ -2566,7 +2594,6 @@ export class Clone3DSim {
       for (let pIdx = 0; pIdx < st.N; pIdx += 1) {
         const pr = st.e[pIdx];
         if (!pr || !pr.t || pr.s === 31) continue;
-        // Skip non-blocking weapon pickups/decorations when solid test isn't needed unless barrel/glass/door
         if (pr.q !== curSec && !(portalBlocked && pr.q === nextSec)) continue;
         if (!pr.k && pr.s !== 0 && pr.s !== 9 && !(pr.s > 2 && pr.s < 7) && !(pr.s > 33 && pr.s < 38)) continue;
         if (raycastPropAabb(propHitTmp, segA, propEndTmp, pr, st) !== -1) {
@@ -2580,11 +2607,14 @@ export class Clone3DSim {
         hitWall = false;
       }
 
-      // 3. Test units in curSec along clipped [segA, stepEnd]
+      // 3. Test units in curSec along clipped segment (include portal-straddling edge up to +48u when open)
       const segDx = (stepEnd.j - segA.j) >> 16;
       const segDy = (stepEnd.k - segA.k) >> 16;
       const segDz = (stepEnd.l - segA.l) >> 16;
-      const maxSegDist = Math.max(1, Math.min(stepLen, intSqrt(segDx * segDx + segDy * segDy + segDz * segDz)));
+      const solidSegDist = Math.max(1, Math.min(stepLen, intSqrt(segDx * segDx + segDy * segDy + segDz * segDz)));
+      const maxSegDist = (porIdx >= 0 && !portalBlocked && hitPropIdx < 0)
+        ? Math.min(solidSegDist, portalDist + 48)
+        : solidSegDist;
 
       const rayStartInt = { j: segA.j >> 16, k: segA.k >> 16, l: segA.l >> 16, a: dirX, b: dirY, c: dirZ };
       const rayEndInt = { j: stepEnd.j >> 16, k: stepEnd.k >> 16, l: stepEnd.l >> 16, a: 0, b: 0, c: 0, g: 0 };
@@ -2970,16 +3000,19 @@ export class Clone3DSim {
   _turnYawTowards(unit, tx, ty, stepDeg) {
     const dx = (unit.w - tx) >> 16;
     const dy = (unit.x - ty) >> 16;
+    if (dx === 0 && dy === 0) return true;
     let aimed = false;
     unit.E[0] = -SIN_TABLE[unit.D];
     unit.E[1] = -COS_TABLE[unit.D];
     const cross = (dy * unit.E[0] - dx * unit.E[1]) >> 16;
+    const facingTarget = () => -(dx * unit.E[0] + dy * unit.E[1]) >= 0;
     if (cross < 0) {
       unit.D = wrapDeg(unit.D - stepDeg);
       unit.E[0] = -SIN_TABLE[unit.D];
       unit.E[1] = -COS_TABLE[unit.D];
-      for (let k = 0; k < stepDeg; k += 1) {
-        if (((dy * unit.E[0] - dx * unit.E[1]) >> 16) >= 0) { aimed = true; break; }
+      for (let k = 0; k <= stepDeg; k += 1) {
+        if (!facingTarget() || ((dy * unit.E[0] - dx * unit.E[1]) >> 16) < 0) break;
+        aimed = true;
         unit.D = wrapDeg(unit.D + 1);
         unit.E[0] = -SIN_TABLE[unit.D];
         unit.E[1] = -COS_TABLE[unit.D];
@@ -2988,8 +3021,9 @@ export class Clone3DSim {
       unit.D = wrapDeg(unit.D + stepDeg);
       unit.E[0] = -SIN_TABLE[unit.D];
       unit.E[1] = -COS_TABLE[unit.D];
-      for (let k = 0; k < stepDeg; k += 1) {
-        if (((dy * unit.E[0] - dx * unit.E[1]) >> 16) < 0) { aimed = true; break; }
+      for (let k = 0; k <= stepDeg; k += 1) {
+        if (!facingTarget() || ((dy * unit.E[0] - dx * unit.E[1]) >> 16) >= 0) break;
+        aimed = true;
         unit.D = wrapDeg(unit.D - 1);
         unit.E[0] = -SIN_TABLE[unit.D];
         unit.E[1] = -COS_TABLE[unit.D];
@@ -3005,14 +3039,16 @@ export class Clone3DSim {
     const test = (pitch) => ((-SIN_TABLE[pitch] * dz - fwd * COS_TABLE[pitch]) >> 16) > 0;
     if (test(unit.C)) {
       unit.C = wrapDeg(unit.C + stepDeg);
-      for (let k = 0; k < stepDeg; k += 1) {
-        if (!test(unit.C)) { aimed = true; break; }
+      for (let k = 0; k <= stepDeg; k += 1) {
+        if (test(unit.C)) break;
+        aimed = true;
         unit.C = wrapDeg(unit.C - 1);
       }
     } else {
       unit.C = wrapDeg(unit.C - stepDeg);
-      for (let k = 0; k < stepDeg; k += 1) {
-        if (test(unit.C)) { aimed = true; break; }
+      for (let k = 0; k <= stepDeg; k += 1) {
+        if (!test(unit.C)) break;
+        aimed = true;
         unit.C = wrapDeg(unit.C + 1);
       }
     }
@@ -3055,7 +3091,7 @@ export class Clone3DSim {
     const por0 = portals[sec.m[pick]];
     if (por0) {
       const nextId = por0.c === unit.B ? por0.d : por0.c;
-      if (nextId !== unit.o && nextId >= 0 && nextId < st.Y) {
+      if (nextId !== unit.o && nextId >= 0 && nextId < st.Y && st.Q[nextId] !== 10) {
         const nextSec = st.g[nextId];
         unit.o = unit.B;
         unit.p = (nextSec.d + nextSec.g) >> 1;
@@ -3064,17 +3100,29 @@ export class Clone3DSim {
         return;
       }
     }
+    let fallbackId = -1;
     for (let i = 0; i < sec.n; i += 1) {
       const por = portals[sec.m[i]];
       if (!por) continue;
       const nextId = por.c === unit.B ? por.d : por.c;
-      if (nextId >= 0 && nextId < st.Y && nextId !== unit.o) {
-        const nextSec = st.g[nextId];
-        unit.o = unit.B;
-        unit.p = (nextSec.d + nextSec.g) >> 1;
-        unit.q = (nextSec.e + nextSec.h) >> 1;
-        return;
+      if (nextId >= 0 && nextId < st.Y) {
+        if (fallbackId === -1 || st.Q[nextId] !== 10) fallbackId = nextId;
+        if (nextId !== unit.o && st.Q[nextId] !== 10) {
+          const nextSec = st.g[nextId];
+          unit.o = unit.B;
+          unit.p = (nextSec.d + nextSec.g) >> 1;
+          unit.q = (nextSec.e + nextSec.h) >> 1;
+          unit.r = (nextSec.f + nextSec.i) >> 1;
+          return;
+        }
       }
+    }
+    if (fallbackId >= 0) {
+      const nextSec = st.g[fallbackId];
+      unit.o = unit.B;
+      unit.p = (nextSec.d + nextSec.g) >> 1;
+      unit.q = (nextSec.e + nextSec.h) >> 1;
+      unit.r = (nextSec.f + nextSec.i) >> 1;
     }
   }
 
@@ -3123,8 +3171,7 @@ export class Clone3DSim {
     }
 
     unit.P = unit.a !== 0;
-    const diffCdPad = this.difficulty === 0 ? 4 : this.difficulty === 1 ? 1 : 0;
-    const fireCd = (WEAPON_FIRE_COOLDOWN[unit.O] || 4) + diffCdPad;
+    const fireCd = WEAPON_FIRE_COOLDOWN[unit.O] || 4; // q.java:407 exact f.r[unit.O]
 
     switch (unit.a) {
       case 0:

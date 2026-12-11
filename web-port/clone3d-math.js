@@ -596,7 +596,7 @@ export function raycastUnitHit(e2, radiusSq, e3, e4) {
   const dx3 = e3.j - e2.j;
   const dy3 = e3.k - e2.k;
   const dz3 = e3.l - e2.l;
-  if (((dx3 * dx3) << 3) + ((dy3 * dy3) << 3) + dz3 * dz3 <= radiusSq) {
+  if (dx3 * dx3 * 8 + dy3 * dy3 * 8 + dz3 * dz3 <= radiusSq) {
     e4.j = e3.j;
     e4.k = e3.k;
     e4.l = e3.l;
@@ -605,17 +605,20 @@ export function raycastUnitHit(e2, radiusSq, e3, e4) {
   const dx4 = e4.j - e2.j;
   const dy4 = e4.k - e2.k;
   const dz4 = e4.l - e2.l;
-  if (((dx4 * dx4) << 3) + ((dy4 * dy4) << 3) + dz4 * dz4 <= radiusSq) {
+  if (dx4 * dx4 * 8 + dy4 * dy4 * 8 + dz4 * dz4 <= radiusSq) {
     return true;
   }
-  e4.g = ((e2.j * e3.a + e2.k * e3.b + e2.l * e3.c) >> 16) - ((e3.j * e3.a + e3.k * e3.b + e3.l * e3.c) >> 16);
-  e4.a = (e3.j + ((e4.g * e3.a) >> 16)) | 0;
-  e4.b = (e3.k + ((e4.g * e3.b) >> 16)) | 0;
-  e4.c = (e3.l + ((e4.g * e3.c) >> 16)) | 0;
+  e4.g =
+    (Math.floor((e2.j * e3.a + e2.k * e3.b + e2.l * e3.c) / 65536) -
+      Math.floor((e3.j * e3.a + e3.k * e3.b + e3.l * e3.c) / 65536)) |
+    0;
+  e4.a = (e3.j + Math.floor((e4.g * e3.a) / 65536)) | 0;
+  e4.b = (e3.k + Math.floor((e4.g * e3.b) / 65536)) | 0;
+  e4.c = (e3.l + Math.floor((e4.g * e3.c) / 65536)) | 0;
   const dxa = e4.a - e2.j;
   const dya = e4.b - e2.k;
   const dza = e4.c - e2.l;
-  if (((dxa * dxa) << 3) + ((dya * dya) << 3) + dza * dza <= radiusSq && e4.g >= 0 && e4.g <= e2.m) {
+  if (dxa * dxa * 8 + dya * dya * 8 + dza * dza <= radiusSq && e4.g >= 0 && e4.g <= e2.m) {
     e4.j = e4.a;
     e4.k = e4.b;
     e4.l = e4.c;
@@ -854,7 +857,7 @@ export function stepUnitPhysics(p2, state) {
       p2.w = (p2.w + mulShiftLong(nx, pen, 16)) | 0;
       p2.x = (p2.x + mulShiftLong(ny, pen, 16)) | 0;
       p2.y = (p2.y + mulShiftLong(nz, pen, 16)) | 0;
-      const vn = mulShift(nx, ai[0], 16) + mulShift(ny, ai[1], 16) + mulShift(nz, ai[2], 16);
+      const vn = Math.floor((nx * ai[0] + ny * ai[1] + nz * ai[2]) / 65536) | 0;
       ai[0] = (ai[0] - mulShift(nx, vn, 16)) | 0;
       ai[1] = (ai[1] - mulShift(ny, vn, 16)) | 0;
       ai[2] = (ai[2] - mulShift(nz, vn, 16)) | 0;
